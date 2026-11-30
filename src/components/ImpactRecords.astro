@@ -1,6 +1,6 @@
 ---
-import { contributions, advisories, filedReports, impactProjects, externalRepositoryReach } from '../lib/data.js';
-import { contributionCopy, advisoryCopy, filedReportCopy } from '../lib/es-data.js';
+import { contributions, advisories, filedReports, regressionTests, impactProjects, externalRepositoryReach } from '../lib/data.js';
+import { contributionCopy, advisoryCopy, filedReportCopy, regressionTestCopy } from '../lib/es-data.js';
 const locale = Astro.props.locale ?? 'en';
 const isSpanish = locale === 'es';
 const numberLocale = isSpanish ? 'es-ES' : 'en-US';
@@ -21,13 +21,13 @@ const t = isSpanish ? {
   filterKicker: 'Filtrar la lista', filterHint: 'Elige un estado, un lenguaje o ambos.', statusGroup: 'Estado', languageGroup: 'Lenguaje',
   statusAria: 'Filtrar por estado', languageAria: 'Filtrar por lenguaje', reset: 'Mostrar todo',
   showing: (shown, total) => `Se muestran ${shown} de ${total} entradas.`, showingAll: (total) => `Se muestran las ${total} entradas.`,
-  statuses: { merged: 'Integrada', review: 'En revisión', advisory: 'Aviso', notice: 'Nota informativa' },
+  statuses: { merged: 'Integrada', review: 'En revisión', advisory: 'Aviso', notice: 'Nota informativa', test: 'Test de regresión' },
   kinds: { bug: 'Fallo', security: 'Seguridad' },
   filters: { merged: 'Correcciones integradas', review: 'En revisión', security: 'Seguridad', javascript: 'JavaScript y TypeScript' },
-  mergedPr: 'PR integrado', maintainerFix: 'Corrección del mantenedor', bugReport: 'Informe del fallo', report: 'Informe', original: 'Issue original', fixPr: 'PR con la corrección', patch: 'Parche en el informe', advisory: 'Leer el aviso',
+  mergedPr: 'PR integrado', reproducer: 'Mi caso reproducible', testPr: 'PR con el test', maintainerFix: 'Corrección del mantenedor', bugReport: 'Informe del fallo', report: 'Informe', original: 'Issue original', fixPr: 'PR con la corrección', patch: 'Parche en el informe', advisory: 'Leer el aviso',
   mirror: 'espejo', downloads: (item) => `↓ ${compact(item.count)} descargas en ${item.registry}${item.period === 'since 2015' ? ' desde 2015' : ''}`,
   more: (count) => `Ver ${count} proyectos más`,
-  note: `Datos comprobados el ${filedReports.checkedEs}. Las correcciones integradas y los avisos publicados son definitivos; el resto son informes y pull requests públicos que esperan revisión. Otros ${filedReports.privateReports} informes se enviaron en privado a los mantenedores (avisos de seguridad de GitHub y correo) y aparecerán cuando estén corregidos y publicados. Otros ${filedReports.issueComments} comentarios aportan la causa o la corrección a issues abiertos por otras personas. Estrellas y descargas describen proyectos completos (FFmpeg y file: sus espejos oficiales en GitHub), no instalaciones afectadas; las descargas incluyen instalaciones repetidas y automatizadas, y el historial de adm-zip en npm empieza en 2015.`,
+  note: `Datos comprobados el ${filedReports.checkedEs}. Las correcciones integradas y los avisos publicados son definitivos; el resto son informes y pull requests públicos que esperan revisión. Un test de regresión es un caso reproducible mío que un proyecto mantenido añadió a sus tests. Otros ${filedReports.privateReports} informes se enviaron en privado a los mantenedores (avisos de seguridad de GitHub y correo) y aparecerán cuando estén corregidos y publicados. Otros ${filedReports.issueComments} comentarios aportan la causa o la corrección a issues abiertos por otras personas. Estrellas y descargas describen proyectos completos (FFmpeg y file: sus espejos oficiales en GitHub), no instalaciones afectadas; las descargas incluyen instalaciones repetidas y automatizadas, y el historial de adm-zip en npm empieza en 2015.`,
 } : {
   kicker: 'External projects', title: 'Fixes, reports & advisories.',
   intro: 'Bugs and vulnerabilities I found in projects that others maintain: merged fixes, published security advisories, and reports still waiting for maintainer review.',
@@ -35,13 +35,13 @@ const t = isSpanish ? {
   filterKicker: 'Filter the list', filterHint: 'Choose a status, a language, or both.', statusGroup: 'Status', languageGroup: 'Language',
   statusAria: 'Filter by status', languageAria: 'Filter by language', reset: 'Show all',
   showing: (shown, total) => `Showing ${shown} of ${total} entries.`, showingAll: (total) => `Showing all ${total} entries.`,
-  statuses: { merged: 'Merged', review: 'Under review', advisory: 'Advisory', notice: 'Informational' },
+  statuses: { merged: 'Merged', review: 'Under review', advisory: 'Advisory', notice: 'Informational', test: 'Regression test' },
   kinds: { bug: 'Bug', security: 'Security' },
   filters: { merged: 'Merged fixes', review: 'Under review', security: 'Security', javascript: 'JavaScript & TypeScript' },
-  mergedPr: 'Merged PR', maintainerFix: 'Maintainer fix', bugReport: 'Bug report', report: 'Report', original: 'Original issue', fixPr: 'Fix PR', patch: 'Patch in report', advisory: 'Read advisory',
+  mergedPr: 'Merged PR', reproducer: 'My reproducer', testPr: 'Test PR', maintainerFix: 'Maintainer fix', bugReport: 'Bug report', report: 'Report', original: 'Original issue', fixPr: 'Fix PR', patch: 'Patch in report', advisory: 'Read advisory',
   mirror: 'mirror', downloads: (item) => `↓ ${compact(item.count)} ${item.registry} downloads${item.period === 'since 2015' ? ' since 2015' : ''}`,
   more: (count) => `Show ${count} more projects`,
-  note: `Status checked ${filedReports.checked}. Merged fixes and published advisories are final; the other entries are public reports and pull requests waiting for review. A further ${filedReports.privateReports} reports went privately to maintainers (GitHub security advisories and e-mail); they will be listed here once fixed and published. Another ${filedReports.issueComments} comments add the root cause or a fix to issues that others opened. Stars and downloads describe whole projects (FFmpeg and file: their official GitHub mirrors), not affected installations; download events include repeat and automated installs, and npm’s adm-zip history starts in 2015.`,
+  note: `Status checked ${filedReports.checked}. Merged fixes and published advisories are final; the other entries are public reports and pull requests waiting for review. A regression test is a reproducer of mine that a maintained project added to its tests. A further ${filedReports.privateReports} reports went privately to maintainers (GitHub security advisories and e-mail); they will be listed here once fixed and published. Another ${filedReports.issueComments} comments add the root cause or a fix to issues that others opened. Stars and downloads describe whole projects (FFmpeg and file: their official GitHub mirrors), not affected installations; download events include repeat and automated installs, and npm’s adm-zip history starts in 2015.`,
 };
 
 const projectKey = (repo) => Object.entries(impactProjects).find(([, project]) => project.repos.includes(repo))?.[0];
@@ -56,13 +56,17 @@ const records = [
     const copy = isSpanish ? advisoryCopy[item.id] ?? {} : {};
     return { project: projectKey(item.repo), status: item.informational ? 'notice' : 'advisory', security: !item.informational, id: item.id, title: copy.title ?? item.title, detail: copy.role ?? item.role, links: [{ label: t.advisory, url: item.url }] };
   }),
+  ...regressionTests.map((item) => {
+    const copy = isSpanish ? regressionTestCopy[item.reportUrl] ?? {} : {};
+    return { project: item.project, status: 'test', security: false, title: copy.title ?? item.title, detail: copy.detail ?? item.detail, links: [{ label: t.reproducer, url: item.reportUrl }, { label: t.testPr, url: item.testUrl }] };
+  }),
   ...filedReports.items.map((item) => ({
     project: item.project, status: 'review', security: false,
     title: isSpanish ? filedReportCopy[item.issueUrl ?? item.prUrl] ?? item.title : item.title,
     links: [item.issueUrl && { label: item.existingIssue ? t.original : t.report, url: item.issueUrl }, item.prUrl && { label: t.fixPr, url: item.prUrl }, item.patchInReport && { label: t.patch }].filter(Boolean),
   })),
 ];
-const statusOrder = { merged: 0, advisory: 1, notice: 2, review: 3 };
+const statusOrder = { merged: 0, advisory: 1, notice: 2, test: 3, review: 4 };
 const groups = Object.entries(impactProjects).map(([key, project]) => {
   const items = records.filter((record) => record.project === key).sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
   const starRepos = project.repos.filter((repo) => typeof externalRepositoryReach.stars[repo] === 'number');
@@ -238,6 +242,7 @@ const rest = groups.slice(visibleCount);
   .records-label-review{background:#f0ebd9;color:#7a6524}
   .records-label-advisory{background:#243b3e;color:#c2e388}
   .records-label-notice{background:#e4e8e6;color:#5d6f69}
+  .records-label-test{background:#dfe9ee;color:#36586a}
   .records-label-bug{background:#e7ede2;color:#496b44}
   .records-label-security{background:#e8e9db;color:#636b25}
   .records-label-id{background:transparent;border:1px solid #cad8cb;color:#5d6f69;text-transform:none;letter-spacing:.02em}
