@@ -7,6 +7,7 @@ export const projectCopy = {
 };
 
 export const contributionCopy = {
+  'https://codeberg.org/image-size/image-size/commit/a30a3982bd80129aa814b51ee9465666d87e6185': { title: 'Detección de archivos TGA con campo de identificación de imagen o con mapa de colores', detail: 'Corregido por el mantenedor tras mi informe (a30a398, aún sin publicar) · estos archivos se detectan como TGA en lugar de fallar con “unsupported file type”' },
   'https://github.com/expo/multitars/pull/42': { title: 'Campos de cabecera de los bloques de cabecera extendida aplicados a la entrada siguiente', detail: 'Corregido por los mantenedores tras mi informe (PR #42), publicado en 1.0.3 · un bloque pax o de nombre largo GNU ya no añade un prefijo de nombre, modo o propietario a la entrada siguiente' },
   'https://github.com/polydawn/refmt/pull/72': { title: 'Enteros CBOR fuera de rango que se desbordaban o truncaban sin error', detail: 'Corregido por el mantenedor tras mi informe (PR #72), publicado en v0.90.1 · -2^64 ya no se decodifica como 0, y 300 ya no acaba en un int8 como 44' },
   'https://github.com/gabriel-vasile/mimetype/pull/866': { title: 'Detecté los documentos XML en UTF-16 que empiezan con una marca de orden de bytes', detail: 'PR #866 integrado · estos archivos se detectan como XML en lugar de text/plain' },
@@ -57,6 +58,7 @@ export const advisoryCopy = {
   'GO-2026-5781': { title: 'Desbordamiento de pila por objetos PDF muy anidados', role: 'Base de datos de vulnerabilidades de Go · investigador acreditado' },
   'GHSA-h4mv-866w-8x2c': { title: 'Nombres de entradas tar leídos de forma distinta a otros lectores (PAX path y linkpath)', role: 'Aviso de seguridad de GitHub · informante' },
   'GHSA-j623-49p3-cqv8': { title: 'Los miembros anteriores a 1970 hacen que su contenido se lea como entradas del archivo', role: 'Aviso de seguridad de GitHub · investigador acreditado' },
+  'RUSTSEC-2026-0623': { title: 'Aviso sobre un paquete sin mantenimiento', role: 'Nota informativa de RustSec · aviso presentado' },
   'RUSTSEC-2026-0192': { title: 'Aviso sobre un paquete sin mantenimiento', role: 'Nota informativa de RustSec · aviso presentado' },
 };
 
@@ -79,7 +81,6 @@ export const collaborationCopy = {
 export const filedReportCopy = {
   'https://github.com/Tencent/rapidjson/issues/2433': 'Rechaza el cero con un exponente positivo grande (0e309) por ser demasiado grande',
   'https://issues.apache.org/jira/browse/IMAGING-397': 'Los datos de imagen PSD truncados se decodifican sin error, leyendo hasta el tamaño declarado completo',
-  'https://codeberg.org/image-size/image-size/issues/465': 'No detecta archivos TGA con campo de identificación de imagen o con mapa de colores',
   'https://github.com/andrewschaaf/node-parse-raw-http/issues/7': 'Todo cuerpo chunked con datos falla con «got CRLF too soon»',
   'https://github.com/crodas/SQLParser/issues/16': 'Rechaza <>, y en master < se analiza como >',
   'https://github.com/lessthanoptimal/BoofCV/issues/520': 'loadPPM no termina nunca cuando la cabecera PPM está en una sola línea',

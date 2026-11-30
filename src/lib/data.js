@@ -23,6 +23,7 @@ export const projects = [
 ];
 
 export const contributions = [
+  { date: '2026', repo: 'image-size/image-size', category: 'bug', title: 'Detect TGA files with an image ID field or a colour map', detail: 'Fixed by the maintainer after my report (a30a398, not released yet) · such files are detected as TGA instead of failing with “unsupported file type”', url: 'https://codeberg.org/image-size/image-size/commit/a30a3982bd80129aa814b51ee9465666d87e6185', issueUrl: 'https://codeberg.org/image-size/image-size/issues/465', maintainerFix: true },
   { date: '2026', repo: 'expo/multitars', category: 'bug', title: 'Ignore the header fields of extended header blocks when reading tar entries', detail: 'Fixed by the maintainers after my report (PR #42), released in 1.0.3 · a pax or GNU long-name block no longer adds a name prefix, mode or owner to the next entry', url: 'https://github.com/expo/multitars/pull/42', maintainerFix: true },
   { date: '2026', repo: 'polydawn/refmt', category: 'bug', title: 'Reject out-of-range CBOR integers instead of wrapping or truncating them', detail: 'Fixed by the maintainer after my report (PR #72), released in v0.90.1 · -2^64 no longer decodes as 0, and 300 no longer lands in an int8 as 44', url: 'https://github.com/polydawn/refmt/pull/72', maintainerFix: true },
   { date: '2026', repo: 'gabriel-vasile/mimetype', category: 'bug', title: 'Detect UTF-16 XML documents that start with a byte order mark', detail: 'Merged PR #866 · such files are detected as XML instead of text/plain', url: 'https://github.com/gabriel-vasile/mimetype/pull/866', issueUrl: 'https://github.com/gabriel-vasile/mimetype/issues/865' },
@@ -73,12 +74,14 @@ export const advisories = [
   { id: 'GO-2026-5781', product: 'rsc.io/pdf', repo: 'rsc/pdf', title: 'Stack overflow from deeply nested PDF objects', role: 'Go vulnerability database · credited reporter', url: 'https://pkg.go.dev/vuln/GO-2026-5781' },
   { id: 'GHSA-h4mv-866w-8x2c', product: 'async-tar', repo: 'dignifiedquire/async-tar', title: 'Tar entry names read differently from other tar readers (PAX path and linkpath)', role: 'GitHub security advisory · reporter', url: 'https://github.com/dignifiedquire/async-tar/security/advisories/GHSA-h4mv-866w-8x2c' },
   { id: 'GHSA-j623-49p3-cqv8', product: 'modern-tar', repo: 'ayuhito/modern-tar', title: 'Members dated before 1970 make the parser read their body as archive entries', role: 'GitHub security advisory · credited reporter', url: 'https://github.com/ayuhito/modern-tar/security/advisories/GHSA-j623-49p3-cqv8' },
+  { id: 'RUSTSEC-2026-0623', product: 'wavers', repo: 'jmg049/wavers', title: 'Unmaintained package notice', role: 'RustSec informational notice · submitted advisory', url: 'https://rustsec.org/advisories/RUSTSEC-2026-0623.html', informational: true },
   { id: 'RUSTSEC-2026-0192', product: 'ttf-parser', repo: 'harfbuzz/ttf-parser', title: 'Unmaintained package notice', role: 'RustSec informational notice · submitted advisory', url: 'https://rustsec.org/advisories/RUSTSEC-2026-0192.html', informational: true },
 ];
 
 // External projects that the fixes, reports and advisories on Impact belong to.
 // `repos` lists the GitHub repositories whose stars count toward the project; `mirror` marks an official GitHub mirror.
 export const impactProjects = {
+  'jmg049/wavers': { name: 'wavers', url: 'https://github.com/jmg049/wavers', languages: ['Rust'], repos: ['jmg049/wavers'] },
   'expo/multitars': { name: 'multitars (Expo)', url: 'https://github.com/expo/multitars', languages: ['TypeScript'], repos: ['expo/multitars'] },
   'Tencent/rapidjson': { name: 'RapidJSON', url: 'https://github.com/Tencent/rapidjson', languages: ['C++'], repos: ['Tencent/rapidjson'] },
   'apache/commons-imaging': { name: 'Apache Commons Imaging', url: 'https://github.com/apache/commons-imaging', languages: ['Java'], repos: ['apache/commons-imaging'] },
@@ -162,7 +165,6 @@ export const filedReports = {
   items: [
     { project: 'Tencent/rapidjson', title: 'Zero with a large positive exponent (0e309) is rejected as too big', issueUrl: 'https://github.com/Tencent/rapidjson/issues/2433', prUrl: 'https://github.com/Tencent/rapidjson/pull/2434' },
     { project: 'apache/commons-imaging', title: 'Truncated PSD image data decodes without error, read up to the full declared size', issueUrl: 'https://issues.apache.org/jira/browse/IMAGING-397', prUrl: 'https://github.com/apache/commons-imaging/pull/580' },
-    { project: 'image-size/image-size', title: 'TGA files with an image ID field or a colour map are not detected', issueUrl: 'https://codeberg.org/image-size/image-size/issues/465' },
     { project: 'andrewschaaf/node-parse-raw-http', title: 'Every chunked body with data fails with “got CRLF too soon”', issueUrl: 'https://github.com/andrewschaaf/node-parse-raw-http/issues/7' },
     { project: 'crodas/SQLParser', title: '<> is rejected, and on master < is lexed as >', issueUrl: 'https://github.com/crodas/SQLParser/issues/16' },
     { project: 'lessthanoptimal/BoofCV', title: 'loadPPM never returns when the PPM header is on one line', issueUrl: 'https://github.com/lessthanoptimal/BoofCV/issues/520' },
@@ -245,6 +247,7 @@ export const externalRepositoryReach = {
   checked: '23 November 2026',
   checkedEs: '23 de noviembre de 2026',
   stars: {
+    'jmg049/wavers': 48,
     'expo/multitars': 10,
     'Tencent/rapidjson': 15163,
     'apache/commons-imaging': 488,
@@ -320,6 +323,7 @@ export const externalRepositoryReach = {
     'diverso-lab/uvlhub': 15,
   },
   downloads: {
+    'jmg049/wavers': { count: 73122, registry: 'crates.io', period: 'all time', url: 'https://crates.io/crates/wavers' },
     'expo/multitars': { count: 174962512, registry: 'npm', period: 'since 2025', url: 'https://www.npmjs.com/package/multitars' },
     'ayuhito/modern-tar': { count: 311990233, registry: 'npm', period: 'all time', url: 'https://www.npmjs.com/package/modern-tar' },
     'shaozilee/bmp-js': { count: 671532325, registry: 'npm', period: 'since 2015', url: 'https://www.npmjs.com/package/bmp-js' },
