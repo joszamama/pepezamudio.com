@@ -344,14 +344,35 @@ export const honors = [
   { year: '2022', title: 'Bachelor’s Thesis Honors Distinction', distinction: 'Top 5%', institution: 'University of Seville', detail: 'Read the WebSPL paper in the SISTEDES library.', source: 'https://hdl.handle.net/11705/JISBD/2022/2185' },
 ];
 
-// Interviews and press. `title` is the piece's own headline (kept in its original language);
-// `kind`/`kindEs` is the label (Interview / Entrevista, Feature / Reportaje, Podcast…).
-// An item with url: null renders without a link until the link is public.
+// Interviews and press. `title` (English) and `titleEs` (Spanish) are the headline in each
+// language; `lang` is the piece's original language, and each page shows a "translated from
+// the original" note when it displays the other-language version. Translations are idiomatic,
+// not literal. `kind`/`kindEs` is the label; an item with url: null renders without a link.
 export const press = [
-  { date: '2026', outlet: 'Diario de Sevilla', kind: 'Interview', kindEs: 'Entrevista', title: 'José Antonio Zamudio, el sevillano que logra una de las becas de doctorado más prestigiosas de Google en informática', url: 'https://www.diariodesevilla.es/sevilla/jose-antonio-zamudio-sevillano-logra_0_2008624558.html' },
-  { date: '2026', outlet: 'Universidad de Sevilla', kind: 'News', kindEs: 'Noticia', title: 'El investigador de la US José Antonio Zamudio, primer español con una Google PhD Fellowship en Ingeniería del Software', url: 'https://www.investigacion.us.es/noticias/el-investigador-de-la-us-jose-antonio-zamudio-primer-espanol-con-una-google-phd-fellowship-en' },
-  { date: '2025', outlet: 'CISPA', kind: 'Press release', kindEs: 'Nota de prensa', title: 'Survival of the fuzziest: Open-source fuzzer uses evolutionary algorithm to produce customized test inputs', url: 'https://cispa.de/en/fandango-release' },
-  { date: '2025', outlet: 'TechXplore', kind: 'News', kindEs: 'Noticia', title: 'Open-source fuzzer uses evolutionary algorithm to produce customized test inputs', url: 'https://techxplore.com/news/2025-06-source-fuzzer-evolutionary-algorithm-customized.html' },
+  {
+    date: '2026', outlet: 'Diario de Sevilla', lang: 'es', kind: 'Interview', kindEs: 'Entrevista',
+    title: "José Antonio Zamudio, the Sevillian who wins one of Google's most prestigious PhD fellowships in computer science",
+    titleEs: 'José Antonio Zamudio, el sevillano que logra una de las becas de doctorado más prestigiosas de Google en informática',
+    url: 'https://www.diariodesevilla.es/sevilla/jose-antonio-zamudio-sevillano-logra_0_2008624558.html',
+  },
+  {
+    date: '2026', outlet: 'Universidad de Sevilla', lang: 'es', kind: 'News', kindEs: 'Noticia',
+    title: 'University of Seville researcher José Antonio Zamudio, the first Spaniard to win a Google PhD Fellowship in Software Engineering',
+    titleEs: 'El investigador de la US José Antonio Zamudio, primer español con una Google PhD Fellowship en Ingeniería del Software',
+    url: 'https://www.investigacion.us.es/noticias/el-investigador-de-la-us-jose-antonio-zamudio-primer-espanol-con-una-google-phd-fellowship-en',
+  },
+  {
+    date: '2025', outlet: 'CISPA', lang: 'en', kind: 'Press release', kindEs: 'Nota de prensa',
+    title: 'Survival of the fuzziest: Open-source fuzzer uses evolutionary algorithm to produce customized test inputs',
+    titleEs: 'La supervivencia del más apto: un fuzzer de código abierto usa un algoritmo evolutivo para generar entradas de prueba personalizadas',
+    url: 'https://cispa.de/en/fandango-release',
+  },
+  {
+    date: '2025', outlet: 'TechXplore', lang: 'en', kind: 'News', kindEs: 'Noticia',
+    title: 'Open-source fuzzer uses evolutionary algorithm to produce customized test inputs',
+    titleEs: 'Un fuzzer de código abierto usa un algoritmo evolutivo para generar entradas de prueba personalizadas',
+    url: 'https://techxplore.com/news/2025-06-source-fuzzer-evolutionary-algorithm-customized.html',
+  },
 ];
 
 export const researchFunding = { amount: '$70k', currency: 'USD' };

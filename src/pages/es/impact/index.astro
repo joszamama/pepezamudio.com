@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import ImpactRecords from '../../../components/ImpactRecords.astro';
 import { projects, honors, researchFunding, softwareReach, press } from '../../../lib/data.js';
 import { projectCopy, honorCopy, translateRecords } from '../../../lib/es-data.js';
+const langNameEs = { en: 'inglés', es: 'español', de: 'alemán', fr: 'francés' };
 const projectsEs = translateRecords(projects, projectCopy, 'title');
 const honorsEs = translateRecords(honors, honorCopy, 'year');
 const starCount = softwareReach.stars.reduce((total, item) => total + item.count, 0);
@@ -34,7 +35,7 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
   <section class="wrap media" id="media" aria-labelledby="media-title">
     <div class="section-heading"><div><span class="section-kicker">Difusión</span><h2 class="section-title" id="media-title">En los medios.</h2></div></div>
     <div class="record-list">
-      {press.map((item) => <a class="record" href={item.url ?? undefined} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener noreferrer' : undefined}><span class="record-side">{item.date}<br />{item.outlet}</span><div><span class="record-category record-category-press">{item.kindEs}</span><h3>{item.title}</h3>{item.detailEs && <p>{item.detailEs}</p>}</div><span class="record-arrow">{item.url ? '↗' : ''}</span></a>)}
+      {press.map((item) => <a class="record" href={item.url ?? undefined} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener noreferrer' : undefined}><span class="record-side">{item.date}<br />{item.outlet}</span><div><span class="record-category record-category-press">{item.kindEs}</span><h3>{item.titleEs}</h3>{item.lang !== 'es' && <p>Traducido del artículo original en {langNameEs[item.lang] ?? 'otro idioma'}.</p>}</div><span class="record-arrow">{item.url ? '↗' : ''}</span></a>)}
     </div>
   </section>
 
