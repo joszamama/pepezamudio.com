@@ -7,6 +7,7 @@ export const projectCopy = {
 };
 
 export const contributionCopy = {
+  'https://github.com/yegor-pelykh/image-in-browser/pull/11': { title: 'Decodificación de imágenes TGA de 8 bits en escala de grises (tipos 3 y 11)', detail: 'PR #11 integrado · los TGA en escala de grises se decodifican en lugar de devolver undefined' },
   'https://codeberg.org/image-size/image-size/commit/a30a3982bd80129aa814b51ee9465666d87e6185': { title: 'Detección de archivos TGA con campo de identificación de imagen o con mapa de colores', detail: 'Corregido por el mantenedor tras mi informe (a30a398, aún sin publicar) · estos archivos se detectan como TGA en lugar de fallar con “unsupported file type”' },
   'https://github.com/expo/multitars/pull/42': { title: 'Campos de cabecera de los bloques de cabecera extendida aplicados a la entrada siguiente', detail: 'Corregido por los mantenedores tras mi informe (PR #42), publicado en 1.0.3 · un bloque pax o de nombre largo GNU ya no añade un prefijo de nombre, modo o propietario a la entrada siguiente' },
   'https://github.com/polydawn/refmt/pull/72': { title: 'Enteros CBOR fuera de rango que se desbordaban o truncaban sin error', detail: 'Corregido por el mantenedor tras mi informe (PR #72), publicado en v0.90.1 · -2^64 ya no se decodifica como 0, y 300 ya no acaba en un int8 como 44' },
@@ -131,7 +132,6 @@ export const filedReportCopy = {
   'https://github.com/mbrubeck/tree_magic/issues/33': 'El tipo detectado cambia de un proceso a otro',
   'https://github.com/mbrubeck/tree_magic/issues/35': 'XML y SVG con BOM UTF-8 se detectan como text/plain',
   'https://github.com/brianolson/cbor_py/issues/24': 'Los valores simples no asignados lanzan ValueError',
-  'https://github.com/yegor-pelykh/image-in-browser/issues/10': 'Los TGA en escala de grises se decodifican como undefined',
   'https://github.com/Universal-Variability-Language/uvl-parser/issues/85': 'El analizador de Python falla con cualquier carácter no ASCII',
   'https://github.com/Universal-Variability-Language/uvl-parser/issues/86': 'Java rechaza un comentario de bloque en una línea propia',
   'https://github.com/Universal-Variability-Language/uvl-parser/issues/87': '[1] en un atributo se analiza como cardinalidad, así que no se puede escribir un vector de un entero',

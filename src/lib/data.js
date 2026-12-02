@@ -23,6 +23,7 @@ export const projects = [
 ];
 
 export const contributions = [
+  { date: '2026', repo: 'yegor-pelykh/image-in-browser', category: 'bug', title: 'Decode 8-bit greyscale TGA images (image types 3 and 11)', detail: 'Merged PR #11 · greyscale TGA files decode instead of returning undefined', url: 'https://github.com/yegor-pelykh/image-in-browser/pull/11', issueUrl: 'https://github.com/yegor-pelykh/image-in-browser/issues/10' },
   { date: '2026', repo: 'image-size/image-size', category: 'bug', title: 'Detect TGA files with an image ID field or a colour map', detail: 'Fixed by the maintainer after my report (a30a398, not released yet) · such files are detected as TGA instead of failing with “unsupported file type”', url: 'https://codeberg.org/image-size/image-size/commit/a30a3982bd80129aa814b51ee9465666d87e6185', issueUrl: 'https://codeberg.org/image-size/image-size/issues/465', maintainerFix: true },
   { date: '2026', repo: 'expo/multitars', category: 'bug', title: 'Ignore the header fields of extended header blocks when reading tar entries', detail: 'Fixed by the maintainers after my report (PR #42), released in 1.0.3 · a pax or GNU long-name block no longer adds a name prefix, mode or owner to the next entry', url: 'https://github.com/expo/multitars/pull/42', maintainerFix: true },
   { date: '2026', repo: 'polydawn/refmt', category: 'bug', title: 'Reject out-of-range CBOR integers instead of wrapping or truncating them', detail: 'Fixed by the maintainer after my report (PR #72), released in v0.90.1 · -2^64 no longer decodes as 0, and 300 no longer lands in an int8 as 44', url: 'https://github.com/polydawn/refmt/pull/72', maintainerFix: true },
@@ -202,7 +203,7 @@ export const filedReports = {
     { project: 'rochars/wavefile', title: 'The pad byte after an odd-sized data chunk is read as a sample', issueUrl: 'https://github.com/rochars/wavefile/issues/47', prUrl: 'https://github.com/rochars/wavefile/pull/48' },
     { project: 'hjson/hjson-py', title: 'Numbers beyond the float range raise OverflowError', issueUrl: 'https://github.com/hjson/hjson-py/issues/47', prUrl: 'https://github.com/hjson/hjson-py/pull/48' },
     { project: 'unjs/nanotar', title: 'Links with long targets are listed under the target’s path', issueUrl: 'https://github.com/unjs/nanotar/issues/83', prUrl: 'https://github.com/unjs/nanotar/pull/84' },
-    { project: 'youpy/go-wav', title: 'The pad byte after an odd-sized data chunk is read as a sample', issueUrl: 'https://github.com/youpy/go-wav/issues/16' },
+    { project: 'youpy/go-wav', title: 'The pad byte after an odd-sized data chunk is read as a sample', issueUrl: 'https://github.com/youpy/go-wav/issues/16', prUrl: 'https://github.com/youpy/go-wav/pull/19' },
     { project: 'mmalecot/file-format', title: 'Text starting with LF CR CR LF is detected as pcapng', issueUrl: 'https://github.com/mmalecot/file-format/issues/96', prUrl: 'https://github.com/mmalecot/file-format/pull/97' },
     { project: 'mmalecot/file-format', title: 'UTF-16 XML is detected as arbitrary binary data', issueUrl: 'https://github.com/mmalecot/file-format/issues/98', prUrl: 'https://github.com/mmalecot/file-format/pull/99' },
     { project: 'kornelski/xml-rs', title: 'A DOCTYPE with “[” right after the name is rejected', issueUrl: 'https://github.com/kornelski/xml-rs/issues/100', prUrl: 'https://github.com/kornelski/xml-rs/pull/101' },
@@ -215,7 +216,6 @@ export const filedReports = {
     { project: 'mbrubeck/tree_magic', title: 'The detected type changes from one process to the next', issueUrl: 'https://github.com/mbrubeck/tree_magic/issues/33', prUrl: 'https://github.com/mbrubeck/tree_magic/pull/34' },
     { project: 'mbrubeck/tree_magic', title: 'XML and SVG with a UTF-8 byte order mark are detected as text/plain', issueUrl: 'https://github.com/mbrubeck/tree_magic/issues/35', prUrl: 'https://github.com/mbrubeck/tree_magic/pull/36' },
     { project: 'brianolson/cbor_py', title: 'Unassigned simple values raise ValueError', issueUrl: 'https://github.com/brianolson/cbor_py/issues/24', prUrl: 'https://github.com/brianolson/cbor_py/pull/25' },
-    { project: 'yegor-pelykh/image-in-browser', title: 'Greyscale TGA files decode to undefined', issueUrl: 'https://github.com/yegor-pelykh/image-in-browser/issues/10', prUrl: 'https://github.com/yegor-pelykh/image-in-browser/pull/11' },
     { project: 'Universal-Variability-Language/uvl-parser', title: 'The Python parser fails on any non-ASCII character', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/85' },
     { project: 'Universal-Variability-Language/uvl-parser', title: 'Java rejects a block comment on a line of its own', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/86' },
     { project: 'Universal-Variability-Language/uvl-parser', title: '[1] in an attribute is lexed as a cardinality, so a one-integer vector cannot be written', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/87' },
@@ -342,6 +342,14 @@ export const honors = [
   { year: '2026', title: 'Google PhD Fellowship', distinction: 'Software Engineering and Programming Languages', institution: 'Google Research', detail: 'Awarded for my research on testing complex software.', source: 'https://research.google/programs-and-events/phd-fellowship/recipients/' },
   { year: '2023', title: 'Master’s Thesis Honors Distinction', distinction: 'Best', institution: 'University of Seville', detail: 'Read the XatkitSPL paper in the SISTEDES library.', source: 'https://hdl.handle.net/11705/JISBD/2023/9205' },
   { year: '2022', title: 'Bachelor’s Thesis Honors Distinction', distinction: 'Top 5%', institution: 'University of Seville', detail: 'Read the WebSPL paper in the SISTEDES library.', source: 'https://hdl.handle.net/11705/JISBD/2022/2185' },
+];
+
+// Interviews and press. `title` is the piece's own headline (kept in its original language);
+// `kind`/`kindEs` is the label (Interview / Entrevista, Feature / Reportaje, Podcast…).
+// An item with url: null renders without a link until the link is public.
+export const press = [
+  { date: '2026', outlet: 'Diario de Sevilla', kind: 'Interview', kindEs: 'Entrevista', title: 'José Antonio Zamudio, el sevillano que logra una de las becas de doctorado más prestigiosas de Google en informática', url: 'https://www.diariodesevilla.es/sevilla/jose-antonio-zamudio-sevillano-logra_0_2008624558.html' },
+  { date: '2026', outlet: 'Universidad de Sevilla', kind: 'News', kindEs: 'Noticia', title: 'El investigador de la US José Antonio Zamudio, primer español con una Google PhD Fellowship en Ingeniería del Software', url: 'https://www.investigacion.us.es/noticias/el-investigador-de-la-us-jose-antonio-zamudio-primer-espanol-con-una-google-phd-fellowship-en' },
 ];
 
 export const researchFunding = { amount: '$70k', currency: 'USD' };

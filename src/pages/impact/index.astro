@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ImpactRecords from '../../components/ImpactRecords.astro';
-import { projects, honors, researchFunding, softwareReach } from '../../lib/data.js';
+import { projects, honors, researchFunding, softwareReach, press } from '../../lib/data.js';
 const starCount = softwareReach.stars.reduce((total, item) => total + item.count, 0);
 const downloadCount = softwareReach.downloads.reduce((total, item) => total + item.count, 0);
 ---
@@ -26,6 +26,12 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
     <div class="section-heading"><div><span class="section-kicker">Recognition</span><h2 class="section-title" id="awards-title">Awards.</h2></div></div>
     <div class="record-list">
       {honors.map((honor) => <a class="record" href={honor.source} target="_blank" rel="noopener noreferrer"><span class="record-side">{honor.year}<br />{honor.institution}</span><div><h3>{honor.title} <span class="award-distinction">({honor.distinction})</span></h3><p>{honor.detail}</p></div><span class="record-arrow">↗</span></a>)}
+    </div>
+  </section>
+  <section class="wrap media" id="media" aria-labelledby="media-title">
+    <div class="section-heading"><div><span class="section-kicker">Outreach</span><h2 class="section-title" id="media-title">In the media.</h2></div></div>
+    <div class="record-list">
+      {press.map((item) => <a class="record" href={item.url ?? undefined} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener noreferrer' : undefined}><span class="record-side">{item.date}<br />{item.outlet}</span><div><span class="record-category record-category-press">{item.kind}</span><h3>{item.title}</h3>{item.detail && <p>{item.detail}</p>}</div><span class="record-arrow">{item.url ? '↗' : ''}</span></a>)}
     </div>
   </section>
 
@@ -61,6 +67,9 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
   .record-category{display:inline-block;margin-bottom:9px;padding:4px 9px;border-radius:999px;font:600 10px/1.2 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
   .record-category-bug{background:#e7ede2;color:#496b44}
   .record-category-security{background:#e8e9db;color:#636b25}
+  .record-category-press{background:#e6edf2;color:#3f5b6d}
+  .media{padding-top:110px;padding-bottom:20px}
+  @media(max-width:700px){.media{padding-top:80px}}
   .record-report{display:inline-block;margin-top:8px;color:#426837;font:600 11px 'DM Mono',monospace}
   .record-report:hover,.record-report:focus-visible{text-decoration:underline;text-underline-offset:3px}
   .record-arrow{justify-self:end}
