@@ -350,6 +350,8 @@ export const honors = [
 export const press = [
   { date: '2026', outlet: 'Diario de Sevilla', kind: 'Interview', kindEs: 'Entrevista', title: 'José Antonio Zamudio, el sevillano que logra una de las becas de doctorado más prestigiosas de Google en informática', url: 'https://www.diariodesevilla.es/sevilla/jose-antonio-zamudio-sevillano-logra_0_2008624558.html' },
   { date: '2026', outlet: 'Universidad de Sevilla', kind: 'News', kindEs: 'Noticia', title: 'El investigador de la US José Antonio Zamudio, primer español con una Google PhD Fellowship en Ingeniería del Software', url: 'https://www.investigacion.us.es/noticias/el-investigador-de-la-us-jose-antonio-zamudio-primer-espanol-con-una-google-phd-fellowship-en' },
+  { date: '2025', outlet: 'CISPA', kind: 'Press release', kindEs: 'Nota de prensa', title: 'Survival of the fuzziest: Open-source fuzzer uses evolutionary algorithm to produce customized test inputs', url: 'https://cispa.de/en/fandango-release' },
+  { date: '2025', outlet: 'TechXplore', kind: 'News', kindEs: 'Noticia', title: 'Open-source fuzzer uses evolutionary algorithm to produce customized test inputs', url: 'https://techxplore.com/news/2025-06-source-fuzzer-evolutionary-algorithm-customized.html' },
 ];
 
 export const researchFunding = { amount: '$70k', currency: 'USD' };
