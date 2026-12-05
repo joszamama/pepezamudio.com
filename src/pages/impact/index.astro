@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ImpactRecords from '../../components/ImpactRecords.astro';
-import { projects, honors, researchFunding, softwareReach, press } from '../../lib/data.js';
-const langName = { es: 'Spanish', en: 'English', de: 'German', fr: 'French' };
+import { projects, honors, researchFunding, softwareReach, pressGroups } from '../../lib/data.js';
 const starCount = softwareReach.stars.reduce((total, item) => total + item.count, 0);
 const downloadCount = softwareReach.downloads.reduce((total, item) => total + item.count, 0);
 ---
@@ -31,8 +30,8 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
   </section>
   <section class="wrap media" id="media" aria-labelledby="media-title">
     <div class="section-heading"><div><span class="section-kicker">Outreach</span><h2 class="section-title" id="media-title">In the media.</h2></div></div>
-    <div class="record-list">
-      {press.map((item) => <a class="record" href={item.url ?? undefined} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener noreferrer' : undefined}><span class="record-side">{item.date}<br />{item.outlet}</span><div><span class="record-category record-category-press">{item.kind}</span><h3>{item.title}</h3>{item.lang !== 'en' && <p>Translated from the original article in {langName[item.lang] ?? 'another language'}.</p>}</div><span class="record-arrow">{item.url ? '↗' : ''}</span></a>)}
+    <div class="media-list">
+      {pressGroups.map((group) => <div class="media-group"><span class="media-side">{group.date}<br />{group.kicker}</span><div><h3>{group.title}</h3><div class="media-chips">{group.items.map((item) => <a class="media-chip" href={item.url} target="_blank" rel="noopener noreferrer" title={item.title} aria-label={item.title}>{item.outlet} <span>↗</span></a>)}</div></div></div>)}
     </div>
   </section>
 
@@ -70,7 +69,15 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
   .record-category-security{background:#e8e9db;color:#636b25}
   .record-category-press{background:#e6edf2;color:#3f5b6d}
   .media{padding-top:110px;padding-bottom:20px}
-  @media(max-width:700px){.media{padding-top:80px}}
+  .media-list{border-top:1px solid #d3ddd4}
+  .media-group{display:grid;grid-template-columns:220px 1fr;gap:25px;border-bottom:1px solid #d3ddd4;padding:28px 0}
+  .media-side{font:500 11px/1.7 'DM Mono',monospace;color:#758a74}
+  .media-group h3{font:800 21px/1.35 'Manrope',sans-serif;letter-spacing:-.035em;margin:0 0 16px;max-width:640px}
+  .media-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .media-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#e9eee5;color:#33515f;font:700 12px 'Manrope',sans-serif;transition:background .15s,transform .15s}
+  .media-chip span{color:#8aa06f;font-size:11px}
+  .media-chip:hover,.media-chip:focus-visible{background:#dde7d8;transform:translateY(-1px)}
+  @media(max-width:700px){.media{padding-top:80px}.media-group{grid-template-columns:1fr;gap:12px;padding:22px 0}}
   .record-report{display:inline-block;margin-top:8px;color:#426837;font:600 11px 'DM Mono',monospace}
   .record-report:hover,.record-report:focus-visible{text-decoration:underline;text-underline-offset:3px}
   .record-arrow{justify-self:end}
