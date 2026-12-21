@@ -14,6 +14,7 @@ The research page links to files in `public/papers/`. Keep the PDF version label
 | Shaping Test Inputs in Grammar-Based Fuzzing | Author-supplied copy from a public Drive link | Supplied directly by José Antonio Zamudio Amaya. The PDF does not state a Creative Commons license; do not relicense it. |
 | Finding the Minimum k-Weighted Dominating Sets | Published copy | CC BY 4.0 stated in PDF. |
 | Analysis Operations on the Run | Published copy | CC BY 4.0 stated in PDF. |
+| Leveraging API Documentation for Constraint-Aware Fuzzing | [arXiv v1](https://arxiv.org/abs/2612.11345) | CC BY 4.0 listed by arXiv. |
 | Language-Based Protocol Testing | [arXiv v2](https://arxiv.org/abs/2509.20308) | CC BY-SA 4.0 listed by arXiv. |
 | High-Performance Generation of Constrained Inputs | [arXiv v3](https://arxiv.org/abs/2511.05987) | CC BY-SA 4.0 listed by arXiv. |
 

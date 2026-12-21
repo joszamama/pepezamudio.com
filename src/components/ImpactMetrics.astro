@@ -16,7 +16,7 @@ const cveCount = vulnerabilityRecords.filter((item) => item.id.startsWith('CVE-'
 const otherAdvisoryCount = vulnerabilityRecords.length - cveCount;
 const metrics = isSpanish ? [
   { value: publishedWorks.length, label: 'Publicaciones', detail: 'Artículos y tutorial revisados por pares', href: '/research/' },
-  { value: '73', label: 'Citas', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
+  { value: '77', label: 'Citas', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
   { value: researchFunding.amount, label: 'Financiación que he conseguido', detail: `${researchFunding.currency} · Para mi investigación`, href: '/impact/#funding' },
   { value: vulnerabilityRecords.length, label: 'Avisos e informes de seguridad', detail: `${cveCount} CVE · ${otherAdvisoryCount} informes más`, href: '/impact/#advisories' },
   { value: institutionCount, label: 'Instituciones de investigación', detail: 'Instituciones con las que he trabajado', href: '/research/#collaborations' },
@@ -25,7 +25,7 @@ const metrics = isSpanish ? [
   { value: contributions.length, label: 'Correcciones aceptadas', detail: `${ownFixCount} mías · ${maintainerFixCount} de mantenedores · ${filedCount} en revisión`, href: '/impact/#fixes' },
 ] : [
   { value: publishedWorks.length, label: 'Publications', detail: 'Peer-reviewed papers & tutorial', href: '/research/' },
-  { value: '73', label: 'Citations', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
+  { value: '77', label: 'Citations', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
   { value: researchFunding.amount, label: 'Funding I raised', detail: `${researchFunding.currency} · My research`, href: '/impact/#funding' },
   { value: vulnerabilityRecords.length, label: 'Security advisories & reports', detail: `${cveCount} CVEs · ${otherAdvisoryCount} other reports`, href: '/impact/#advisories' },
   { value: institutionCount, label: 'Research institutions', detail: 'Institutions I’ve worked with', href: '/research/#collaborations' },
