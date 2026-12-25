@@ -18,7 +18,7 @@ const currentEnglishPath = englishPath(current);
 const englishUrl = new URL(currentEnglishPath, Astro.site).toString();
 const spanishUrl = new URL(spanishPath(current), Astro.site).toString();
 const englishSwitchUrl = hasAlternate ? currentEnglishPath : '/';
-const spanishSwitchUrl = hasAlternate ? spanishPath(current) : '/es/';
+const spanishSwitchUrl = hasAlternate || locale === 'es' ? spanishPath(current) : '/es/';
 const isSpanish = locale === 'es';
 const imageUrl = new URL(image, Astro.site).toString();
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
