@@ -55,7 +55,7 @@ El problema es que, de esta forma, me cierro a conocer a alguien en el lugar en 
 
 Creo que parte de la culpa de todo esto la tiene el doctorado. Me ha cambiado profundamente la manera de pensar, me ha dado oportunidades que jamás habría imaginado tener y también me ha aislado bastante. Durante mucho tiempo he tenido una respuesta bastante cómoda para todas aquellas cosas de mi vida que estaba dejando de lado.
 
-*Cuando termine el doctorado.*
+«*Cuando termine el doctorado*».
 
 Y ahora que estoy a punto de terminarlo, empiezo a darme cuenta de que ya estoy llenando ese futuro de nuevos compromisos profesionales.
 
@@ -83,9 +83,7 @@ Supongo que, inconscientemente, uno espera que ciertas cosas se queden exactamen
 
 Qué curioso que hace tres años me diese tanto miedo pensar en todas las cosas que podía perderme si me quedaba en Sevilla. Últimamente pienso mucho en todas las que me estoy perdiendo por haberme ido.
 
-Y hay algo que me cuesta bastante admitir.
-
-**Me da miedo que todo me salga bien.**
+Y hay algo que me cuesta bastante admitir: Me da miedo que todo me salga bien.
 
 Que consiga una de esas oportunidades con las que llevo años soñando. Que me marche a Estados Unidos, que siga creciendo, que tenga cada vez más reconocimiento, que mi trabajo sea cada vez más importante. Que dentro de unos años esté en una posición profesional que el Pepe de hoy ni siquiera es capaz de imaginar.
 
@@ -106,5 +104,3 @@ Creo que eso es lo que más me cuesta entender de todo esto.
 Pero hoy es Navidad. Estoy en casa.
 
 Y mañana, cuando mis padres se sienten en el salón, me gustaría sentarme con ellos. Probablemente, a los cinco minutos, se nos acabe la conversación.
-
-Esta vez me gustaría quedarme un rato más.
