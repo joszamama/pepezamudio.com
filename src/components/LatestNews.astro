@@ -1,0 +1,49 @@
+---
+import { localizedHref } from '../lib/locale.js';
+
+const { locale = 'en' } = Astro.props;
+const news = [
+  {
+    month: '2026-12', href: '/research/#papers',
+    en: 'ICST 2027 accepted two of our research papers, on Tablao and FanCert.',
+    es: 'Nos aceptaron dos artículos de investigación en ICST 2027, sobre Tablao y FanCert.',
+  },
+  {
+    month: '2026-11', href: '/impact/#media',
+    en: 'The University of Seville announced my Google PhD Fellowship.',
+    es: 'La Universidad de Sevilla anunció que me habían concedido una Google PhD Fellowship.',
+  },
+  {
+    month: '2026-10', href: '/slides/',
+    en: 'I presented Compás at ASE 2026 in Munich.',
+    es: 'Presenté Compás en ASE 2026 en Múnich.',
+  },
+];
+const date = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="wrap news" aria-labelledby="news-title">
+  <h2 id="news-title" class="section-kicker">{locale === 'es' ? 'Últimas noticias' : 'Latest news'}</h2>
+  <ul>
+    {news.map(item => (
+      <li>
+        <a href={localizedHref(item.href, locale)}>
+          <time datetime={item.month}>{date.format(new Date(item.month))}</time>
+          <span>{item[locale]}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .news{display:grid;grid-template-columns:190px 1fr;gap:45px;padding-block:52px;border-bottom:1px solid #d6dfd5}
+  h2{margin:0;align-self:start;padding-top:24px}
+  ul{margin:0;padding:0;list-style:none}
+  li+li{border-top:1px solid #d6dfd5}
+  a{display:grid;grid-template-columns:100px 1fr auto;align-items:baseline;gap:24px;padding:20px 0;font:600 18px/1.5 Manrope,sans-serif;letter-spacing:-.02em}
+  time{font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:#52685d}
+  .arrow{color:#557039}
+  a:hover,a:focus-visible{color:#4a742c;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:900px){.news{grid-template-columns:1fr;gap:12px;padding-block:36px}h2{padding-top:0}}
+  @media(max-width:600px){a{grid-template-columns:1fr auto;gap:6px 12px;font-size:16px}time{grid-column:1/-1}}
+</style>
