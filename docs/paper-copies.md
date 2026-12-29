@@ -19,3 +19,7 @@ The research page links to files in `public/papers/`. Keep the PDF version label
 | High-Performance Generation of Constrained Inputs | [arXiv v3](https://arxiv.org/abs/2511.05987) | CC BY-SA 4.0 listed by arXiv. |
 
 The FANDANGO project guide is listed separately on the research page and is linked to its project site.
+
+## ICST 2027
+
+[Language-Based Partition Testing](../public/papers/language-based-partition-testing.pdf) is the author-provided 12-page manuscript, including the original IEEE notice. Accepted 22 December 2026. The paper reports 59.8% higher mean branch coverage, 93 bugs and 14 vulnerabilities. The earlier abstract on Researchr differs. Use the author PDF for results and the conference programme for acceptance.

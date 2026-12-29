@@ -8,19 +8,23 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
 <Base title="Impact — Pepe Zamudio" description="Research software, bug and security fixes, open bug reports, and public advisories by José Antonio “Pepe” Zamudio Amaya.">
   <div class="wrap page-intro"><div class="eyebrow">Impact</div><h1>Projects, fixes,<br />and reports.</h1><p>Thesis research software, fixes, bug reports and security advisories in other projects, awards, and research funding.</p></div>
   <div class="wrap rule"></div>
-  <section class="wrap work-list" id="projects">{projects.map((project) => <article class="work-item"><div class="work-number">{project.number}<span> / {project.label}</span></div><div class="work-main"><span class="work-kind">{project.kind}</span><h2><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} <span>↗</span></a></h2><p>{project.description}</p><div class="work-links"><a href={project.url} target="_blank" rel="noopener noreferrer">View repository ↗</a>{project.site && <a href={project.site} target="_blank" rel="noopener noreferrer">Visit website ↗</a>}{project.story && <a href={project.story} target="_blank" rel="noopener noreferrer">Read paper ↗</a>}</div></div></article>)}</section>
+  <section class="wrap work-list" id="projects">{projects.map((project) => <article class="work-item"><div class="work-number">{project.number}<span> / {project.label}</span></div><div class="work-main"><span class="work-kind">{project.kind}</span><h2><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} <span>↗</span></a></h2><p>{project.description}</p><div class="work-links"><a href={project.url} target="_blank" rel="noopener noreferrer">{project.package ? 'View package' : 'View repository'} ↗</a>{project.site && <a href={project.site} target="_blank" rel="noopener noreferrer">Visit website ↗</a>}{project.story && <a href={project.story} target="_blank" rel="noopener noreferrer">Read paper ↗</a>}</div></div></article>)}</section>
   <section class="wrap software-reach" id="software-reach" aria-labelledby="reach-title">
     <div class="section-heading"><div><span class="section-kicker">Open-source reach</span><h2 class="section-title" id="reach-title">Software reach.</h2></div></div>
     <div class="reach-grid">
       <div class="reach-card"><strong>{starCount.toLocaleString('en-US')}</strong><h3>GitHub stars</h3><p>Across my {softwareReach.repositoryCount} public, non-fork repositories in my account and the Fandango organization I founded.</p><ul>{softwareReach.stars.map((item) => <li><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name} <span>{item.count.toLocaleString('en-US')} ↗</span></a></li>)}</ul></div>
       <div class="reach-card"><strong>{downloadCount.toLocaleString('en-US')}</strong><h3>Software downloads, all time</h3><p>PyPI downloads of Fandango, Fanbase and Parsarium, the public Fandango package on GitHub, and release assets across my public repositories. These are download events, not unique users.</p><ul>{softwareReach.downloads.map((item) => <li><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name} <span>{item.count.toLocaleString('en-US')} ↗</span></a></li>)}</ul></div>
+      <div class="reach-card pr-summary"><strong>{softwareReach.mergedPRs}</strong><div><h3>Merged pull requests on GitHub</h3><p>In 2026, {softwareReach.mergedPRs2026} of my PRs were merged, including {softwareReach.externalPRs2026} outside my account and Fandango. PRs include tests, documentation and backports. The fixes below count each resolved problem once.</p>
+        <a href="https://github.com/search?q=is%3Apr+author%3Ajoszamama+is%3Amerged&type=pullrequests" target="_blank" rel="noopener noreferrer">All public merged PRs ↗</a>
+        <a href="https://github.com/flamapy/flamapy/pull/6" target="_blank" rel="noopener noreferrer">Fandango in FlamaPy ↗</a></div>
+      </div>
     </div>
     <p class="reach-date">Snapshot checked {softwareReach.checked}.</p>
   </section>
   <ImpactRecords />
   <section class="wrap funding" id="funding" aria-labelledby="funding-title">
     <div><span class="section-kicker">Research support</span><h2 class="section-title" id="funding-title">Funding raised.</h2></div>
-    <div class="funding-card"><div class="funding-value"><strong>{researchFunding.amount}</strong><span>{researchFunding.currency}</span></div><p>I secured this funding to continue my work on faster input generation, feature-focused test suites, and open tools for testing complex software.</p></div>
+    <div class="funding-card"><div class="funding-value"><strong>{researchFunding.amount}</strong><span>{researchFunding.currency} per year · 2 years</span></div><p>I secured this funding to continue my work on faster input generation, feature-focused test suites, and open tools for testing complex software.</p></div>
   </section>
   <section class="wrap awards" id="awards" aria-labelledby="awards-title">
     <div class="section-heading"><div><span class="section-kicker">Recognition</span><h2 class="section-title" id="awards-title">Awards.</h2></div></div>
@@ -40,6 +44,9 @@ const downloadCount = softwareReach.downloads.reduce((total, item) => total + it
 
 <style>
   .software-reach{padding-top:110px}
+  .reach-card.pr-summary{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+  .pr-summary h3{margin-top:0}.pr-summary p{max-width:740px;margin-bottom:8px}.pr-summary a{display:inline-block;font-size:13px;font-weight:700;margin:4px 18px 0 0;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:700px){.reach-card.pr-summary{grid-template-columns:1fr;gap:12px}}
   .reach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .reach-card{background:#e9eee5;border-radius:20px;padding:30px;min-height:320px;display:flex;flex-direction:column}
   .reach-card strong{font:800 clamp(52px,6vw,78px)/1 'Manrope',sans-serif;letter-spacing:-.07em;color:#253b3c}

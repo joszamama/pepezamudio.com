@@ -4,6 +4,7 @@ import { localizedHref } from '../lib/locale.js';
 const locale = Astro.props.locale ?? 'en';
 const isSpanish = locale === 'es';
 
+const accepted = publications.filter((item) => item.accepted).length;
 const publishedWorks = publications.filter((item) => item.kind === 'paper');
 const vulnerabilityRecords = advisories.filter((item) => !item.informational);
 const institutionCount = new Set(collaborations.flatMap((item) => item.institutions)).size;
@@ -15,18 +16,18 @@ const ownFixCount = contributions.length - maintainerFixCount;
 const cveCount = vulnerabilityRecords.filter((item) => item.id.startsWith('CVE-')).length;
 const otherAdvisoryCount = vulnerabilityRecords.length - cveCount;
 const metrics = isSpanish ? [
-  { value: publishedWorks.length, label: 'Publicaciones', detail: 'Artículos y tutorial revisados por pares', href: '/research/' },
-  { value: '77', label: 'Citas', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
-  { value: researchFunding.amount, label: 'Financiación que he conseguido', detail: `${researchFunding.currency} · Para mi investigación`, href: '/impact/#funding' },
+  { value: publishedWorks.length, label: 'Artículos y tutorial', detail: `${publishedWorks.length - accepted} publicados · ${accepted} aceptados`, href: '/research/' },
+  { value: softwareReach.citations, label: 'Citas', detail: `Google Scholar · ${softwareReach.citations2026} ${isSpanish ? 'en' : 'in'} 2026`, href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
+  { value: researchFunding.amount, label: 'Financiación que he conseguido', detail: `${researchFunding.currency} al año · 2 años`, href: '/impact/#funding' },
   { value: vulnerabilityRecords.length, label: 'Avisos e informes de seguridad', detail: `${cveCount} CVE · ${otherAdvisoryCount} informes más`, href: '/impact/#advisories' },
   { value: institutionCount, label: 'Instituciones de investigación', detail: 'Instituciones con las que he trabajado', href: '/research/#collaborations' },
   { value: starCount, label: 'Estrellas en GitHub', detail: 'En mis repositorios públicos', href: '/impact/#software-reach' },
   { value: `${Math.floor(downloadCount / 1000)}k+`, label: 'Descargas de software', detail: 'Histórico · paquetes y versiones', href: '/impact/#software-reach' },
   { value: contributions.length, label: 'Correcciones aceptadas', detail: `${ownFixCount} mías · ${maintainerFixCount} de mantenedores · ${filedCount} en revisión`, href: '/impact/#fixes' },
 ] : [
-  { value: publishedWorks.length, label: 'Publications', detail: 'Peer-reviewed papers & tutorial', href: '/research/' },
-  { value: '77', label: 'Citations', detail: 'Google Scholar', href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
-  { value: researchFunding.amount, label: 'Funding I raised', detail: `${researchFunding.currency} · My research`, href: '/impact/#funding' },
+  { value: publishedWorks.length, label: 'Papers & tutorial', detail: `${publishedWorks.length - accepted} published · ${accepted} accepted`, href: '/research/' },
+  { value: softwareReach.citations, label: 'Citations', detail: `Google Scholar · ${softwareReach.citations2026} ${isSpanish ? 'en' : 'in'} 2026`, href: 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ' },
+  { value: researchFunding.amount, label: 'Funding I raised', detail: `${researchFunding.currency} per year · 2 years`, href: '/impact/#funding' },
   { value: vulnerabilityRecords.length, label: 'Security advisories & reports', detail: `${cveCount} CVEs · ${otherAdvisoryCount} other reports`, href: '/impact/#advisories' },
   { value: institutionCount, label: 'Research institutions', detail: 'Institutions I’ve worked with', href: '/research/#collaborations' },
   { value: starCount, label: 'GitHub stars', detail: 'Across my public repositories', href: '/impact/#software-reach' },

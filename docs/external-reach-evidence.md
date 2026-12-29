@@ -1,5 +1,14 @@
 # External project reach snapshot
 
+29 December 2026. The current snapshot is in src/lib/data.js. The tables below document the previous snapshot.
+
+Rechecked GitHub pull request and issue states, public advisory links and stars. file-format #97 and #99 merged on 28 December. FlamaPy maintainers confirmed resolution of flamapy_fw #105 on 23 December. Added ten public reports previously absent, excluding contact requests. Total 53 fixes (32 by the author, 21 by maintainers), 69 pending public reports, nine advisories, two informational records and two regression tests. No private disclosures were added.
+
+PyPI totals refreshed via Pepy. Added the npm API's 21–28 December downloads to the prior totals through 20 December. Crates.io direct API unavailable. The four Rust counts are rounded Shields.io crates/d estimates. MantisBT required sign-in for file #825 and #826, so these two records retain their prior status.
+
+## Historical snapshot
+
+
 Checked 21 December 2026 (previous snapshot: 23 November 2026). These counts appear beside each project in the "Fixes, reports & advisories" list on Impact. They describe whole repositories or packages, not the number of affected installations or users. Download events include repeat and automated installations.
 
 ## GitHub stars

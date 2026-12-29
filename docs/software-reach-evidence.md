@@ -1,5 +1,16 @@
 # Software reach snapshot
 
+Checked 29 December 2026. The earlier snapshot is preserved below for comparison.
+
+- Public non-fork repositories via GitHub REST, 27 with 6 stars in joszamama and 13 with 185 stars in fandango-fuzzer, including Tablao. Total 40 and 191.
+- Pepy all-time counts for fandango-fuzzer (231,681), fanbase (15,517) and parsarium (1,749). Public GitHub assets across these 40 repositories contributed 53 Fanbase and 10 Fanbase CLI downloads. GitHub Packages reported 71 for fanbase-coverage. Total 249,081 events.
+- Google Scholar reported 82 citations, 61 in 2026, h-index 4.
+- GitHub search for `author:joszamama is:pr is:merged` yielded 595 unique public PRs over six pages. 105 merged in 2026, 38 outside joszamama and fandango-fuzzer. This includes backports, tests and non-code changes. The Impact list counts fixes separately, once per problem, and includes fixes by maintainers.
+- The December CV specifies USD 70,000 per year for two years. Archived CV PDFs retain their original dates and figures.
+
+## Historical snapshot
+
+
 Checked 21 December 2026 (previous snapshot: 23 November 2026). These are public, all-time download events and repository stars, not unique users. Counts are a snapshot and should be refreshed before a future CV update.
 
 ## GitHub stars

@@ -1,7 +1,10 @@
 ---
 const { paper, index, locale = 'en' } = Astro.props;
 const isSpanish = locale === 'es';
-const recordLabel = isSpanish
+const acceptanceDate = paper.accepted && new Date(paper.accepted).toLocaleDateString(isSpanish ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const recordLabel = paper.accepted || paper.scheduled
+  ? isSpanish ? 'Programa del congreso' : 'Conference programme'
+  : isSpanish
   ? paper.kind === 'preprint' ? 'Ficha en arXiv' : paper.kind === 'guide' ? 'Guía del proyecto' : 'Ficha de la publicación'
   : paper.kind === 'preprint' ? 'arXiv record' : paper.kind === 'guide' ? 'Project guide' : 'Publication record';
 const translatedTerms = {
@@ -22,11 +25,12 @@ const translate = (value) => isSpanish ? Object.entries(translatedTerms).reduce(
 <article class="paper" data-methods={paper.methods?.join(' ')} data-year={paper.year}>
   <div class="paper-number" data-paper-number>{String(index + 1).padStart(2, '0')} / {paper.year}</div>
   <div>
-    <div class="paper-venue">{translate(paper.venue)}</div>
+    <div class="paper-venue">{translate(paper.venue)}{paper.accepted && <> · <time datetime={paper.accepted}>{isSpanish ? 'Aceptado el' : 'Accepted'} {acceptanceDate}</time></>}{paper.scheduled && (isSpanish ? ' · Programado' : ' · Scheduled')}</div>
     <h3>{paper.title}</h3>
     <p class="paper-authors">{paper.authors}</p>
     <div class="paper-links">
       {paper.pdf && <a class="paper-pdf" href={paper.pdf} target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label={isSpanish ? `Leer PDF de ${paper.title}` : `Read local PDF of ${paper.title}`}>{isSpanish ? 'Leer PDF' : 'Read PDF'} ↗</a>}
+      {paper.code && <a href={paper.code} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Código y datos' : 'Code and data'} ↗</a>}
       <a href={paper.url} target="_blank" rel="noopener noreferrer">{recordLabel} ↗</a>
     </div>
     {paper.pdfNote && <p class="paper-note">{translate(paper.pdfNote)}{paper.licenseUrl && <> · <a href={paper.licenseUrl} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Licencia' : 'License'} ↗</a></>}{paper.sourceUrl && <> · <a href={paper.sourceUrl} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Fuente del preprint' : 'Preprint source'} ↗</a></>}</p>}

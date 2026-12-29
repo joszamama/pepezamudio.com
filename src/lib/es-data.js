@@ -2,11 +2,15 @@
 export const projectCopy = {
   Fandango: { kind: 'Fuzzing basado en lenguajes', description: 'Genera pruebas a partir de gramáticas, restricciones escritas en Python y búsqueda evolutiva.', label: 'Herramienta de código abierto' },
   'Compás': { kind: 'Pruebas centradas en características', description: 'Un prototipo que acota una gramática a las características que se quieren poner a prueba.', label: 'Herramienta de código abierto' },
-  Parsarium: { kind: 'Banco de pruebas de analizadores', description: 'Un banco de pruebas abierto con 1.163 analizadores reales de 16 formatos y ocho lenguajes, cada uno con un entorno Docker fijado y listo para ejecutar, comparar y hacer fuzzing.', label: 'Banco de pruebas abierto · en desarrollo' },
+  Tablao: { kind: 'Pruebas de partición basadas en lenguajes', description: 'Tablao identifica clases de entradas válidas en una especificación de Fandango y genera pruebas de cada clase por turnos. En ocho formatos cubrió de media un 59,8 % más de ramas que la mejor alternativa con el mismo número de entradas válidas.', label: 'Herramienta de código abierto' },
+  Parsarium: { kind: 'Banco de pruebas de analizadores', description: 'Un banco de pruebas con 1.163 paquetes de análisis de 16 formatos y ocho lenguajes, cada uno con un entorno Docker fijado y listo para ejecutar, comparar y hacer fuzzing.', label: 'Banco de pruebas · en desarrollo' },
   Fanbase: { kind: 'Especificaciones reutilizables', description: 'Una colección pública de especificaciones de formatos para Fandango, con una herramienta para encontrarlas e instalarlas.', label: 'Herramienta de código abierto' },
 };
 
 export const contributionCopy = {
+  'https://github.com/mmalecot/file-format/pull/97': { title: 'Distinguir texto plano de pcapng', detail: 'PR #97 integrado · reconoce el texto que empieza por LF CR CR LF' },
+  'https://github.com/mmalecot/file-format/pull/99': { title: 'Reconocer XML en UTF-16', detail: 'PR #99 integrado · identifica el XML en lugar de tratarlo como datos binarios' },
+  'https://github.com/flamapy/flamapy_fw/issues/105': { title: 'Eliminar la dependencia de SAT del núcleo de FlamaPy', detail: 'Los mantenedores confirmaron la corrección el 23 de diciembre. Solo la extensión SAT requiere python-sat.' },
   'https://github.com/Universal-Variability-Language/java-fm-metamodel/pull/43': { title: 'Análisis de floor, ceil y len sobre atributos en las restricciones', detail: 'Corregido por los mantenedores tras mi informe (PR #43, aún sin publicar) · estas restricciones se analizan y evalúan en lugar de lanzar EmptyStackException' },
   'https://github.com/opencv/opencv/pull/31108': { title: 'Decodificación de BMP de 16 bits con BI_BITFIELDS y cabecera V4 o V5', detail: 'PR #31108 (4.x) y PR #31670 (5.x) integrados · estas imágenes se decodifican en lugar de devolver una imagen vacía' },
   'https://github.com/buger/jsonparser/pull/297': { title: 'Números fuera del rango de float64 notificados como fuera de rango, no como mal formados', detail: 'PR #297 integrado, publicado en v1.7.0 · las nuevas ParseFloatWithRangeError y GetFloatWithRangeError distinguen estos números de los mal formados' },
@@ -80,9 +84,10 @@ export const honorCopy = {
 };
 
 export const collaborationCopy = {
-  'CISPA Helmholtz Center for Information Security': { place: 'Saarbrücken, Alemania', work: 'Fandango, Compás, inyección XML y pruebas basadas en lenguajes' },
+  'CISPA Helmholtz Center for Information Security': { place: 'Saarbrücken, Alemania', work: 'Fandango, Tablao, FanCert, Compás y tutoriales de pruebas de software' },
   'Max Planck Institute for Security and Privacy': { place: 'Bochum, Alemania', work: 'Generación de pruebas centradas en características con Compás' },
   'University of Seville': { institution: 'Universidad de Sevilla', place: 'Sevilla, España', work: 'Compás, WebSPL, XatkitSPL y líneas de productos software' },
+  'University of Passau': { institution: 'Universidad de Passau', place: 'Passau, Alemania', work: 'Pruebas de partición basadas en lenguajes con Tablao' },
   'TU Graz': { place: 'Graz, Austria', work: 'Análisis de modelos de características en sistemas de recomendación' },
   'Universidad Pablo de Olavide': { place: 'Sevilla, España', work: 'Optimización y algoritmos heurísticos' },
   'LIST · University of Luxembourg': { institution: 'LIST · Universidad de Luxemburgo', place: 'Luxemburgo', work: 'XatkitSPL · generación de chatbots con líneas de productos software' },
@@ -91,6 +96,16 @@ export const collaborationCopy = {
 };
 
 export const filedReportCopy = {
+  'https://github.com/andreasgal/node-wav/issues/10': 'Falla la lectura de algunos WAV válidos de coma flotante de 32 bits',
+  'https://github.com/oozcitak/xmlbuilder2/issues/294': 'Las entidades internas de la DTD se conservan como texto literal',
+  'https://github.com/TobiasNickel/tXml/issues/71': 'Las entidades del DOCTYPE quedan como texto aunque se active la decodificación',
+  'https://github.com/agronholm/cbor2/issues/394': 'Los números de precisión arbitraria pierden precisión al decodificarse',
+  'https://github.com/brianolson/cbor_py/issues/26': 'El decodificador en C rechaza longitudes válidas de enteros grandes',
+  'https://github.com/tensorflow/tensorflow/issues/130165': 'Gestión de fallos de asignación temporal en Conv2D para CPU',
+  'https://github.com/chinedufn/psd/issues/70': 'Gestión de datos de imagen incompletos en PSD',
+  'https://github.com/PelionIoT/cbor-sync/issues/6': 'Reserva de memoria al decodificar matrices',
+  'https://github.com/creationix/msgpack-js/issues/25': 'Uso de memoria al leer longitudes de matrices',
+  'https://github.com/RuedigerMoeller/fast-serialization/issues/358': 'Validación del tamaño de matrices al deserializar',
   'https://github.com/Tencent/rapidjson/issues/2433': 'Rechaza el cero con un exponente positivo grande (0e309) por ser demasiado grande',
   'https://issues.apache.org/jira/browse/IMAGING-397': 'Los datos de imagen PSD truncados se decodifican sin error, leyendo hasta el tamaño declarado completo',
   'https://github.com/andrewschaaf/node-parse-raw-http/issues/7': 'Todo cuerpo chunked con datos falla con «got CRLF too soon»',
@@ -125,8 +140,6 @@ export const filedReportCopy = {
   'https://github.com/rochars/wavefile/issues/47': 'Lee como muestra el byte de relleno tras un bloque data de tamaño impar',
   'https://github.com/hjson/hjson-py/issues/47': 'Los números fuera del rango de float lanzan OverflowError',
   'https://github.com/unjs/nanotar/issues/83': 'Los enlaces con destinos largos aparecen con la ruta del destino',
-  'https://github.com/mmalecot/file-format/issues/96': 'Un texto que empieza por LF CR CR LF se detecta como pcapng',
-  'https://github.com/mmalecot/file-format/issues/98': 'El XML en UTF-16 se detecta como datos binarios',
   'https://github.com/kornelski/xml-rs/issues/100': 'Rechaza un DOCTYPE con «[» justo después del nombre',
   'https://github.com/quininer/cbor4ii/issues/63': 'Rechaza valores simples no asignados',
   'https://github.com/cryptix/wav/issues/25': 'ReadRawSample devuelve una muestra más de las que tiene el archivo',
