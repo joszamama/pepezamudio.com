@@ -35,7 +35,7 @@ def check_text(lang,pages,data):
     assert papers['matcom']['authors']=='Eva Barrena, Sergio Bermudo, A. G. Hernández-Díaz, A. D. López-Sánchez, José A. Zamudio'
     for k in four[:3]: assert papers[k]['authors'].split(', ')[0]=='José Antonio Zamudio Amaya'
     assert papers['fancert']['authors'].split(', ')[2]=='José Antonio Zamudio Amaya'
-    for s in ('Google PhD Fellow','CISPA','Fandango','Compás','Tablao','2027'): need(s)
+    for s in ('Google PhD Fellowship','CISPA','Fandango','Compás','Tablao','2027'): need(s)
     assert body.count('DoGFuzz')==1 and 'DoGFuzz' in pages[2].split('Preprints')[-1] and 'Preprints' in pages[2]
     need('ICSE 2027 Scheduled' if en else 'ICSE 2027 Programado')
     assert words(pages[1]).count('firstauthor' if en else 'primerautor')==4
@@ -71,12 +71,12 @@ def check_text(lang,pages,data):
     for s in ['MATCOM 2025','Gurobi','Peach','ISLa','38.5','59.8','1355','93','14','26','100','Accepted' if en else 'Aceptado']: need(s,region)
     assert 'matcom2024' not in compact
 
-    assert pages[0].startswith('José Antonio Zamudio Amaya\n'+('PhD Researcher at CISPA' if en else 'Investigador predoctoral en CISPA'))
+    assert pages[0].startswith('José Antonio Zamudio Amaya\n'+('PhD Researcher at CISPA' if en else 'Doctorando en CISPA'))
     assert all(c not in body for c in ('—', '@cispa', '\ufffd', '\x00'))
     contact=['jose.zamudio [at] cispa.de','pepezamudio.com','Google Scholar','ORCID','github.com/joszamama','LinkedIn']
     positions=[pages[0].find(k) for k in contact+['Research Projects and results' if en else 'Investigación Proyectos y resultados']]
     assert min(positions)>=0 and positions==sorted(positions),positions
-    for term in ('CISPA','Python','Google PhD Fellowship','OpenCV','TensorFlow','GnuTLS','OSS-Fuzz',
+    for term in ('CISPA','Python','Google PhD Fellowship','OpenCV','TensorFlow','Compás','OSS-Fuzz',
                  'first author of Fandango' if en else 'primer autor de Fandango',
                  'Tablao accepted at ICST 2027' if en else 'Tablao aceptado en ICST 2027',
                  'ISSTA 2025','ASE 2026','MATCOM 2025','ICST 2027','93','14',
@@ -89,7 +89,7 @@ def check_text(lang,pages,data):
     labels=['Software engineering','Security Vulnerability discovery','AI4SE'] if en else ['Ingeniería del software','Seguridad Vulnerabilidades','AI4SE']
     order=[research.index(words(label)) if words(label) in research else -1 for label in labels]
     assert min(order)>=0 and order==sorted(order),labels
-    for i,keys in enumerate([('Python','29','1355','ISLa'),('Tablao','93','14','FanCert','GnuTLS'),('182','51','27','OSS-Fuzz')]):
+    for i,keys in enumerate([('Compás','26','100'),('Tablao','93','14'),('182','51','27','OSS-Fuzz')]):
         for key in keys:
             need(key, research[order[i]:(order+[len(research)])[i+1]])
     for term in ('AI for software testing','IA y pruebas de software'):
@@ -103,6 +103,8 @@ def check_text(lang,pages,data):
         need(org,end[0])
     for key in ('issues','projects','mine'):
         need(str(data['counts'][key]),first)
+    need('GnuTLS',words(pages[1]))
+    need('I coauthored an unpublished study' if en else 'Soy coautor de un estudio aún sin publicar',words(pages[3]))
     for k in ('XatkitSPL','WebSPL','TensorFlow','FlamaPy','OpenCV','parse5','Z3','C++','Python','Java','Rust','GitHub','SWT-bench Lite'):
         assert k in body, k
     for k in ('51','27','182','83.7','23.7','39','159','PyPI','OSS-Fuzz'):

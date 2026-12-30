@@ -74,6 +74,7 @@ for path in sorted(documents):
                 if parts.fragment:
                     assert f'id="{parts.fragment}"' in html, url
 
+    assert {u for u in urls if 'linkedin.com/in/' in u} == {'https://www.linkedin.com/in/pepezamudio/'}
     for row in [*data['publications'],*data['notices'],*[i for g in data['pressGroups'] for i in g['items']]]:
         assert row['url'] in urls, row['url']
     print(path.name, len(pages),'pages,',len(urls),'unique links')

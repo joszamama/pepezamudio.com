@@ -32,13 +32,13 @@ def overview(d, data):
         'Google PhD Fellowship en ingeniería del software y lenguajes de programación. <b>70 000 dólares al año durante dos años</b>.'),'2026',data['funding']['url'])
     d.section(t('Research experience','Experiencia investigadora'),t('Research timeline','Trayectoria'),d.site('/about/#path-title'))
     record('Saarbrücken',t(
-        'I lead Fandango with Andreas Zeller and seven other PhD researchers. One of the seven theses I supervised led to a paper at ISSTA 2025.',
-        'Lidero Fandango con Andreas Zeller y otros siete doctorandos. He dirigido siete trabajos, uno de los cuales dio lugar a un artículo en ISSTA 2025.'),
+        'I lead Fandango’s Python development with Andreas Zeller and seven other PhD researchers. One of the seven theses I supervised led to a paper at ISSTA 2025.',
+        'Desarrollo Fandango en Python con Andreas Zeller y siete doctorandos. De los siete trabajos que dirigí, uno dio lugar a un artículo en ISSTA 2025.'),
         t('Oct 2023 - present','Desde oct 2023'), 'https://cispa.de/',
         title=t('Doctoral researcher in systems security · CISPA','Investigador predoctoral en seguridad de sistemas · CISPA'))
     record('Bochum',t(
-        'I developed Compás to steer tests toward specific code. Across ten formats, the share of inputs reaching that code rose from 26% to 100% on average.',
-        'Desarrollé Compás para probar partes concretas del código. En diez formatos, la proporción media de entradas que las alcanzaron pasó del 26 % al 100 %.'),
+        'I worked with Marcel Böhme on Compás. It rewrites a test specification so every generated file uses a feature chosen by the developer.',
+        'Trabajé con Marcel Böhme en Compás. La herramienta adapta una especificación para que cada archivo incluya la característica que se quiere probar.'),
         t('Sep - Dec 2025','Sep - dic 2025'),d.site('/research/#compas'),
         title=t('Visiting researcher · Max Planck Institute for Security and Privacy','Investigador visitante · Max Planck Institute for Security and Privacy'))
     record(t('Seville','Sevilla'),t(
@@ -104,8 +104,8 @@ def papers(d, data):
            'We tested feature combinations in file readers and found 93 bugs and 14 vulnerabilities. At the same valid-file limit, Tablao covered 59.8% more branches on average across eight formats. We compared it with the better of Fandango and Peach on each format.',
            'Al probar combinaciones de características hallamos 93 fallos y 14 vulnerabilidades en lectores de archivos. Con el mismo límite de archivos válidos, Tablao cubrió de media un 59,8 % más de ramas en ocho formatos. En cada uno lo comparamos con el mejor resultado de Fandango y Peach.')
     record('fancert',t('coauthor','coautor'),
-           'We used differential testing to compare X.509 certificate validation across three libraries and found a vulnerability in GnuTLS.',
-           'Mediante pruebas diferenciales comparamos la validación de certificados X.509 en tres bibliotecas y descubrimos una vulnerabilidad en GnuTLS.')
+           'Comparing X.509 certificate validation across three libraries revealed a vulnerability in GnuTLS.',
+           'Las diferencias entre tres bibliotecas al validar certificados X.509 revelaron una vulnerabilidad en GnuTLS.')
     record('compas',first,
            'Compás lets testers select features of generated files. Across ten formats, the average share of inputs reaching the targeted code rose from 26% to 100%.',
            'Compás permite elegir las características de los archivos generados. En diez formatos, la proporción media de entradas que alcanzaron el código de interés pasó del 26 % al 100 %.')
@@ -156,9 +156,9 @@ def software(d,data):
     d.start(t('Research software and open source','Software de investigación y código abierto'))
     d.section(t('Systems and experiments','Sistemas y experimentos'),t('Projects','Proyectos'),d.site('/projects/'))
     d.row('Fandango',t(
-        'I wrote the first command-line interface (CLI) in Python. I separated candidate selection, scoring and search parameters, then capped input growth to limit memory use on long runs. I review code, investigate bug reports and prepare releases.',
-        'Escribí en Python la primera interfaz de línea de comandos (CLI). Separé la selección de candidatos, la puntuación y el ajuste de parámetros. Limité el tamaño de las entradas para controlar el consumo de memoria. Reviso código, investigo fallos y preparo versiones.'),
-        t('Creator and lead','Creador y responsable'),repo['fandango'])
+        'I designed the search algorithm in Python and lead code reviews and releases. I separated input selection, scoring and search settings so I could limit memory use without setting a time limit on test runs.',
+        'Diseñé el algoritmo de búsqueda en Python, reviso código y preparo versiones. Separé la selección de entradas, su puntuación y los parámetros de búsqueda para limitar el uso de memoria sin poner fin a las pruebas largas.'),
+        t('Lead developer','Desarrollo'),repo['fandango'])
     total_es=f'{n["softwareDownloads"]:,}'.replace(',',' ')
     d.row(t('Distribution','Distribución'),t(
         f'I founded the Fandango organization, which hosts {n["repos"]} public repositories. Across my projects, PyPI and GitHub recorded {n["softwareDownloads"]:,} downloads, including {reach(d,data)} for Fandango. Counts include repeat and automated downloads.',

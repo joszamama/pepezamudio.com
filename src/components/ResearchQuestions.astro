@@ -44,8 +44,8 @@ const stories = storiesFor(locale).filter(story => story.thesis);
         ? <>A veces, la única pista de que hay un fallo de seguridad es que un programa acepta un mensaje que debería rechazar. Estudio dónde está ese límite.</>
         : <>Sometimes the only sign of a security flaw is that a program accepts a message it should have rejected. I test where programs draw that line.</>}</p>
       <p>{es
-        ? <><a href={local('/research/#fancert')}>FanCert</a> nos ayudó a detectar una vulnerabilidad en GnuTLS al comparar cómo tres bibliotecas validan certificados.</>
-        : <><a href={local('/research/#fancert')}>FanCert</a> let us compare how three libraries validate certificates. We found a vulnerability in GnuTLS.</>}</p>
+        ? <><a href={local('/research/#fancert')}>FanCert</a> compara cómo validan los certificados tres bibliotecas. El equipo detectó una vulnerabilidad en GnuTLS.</>
+        : <><a href={local('/research/#fancert')}>FanCert</a> compares how three libraries validate the same certificates. The team found a vulnerability in GnuTLS.</>}</p>
       <p>{es
         ? <><a href={local('/research/#xavier')}>XAVIER</a> prueba si un servicio web es vulnerable a la inyección de XML. ¿Puede confundir lo que escribes en un formulario con parte de la estructura del mensaje?</>
         : <><a href={local('/research/#xavier')}>XAVIER</a> tests web services for XML injection. Can a service mistake something you typed into a form for part of the structure of the message?</>}</p>

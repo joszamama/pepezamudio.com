@@ -27,8 +27,8 @@ const university = es ? 'Universidad de Sevilla' : 'University of Seville';
       <ol slot="events" class="period-events" aria-label={es ? 'Durante el doctorado' : 'During my PhD'}>
         <TimelineEntry {locale} from="2026-12" id="phd-results">
           <p>{es
-            ? <>ICST 2027 aceptó dos de nuestros artículos. Con <a href={paper('tablao')}>Tablao</a> encontramos 93 fallos y 14 vulnerabilidades en lectores de archivos. Con <a href={paper('fancert')}>FanCert</a> descubrimos una vulnerabilidad en la forma en que GnuTLS valida los certificados.</>
-            : <>ICST 2027 accepted two of our papers. With <a href={paper('tablao')}>Tablao</a> we found 93 bugs and 14 vulnerabilities in file readers. With <a href={paper('fancert')}>FanCert</a> we uncovered a vulnerability in how GnuTLS validates certificates.</>}</p>
+            ? <>ICST 2027 aceptó nuestro artículo sobre <a href={paper('tablao')}>Tablao</a>, con el que encontramos 93 fallos y 14 vulnerabilidades en lectores de archivos. También aceptó el de <a href={paper('fancert')}>FanCert</a>, del que soy coautor.</>
+            : <>ICST 2027 accepted our paper on <a href={paper('tablao')}>Tablao</a>, which we used to find 93 bugs and 14 vulnerabilities in file readers. I also coauthored the accepted paper on <a href={paper('fancert')}>FanCert</a>.</>}</p>
           <p>{es
             ? <>En el preprint de <a href={paper('dogfuzz')}>DoGFuzz</a> contamos cómo usamos <a href={local('/#ai')}>modelos de lenguaje</a> para convertir la documentación de una API en reglas para generar pruebas. Una de ellas reveló un error de cálculo en TensorFlow que ayudamos a corregir.</>
             : <>In our <a href={paper('dogfuzz')}>DoGFuzz preprint</a> we showed how to use <a href={local('/#ai')}>language models</a> to turn API documentation into rules for generating tests. One test caught a counting error in TensorFlow that we helped fix.</>}</p>

@@ -6,8 +6,8 @@ from xml.sax.saxutils import escape
 
 
 def banner(d):
-    return d.t('PhD Researcher at CISPA   /   Google PhD Fellow 2026   /   Saarbrücken, Germany',
-               'Investigador predoctoral en CISPA   /   Google PhD Fellow 2026   /   Saarbrücken')
+    return d.t('PhD Researcher at CISPA   /   Google PhD Fellowship 2026   /   Saarbrücken',
+               'Doctorando en CISPA   /   Google PhD Fellowship 2026   /   Saarbrücken')
 
 
 def receiver(d):
@@ -40,8 +40,8 @@ def agent_specs(d, left=111):
 def agent_tests(d, left=111):
     t=d.t
     d.row(t('Test agent','Agente de pruebas'),t(
-        'Marius Smytzek and I built an agent that generates tests from bug reports and ranks them by how likely they are to reproduce the bug. It scored <b>83.7%</b> on SWT-bench Lite.',
-        'Marius Smytzek y yo creamos un agente que genera pruebas a partir de informes de fallos y las ordena según la probabilidad de reproducir el fallo. Obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
+        'I coauthored an unpublished study with Marius Smytzek on generating and ranking regression tests from bug reports. The team’s agent scored <b>83.7%</b> on SWT-bench Lite.',
+        'Soy coautor de un estudio aún sin publicar con Marius Smytzek sobre cómo generar pruebas a partir de informes de fallos. El agente del equipo obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
         url=d.site('/#ai'),left=left)
 
 

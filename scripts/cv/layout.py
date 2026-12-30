@@ -155,7 +155,7 @@ class CV:
                 ('Google Scholar','https://scholar.google.es/citations?user=uhmSfGUAAAAJ'),
                 ('ORCID','https://orcid.org/0000-0002-5025-7424'),
                 ('github.com/joszamama','https://github.com/joszamama'),
-                ('LinkedIn','https://www.linkedin.com/in/joszamama/'),
+                ('LinkedIn','https://www.linkedin.com/in/pepezamudio/'),
             ]
             spacing=(WIDTH-sum(text_width(s,9.55,MED) for s,u in contact))/(len(contact)-1)
             assert spacing>6
