@@ -1,9 +1,11 @@
 ---
-title: "¿Cómo probamos una misma función de muchas formas distintas?"
-description: "Con dos conjuntos de GIF ejecutamos exactamente el mismo porcentaje del código del lector. Si acabaras de corregir un fallo al reproducir animaciones, ¿con cuál de los dos te quedarías?"
+title: "Dos conjuntos de pruebas, la misma cobertura y resultados distintos"
+description: "Con ambos ejecutamos el 39,9 % del código. Acabas de corregir un fallo que afecta a una característica concreta. ¿Qué pruebas repetirías?"
+share: "La misma cobertura. ¿Qué pruebas repetirías?"
 story: "Compás"
 project: "compas"
 thesis: true
+home: "me permite elegir qué característica quiero probar a fondo y generar miles de archivos que la incluyan, mientras varío las demás."
 order: 2
 ---
 

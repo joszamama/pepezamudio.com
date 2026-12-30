@@ -1,9 +1,11 @@
 ---
-title: "¿Cómo cubrimos más combinaciones de funciones sin hacer más pruebas?"
-description: "¿Qué ganamos al agrupar las pruebas y qué ganamos al repartirlas por turnos? Quitamos una de las dos ideas de Tablao para averiguar qué fallos se nos escapaban."
+title: "Por qué importan las primeras 30 pruebas"
+description: "Dejamos de generar archivos por turnos y aun así encontramos 90 de los 93 fallos. La diferencia se aprecia al mirar los primeros 30 archivos."
+share: "Por qué importan las primeras 30 pruebas"
 story: "Tablao"
 project: "tablao"
 thesis: true
+home: "identifica las combinaciones de características que admite un formato y las prueba por turnos, incluso las que rara vez aparecen al azar."
 order: 3
 example: "png"
 ---

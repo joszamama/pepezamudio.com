@@ -1,47 +1,95 @@
 ---
-import { storiesFor, postUrl } from '../lib/posts.js';
+import { localizedHref } from '../lib/locale.js';
+import { storiesFor } from '../lib/posts.js';
+import AIResearch from './AIResearch.astro';
 const { locale } = Astro.props;
 const es = locale === 'es';
+const local = path => localizedHref(path,locale);
 const stories = storiesFor(locale).filter(story => story.thesis);
 ---
-<section class="wrap questions" id="questions" aria-labelledby="thesis-question">
+<section class="wrap questions" id="questions" aria-labelledby="research-title">
   <header>
-    <h2 id="thesis-question">{es ? '¿Cómo probamos un programa si no podemos probarlo todo?' : 'How do we test software when we can’t try everything?'}</h2>
-    <p>{es
-      ? 'En mi tesis he desarrollado herramientas para detectar fallos y vulnerabilidades que podrían pasar inadvertidos. A partir de las reglas que deben cumplir los datos, genero archivos y mensajes para probar a fondo una función o ver qué ocurre al combinar varias.'
-      : 'For my PhD, I’ve built tools to uncover bugs and vulnerabilities that might otherwise go unnoticed. I describe the rules that files and messages must follow, then generate examples that exercise one feature in depth or explore how several features interact.'}</p>
+    <h2 id="research-title">{es ? 'Mi investigación' : 'My research'}</h2>
+    <div class="research-intro">
+      <p>{es
+        ? <>Estudio cómo convertir en pruebas las reglas que debe cumplir un programa. Las de los certificados digitales, por ejemplo, me permiten generar miles de variantes y saber cuáles debería aceptar el programa.</>
+        : <>I study how to turn the rules software is supposed to follow into tests. Take digital certificates. The same rules can help me generate thousands of different certificates and tell me which ones a program should accept.</>}</p>
+      <nav aria-label={es ? 'Líneas de investigación' : 'Research areas'}>
+        <a href="#generation" data-astro-reload>{es ? 'Generación de pruebas' : 'Test generation'}</a>
+        <a href="#ai" data-astro-reload>{es ? 'IA' : 'AI'}</a>
+        <a href="#security" data-astro-reload>{es ? 'Seguridad' : 'Security'}</a>
+      </nav>
+    </div>
   </header>
-  <div class="stories">
-    {stories.map(story => (
-      <article>
-        <a class="story" href={postUrl(story,locale)}>
-          <img width="1080" height="720" src={'/media/stories/'+story.project+'.jpg'} alt="" />
-          <h3>{story.story}</h3>
-          <span>{story.title}</span>
-        </a>
-      </article>
-    ))}
+  <div class="areas">
+    <section id="generation" aria-labelledby="generation-title">
+      <div class="area-head">
+        <img src="/media/projects/fandango.svg" width="360" height="240" alt="" />
+        <h3 id="generation-title">{es ? 'Generación de pruebas' : 'Test generation'}</h3>
+      </div>
+      <p>{es
+        ? <>Trabajo en <em>fuzzing semántico</em>. ¿Cómo puedo usar el código que comprueba si un archivo cumple una regla para generar miles de archivos que la cumplan?</>
+        : <>I work on <em>semantic fuzzing</em>. It’s often easier to check a rule than to build a file that follows it. I use those checks to guide the search for new test cases.</>}</p>
+      {stories.map(story => (
+        <p><a href={local('/projects/#'+story.project)}>{story.story}</a> {story.home}</p>
+      ))}
+    </section>
+    <AIResearch {locale} />
+    <section id="security" aria-labelledby="security-title">
+      <div class="area-head">
+        <img src="/media/research/security.svg" width="360" height="240" alt="" />
+        <h3 id="security-title">{es ? 'Seguridad del software' : 'Software security'}</h3>
+      </div>
+      <p>{es
+        ? <>A veces, la única pista de que hay un fallo de seguridad es que un programa acepta un mensaje que debería rechazar. Estudio dónde está ese límite.</>
+        : <>Sometimes the only sign of a security flaw is that a program accepts a message it should have rejected. I test where programs draw that line.</>}</p>
+      <p>{es
+        ? <><a href={local('/research/#fancert')}>FanCert</a> nos ayudó a detectar una vulnerabilidad en GnuTLS al comparar cómo tres bibliotecas validan certificados.</>
+        : <><a href={local('/research/#fancert')}>FanCert</a> let us compare how three libraries validate certificates. We found a vulnerability in GnuTLS.</>}</p>
+      <p>{es
+        ? <><a href={local('/research/#xavier')}>XAVIER</a> prueba si un servicio web es vulnerable a la inyección de XML. ¿Puede confundir lo que escribes en un formulario con parte de la estructura del mensaje?</>
+        : <><a href={local('/research/#xavier')}>XAVIER</a> tests web services for XML injection. Can a service mistake something you typed into a form for part of the structure of the message?</>}</p>
+      <p>{es
+        ? <>Con Fandango enviamos 100 mensajes a un <a href={local('/research/#gnss')}>receptor de navegación por satélite (GNSS)</a>. Aceptó todos los mensajes válidos y rechazó los inválidos.</>
+        : <>We used Fandango to test a <a href={local('/research/#gnss')}>satellite navigation receiver (GNSS)</a> with 100 messages. It accepted every valid message and rejected every invalid one.</>}</p>
+    </section>
   </div>
 </section>
 <style>
-  .questions { border-top:var(--strong-line); padding-top:1.6rem; margin-bottom:clamp(30px,4vw,56px) }
-  header { display:grid; grid-template-columns:1.12fr 1fr; gap:3%; align-items:start }
-  header h2 { font-size:clamp(1.84rem,3.15vw,2.58rem); text-wrap:balance }
-  p { font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.43; letter-spacing:-.025em; max-width:54ch; text-wrap:pretty }
-  .stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,28px); margin-top:1.65rem }
-  .story { display:block; text-decoration:none; color:inherit }
-  .story img { width:100%; height:auto; aspect-ratio:3/2 }
-  h3 { margin:.9rem 0 .45rem; font-size:clamp(1.32rem,2vw,1.6rem); letter-spacing:-.05em }
-  h3::after { content:' →'; color:var(--red); font-weight:450 }
-  .story span { display:block; font-size:clamp(1rem,1.36vw,1.12rem); letter-spacing:-.022em; line-height:1.4; max-width:40ch; text-wrap:pretty }
-  .story:is(:hover,:focus-visible) h3 { color:var(--red); text-decoration:underline; text-underline-offset:.2em }
-  @media(max-width:930px) {
-    header { display:block }
-    p { margin-top:.85rem; max-width:65ch }
+  .questions { border-top:var(--strong-line); padding-top:var(--section-pad); margin-bottom:var(--section-gap) }
+  header { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--area-gap); align-items:start; margin-bottom:1.55rem }
+  h2 { font-size:var(--section-size); text-wrap:balance }
+  header p { font-size:clamp(1.09rem,1.52vw,1.25rem); letter-spacing:-.03em; line-height:1.4; max-width:62ch; text-wrap:pretty }
+  nav { display:none }
+  .areas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--area-gap) }
+  .areas :global(.area-head img) { width:100%; height:auto; display:block }
+  .areas :global(h3) { font-size:clamp(1.32rem,2.13vw,1.76rem); margin:1rem 0 .65rem; letter-spacing:-.05em }
+  .areas :global(p) { font-size:clamp(1rem,1.38vw,1.095rem); line-height:1.43; letter-spacing:-.02em; text-wrap:pretty }
+  .areas :global(p + p) { margin-top:.85rem }
+  .areas :global(p a) { font-weight:550 }
+  .areas :global(section) { scroll-margin-block-start:1rem }
+  /* Share the heading, introduction and three example rows across columns. */
+  @media(width > 930px) {
+    .research-intro { grid-column:span 2 }
+    .areas { row-gap:0 }
+    .areas > :global(section) { display:grid; grid-row:span 5; grid-template-rows:subgrid; align-items:start }
+    .areas :global(p:last-child) { align-self:end }
   }
-  @media(max-width:700px) {
-    .questions { padding-top:1.25rem }
-    .stories { grid-template-columns:1fr; gap:1.35rem; margin-top:1.3rem }
-    header h2 { font-size:clamp(1.72rem,7.8vw,2.05rem) }
+  @media(max-width:930px) {
+    header { grid-template-columns:1fr; gap:.9rem; margin-bottom:1rem }
+    header p { max-width:100% }
+    nav { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-top:.8rem; font-weight:540; letter-spacing:-.02em }
+    nav a { padding-block:.4rem }
+    .areas { grid-template-columns:1fr; gap:1.4rem }
+    .areas :global(section) { border-top:var(--line); padding-top:1.25rem }
+    .areas :global(.area-head) { display:flex; gap:1rem; align-items:center; margin-bottom:.85rem }
+    .areas :global(.area-head img) { width:clamp(82px,26%,155px) }
+    .areas :global(h3) { font-size:clamp(1.36rem,4.7vw,1.75rem); margin:0 }
+  }
+  @media(min-width:650px) and (max-width:930px) {
+    .areas :global(section) { display:grid; grid-template-columns:30% 1fr; gap:0 1.5rem }
+    .areas :global(.area-head) { grid-row:1/5; display:block }
+    .areas :global(.area-head img) { width:100%; margin-bottom:.9rem }
+    .areas :global(h3) { font-size:1.4rem }
   }
 </style>

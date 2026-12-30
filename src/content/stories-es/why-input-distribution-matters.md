@@ -1,7 +1,8 @@
 ---
-title: "¿Cómo decidimos con qué frecuencia aparece un caso en las pruebas?"
-description: "Aunque el generador pueda crear listas de cualquier tamaño, en cien intentos hay un 82 % de probabilidades de que ninguna llegue a diez productos. ¿Y si pudiéramos elegir cómo se reparten los tamaños?"
+title: "Cien listas de la compra y ni rastro del décimo producto"
+description: "Mi generador puede crear listas de cualquier tamaño. ¿Por qué hay un 82 % de probabilidades de que ninguna de las cien primeras llegue a diez productos?"
 date: "2026-11-04"
+share: "Cien listas y ni rastro del décimo producto"
 story: "UniFuzz"
 order: 6
 paper: "unifuzz"

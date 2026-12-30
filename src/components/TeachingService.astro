@@ -36,23 +36,28 @@ const byYear = (items) => [...new Set(items.map(item=>item.year))]
   <h2 id="teaching-title">{t('Teaching and supervision','Docencia y dirección de trabajos')}</h2>
   <div class="teaching-list">
     <article>
-      <h3><span>7</span> {t('theses supervised','trabajos dirigidos')}</h3>
-      <div class="teaching-date">2024–{t('present','actualidad')}</div>
-      <p>{t('At Saarland University, I supervise theses on certificate validation, injection testing, property-based testing and program repair. One thesis led to an ISSTA 2025 paper. One student started a PhD at CISPA and another became a founding engineer at a startup.','En la Universidad del Sarre dirijo trabajos sobre validación de certificados, detección de inyecciones, pruebas basadas en propiedades y reparación de programas. De uno de ellos salió un artículo en ISSTA 2025. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una startup.')}</p>
+      <div>
+        <h3><span>7</span> {t('theses supervised','trabajos dirigidos')}</h3>
+        <div class="teaching-date">2024–{t('present','actualidad')}</div>
+        <p>{t('At Saarland University, I supervise theses on certificate validation, injection testing, property-based testing and program repair.','En la Universidad del Sarre dirijo trabajos sobre validación de certificados, detección de inyecciones, pruebas basadas en propiedades y reparación de programas.')}</p>
+      </div>
+      <p class="outcomes">{isSpanish
+        ? <>Uno de los trabajos que dirigí dio lugar a un <strong>artículo en ISSTA 2025</strong>. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una startup.</>
+        : <>One thesis I supervised led to <strong>an ISSTA 2025 paper</strong>. One student started a PhD at CISPA and another became a founding engineer at a startup.</>}</p>
     </article>
     <article>
       <h3><span>2</span> {t('conference tutorials','tutoriales en congresos')}</h3>
       <div class="teaching-date">2025–{t('present','actualidad')}</div>
-      <p>{isSpanish ? <>Enseño a generar pruebas para formatos de archivo y protocolos de red. En <a href={fse.pdf}>FSE 2026</a> impartí un tutorial práctico con mis coautores. En <a href={icse.url}>ICSE 2027</a> enseñaremos a escribir especificaciones a mano y con modelos de lenguaje.</> : <>I teach developers how to generate tests for file formats and network protocols. I taught a hands-on tutorial with my coauthors at <a href={fse.pdf}>FSE 2026</a>. At <a href={icse.url}>ICSE 2027</a> we’ll teach participants to write specifications by hand and with language models.</>}</p>
-      <p>{t('Andreas Zeller taught our material to over 100 participants at the RIO Summer School in 2025.', 'En 2025, Andreas Zeller impartió nuestro tutorial a más de 100 asistentes a la escuela de verano RIO.')}</p>
+      <p>{isSpanish ? <>En <a href={fse.pdf}>FSE 2026</a> generamos pruebas para archivos y protocolos. En <a href={icse.url}>ICSE 2027</a> escribiremos reglas a mano y con ayuda de modelos de lenguaje.</> : <>At <a href={fse.pdf}>FSE 2026</a>, we taught test generation for files and protocols. At <a href={icse.url}>ICSE 2027</a>, we’ll write rules by hand and with language models.</>}</p>
     </article>
     <article>
       <h3><span>207</span> {t('students','estudiantes')}</h3>
       <div class="teaching-date">2023–2024</div>
-      <p>{t('I was a teaching assistant for Security Testing at Saarland University. I helped design the exercises, projects and exams for this advanced course.', 'En la Universidad del Sarre colaboré en la docencia de Security Testing, una asignatura avanzada sobre pruebas de seguridad. Participé en la preparación de los ejercicios, los proyectos y los exámenes.')}</p>
+      <p>{t('I helped teach Security Testing at Saarland University and designed exercises, projects and exams with the team.', 'En la Universidad del Sarre colaboré en la docencia de Security Testing. Participé en la preparación de los ejercicios, los proyectos y los exámenes.')}</p>
     </article>
   </div>
 </section>
+<slot />
 <section class="page-section" id="service" aria-labelledby="service-title">
   <h2 id="service-title">{isSpanish ? 'Revisión científica y comités' : 'Reviewing and service'}</h2>
   {byYear(service).map(group => <div class="cv-row service-row">

@@ -1,8 +1,9 @@
 ---
 const es = Astro.props.locale === 'es';
 ---
-<figure class="story-trial" data-lengths lang={es?'es':'en'}>
+<figure id="lengths" tabindex="-1" class="story-trial" data-lengths lang={es?'es':'en'}>
   <figcaption>{es ? '¿Qué pasa si cambiamos el límite?' : 'What if the boundary moves?'}</figcaption>
+  <p class="rule-text">{es ? 'Cada lista empieza con un producto. Lanzo una moneda y añado otro por cada cara hasta que sale cruz.' : 'Each list starts with one item. I flip a fair coin and add an item for every head until I get tails.'}</p>
   <label for="cutoff">{es?'Longitud mínima':'Minimum length'} <strong data-n>10</strong></label>
   <input id="cutoff" type="range" min="2" max="20" value="10" />
   <div class="ends" aria-hidden="true"><span>2</span><span>20</span></div>

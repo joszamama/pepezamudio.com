@@ -35,7 +35,7 @@ export const talkStops = [
   },
   {
     id: 'bern', city: 'Bern', country: 'Switzerland', lat: 46.95, lon: 7.45,
-    talks: [{ event: 'SE 2026', title: 'Fandango: Evolving Language-Based Testing', url: 'https://se2026.inf.unibe.ch/en/program/' }],
+    talks: [{ event: 'SE 2026', title: 'Fandango: Evolving Language-Based Testing', program: true, url: 'https://se2026.inf.unibe.ch/en/program/' }],
   },
   {
     id: 'daejeon', city: 'Daejeon', country: 'South Korea', lat: 36.35, lon: 127.38,

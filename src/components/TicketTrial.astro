@@ -4,8 +4,9 @@ const es = Astro.props.locale === 'es';
 const when = new Intl.DateTimeFormat(es?'es-ES':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const [born,out,back] = pairs[0].map(d=>when.format(new Date(d)));
 ---
-<figure class="story-trial" data-ticket lang={es?'es':'en'}>
+<figure id="ticket" tabindex="-1" class="story-trial" data-ticket lang={es?'es':'en'}>
   <figcaption>{es?'¿Cuándo cumple doce años?':'When does the passenger turn twelve?'}</figcaption>
+  <p class="rule-text">{es ? 'En este ejemplo, los menores de doce años pagan la mitad en cada trayecto. Cambia la fecha de vuelta y compara los precios.' : 'In this example, children under twelve pay half price on each trip. Switch the return date to compare fares.'}</p>
   <div class="choices" role="group" aria-label={es?'Cumpleaños':'Birthday'}>
     <button type="button" data-choice="0" aria-pressed="true">{es?'El día de la vuelta':'On the return date'}</button>
     <button type="button" data-choice="1" aria-pressed="false">{es?'Al día siguiente':'The next day'}</button>

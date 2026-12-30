@@ -14,7 +14,7 @@ const missing = cases.findIndex(item => !item.count);
 const reached = cases.filter(item => item.count).length;
 const files = (count) => es ? count + (count === 1 ? ' archivo' : ' archivos') : count + (count === 1 ? ' file' : ' files');
 ---
-<figure id="png" class="trial" data-locale={es ? 'es' : 'en'}>
+<figure id="png" tabindex="-1" class="trial" data-locale={es ? 'es' : 'en'}>
   <figcaption>
     <h3>{es ? '¿Qué probamos con 90 imágenes PNG?' : 'What do 90 PNGs cover?'}</h3>
     <p>{es ? 'Cada casilla combina un tipo de color, una profundidad de bits y una forma de cargar la imagen. Cada punto representa un archivo. Elige una casilla para ver qué tienen en común sus archivos.' : 'Each square is a valid combination of color type, bit depth and interlacing. Each dot is one file. Select a square to see its properties.'}</p>

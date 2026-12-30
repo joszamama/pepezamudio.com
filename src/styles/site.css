@@ -5,6 +5,8 @@
   font-display: swap;
 }
 :root {
+  --area-gap:clamp(1.3rem,2.4vw,2rem);
+  --list-offset:22%;
   --ink: #111110;
   --paper: #f9f9f7;
   --muted: #585952;
@@ -69,7 +71,7 @@ strong, b { font-weight: 600 }
   -webkit-user-select:all;
   text-wrap:balance;
 }
-@media (min-width:52.001rem) and (max-width:66rem) {
+@media (min-width:55.001rem) and (max-width:70rem) {
   .site-header { column-gap:1.65vw; font-size:clamp(.875rem,1.66vw,.9375rem) }
   .site-header .main-nav, .site-header .profile-nav { gap:1.65vw }
   .header-email { font-size:.84rem }
@@ -97,7 +99,13 @@ strong, b { font-weight: 600 }
   padding:.32rem 1rem; border:var(--strong-line); background:var(--paper);
   color:var(--ink); text-align:left; font-size:.94rem; font-weight:500; letter-spacing:-.015em
 }
-.cv-picker .menu-panel { right:-1rem }
+.cv-picker .menu-panel { right:-1rem; width:min(19.25rem,100vw - 2 * var(--gutter)) }
+.site-header .cv-picker .menu-panel a { justify-content:space-between }
+@media (max-width:485px) {
+  .site-header .profile-nav { position:relative }
+  .site-header .cv-picker { position:static }
+  .site-header .cv-picker .menu-panel { right:0; width:min(19.25rem,100vw - 2 * var(--gutter)) }
+}
 .link-menu .menu-panel a {
   display:flex; align-items:center; justify-content:flex-start; min-height:44px;
   padding-block:.45rem; line-height:1.28; text-decoration:none; color:inherit
@@ -105,6 +113,8 @@ strong, b { font-weight: 600 }
 .link-menu .menu-panel a+a { border-top:var(--line) }
 .link-menu .menu-panel a:is(:hover,:focus-visible) { color:var(--red); text-decoration:underline; text-underline-offset:.2em }
 .link-menu .menu-panel a:focus-visible { outline-offset:-2px }
+.compact-nav { display:none }
+.compact-nav .header-email { display:block; padding:.9rem 0 .65rem; border-top:var(--line); font-size:.9rem }
 .site-header .language-switch { display:flex; align-items:center; gap:4px; font-size:.92em; letter-spacing:0 }
 .site-header .language-switch span { color:var(--red); text-decoration:underline; text-underline-offset:.32em; text-decoration-thickness:2px }
 .site-header .language-switch > * { min-width:30px; text-align:center }
@@ -139,7 +149,7 @@ strong, b { font-weight: 600 }
   .site-header { padding-block: 12px }
   .site-header .brand img { width: 38px }
 }
-@media (max-width: 52rem) {
+@media (max-width: 55rem) {
   .site-header {
     grid-template-columns: auto minmax(0,1fr) auto;
     column-gap: clamp(10px,3vw,20px);
@@ -169,16 +179,26 @@ strong, b { font-weight: 600 }
   .footer-name { font-size:clamp(1.05rem, 4.9vw, 1.21rem) }
   .to-top { align-self:start }
 }
-@media (max-width: 23.125rem) {
-  .site-header, .site-footer { font-size: .875rem }
-  .site-header:lang(es) .main-nav { font-size: .8125rem }
-}
-@media(max-width:455px) {
-  .site-header { column-gap:clamp(7px, 2.2vw, 10px) }
-  .site-header .main-nav { font-size:clamp(.775rem,3.8vw,.94rem); gap:3px }
-  .site-header:lang(es) .main-nav { font-size:clamp(.74rem,3.56vw,.93rem) }
+@media(max-width:485px) {
+  .site-header { column-gap:9px }
+  .site-header .main-nav { font-size:clamp(.88rem,3.8vw,.94rem); gap:5px }
   .site-header .main-nav a { min-width:0 }
+  .site-header:lang(es) .main-nav { font-size:.875rem }
 }
+@media(max-width:26.75rem) {
+  .site-header { font-size:.94rem; padding-block:8px; column-gap:clamp(8px,4vw,18px) }
+  .site-header .main-nav,.site-header > .header-email { display:none }
+  .site-header .profile-nav { grid-area:1/2; justify-content:flex-end; gap:clamp(9px,3vw,16px) }
+  .compact-nav { display:block; grid-area:1/3 }
+  .compact-nav summary { position:relative; gap:.45rem; padding-left:.9rem }
+  .compact-nav summary::before { content:''; position:absolute; left:0; height:1.3rem; border-left:var(--line) }
+  .site-header .compact-nav[open] .menu-panel { display:block; width:min(16rem,100vw - 2 * var(--gutter)) }
+  .site-header .cv-picker .menu-panel { width:min(19.25rem,100vw - 2 * var(--gutter)); right:0 }
+  .site-header .profile-nav { position:static }
+  .site-header { position:relative }
+  .site-footer { font-size:.875rem }
+}
+@media(max-width:365px) { .site-header .cv-picker .menu-panel { padding-inline:.62rem } }
 @media print {
   .site-header, .site-footer, .skip-link { display: none }
   :root { background: white; color: black }
@@ -189,7 +209,7 @@ strong, b { font-weight: 600 }
 /* Use the same reading edge for publications, software and supporting evidence. */
 .entry-grid {
   display:grid;
-  grid-template-columns:22% minmax(0,1fr);
+  grid-template-columns:var(--list-offset) minmax(0,1fr);
   column-gap:3%;
   align-items:baseline;
 }

@@ -1,0 +1,24 @@
+---
+import { localizedHref } from '../lib/locale.js';
+const { locale } = Astro.props;
+const es = locale === 'es';
+const local = path => localizedHref(path,locale);
+---
+<section id="ai" aria-labelledby="ai-title">
+  <div class="area-head">
+    <img src="/media/research/ai.svg" width="360" height="240" alt="" />
+    <h3 id="ai-title">{es ? 'IA y pruebas de software' : 'AI for software testing'}</h3>
+  </div>
+  <p>{es
+    ? <>¿Puede un modelo de lenguaje escribir las reglas de Fandango? Estudio qué aprende de un manual y hasta dónde llega si solo le doy el nombre del formato.</>
+    : <>Can a language model write rules for Fandango? I study what it can learn from a manual and how far it gets with just the name of a file format.</>}</p>
+  <p>{es
+    ? <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> extrajo reglas para 2043 API de Python. Una de las pruebas reveló un error de cálculo en TensorFlow.</>
+    : <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> extracted rules for 2,043 Python APIs. One of the tests we generated caught a counting error in TensorFlow.</>}</p>
+  <p>{es
+    ? <>En un estudio de 182 formatos, los métodos que probamos revelaron 51 fallos en 27 proyectos de OSS-Fuzz. En <a href={local('/research/#icse-tutorial')}>ICSE 2027</a> enseñaremos a escribir reglas con IA.</>
+    : <>In our study of 182 formats, the methods we tested found 51 bugs in 27 OSS-Fuzz projects. At <a href={local('/research/#icse-tutorial')}>ICSE 2027</a>, we’ll teach developers to write rules with AI.</>}</p>
+  <p>{es
+    ? <>Marius Smytzek y yo creamos un agente que lee informes de fallos y puntúa las pruebas que genera para reproducirlos. Obtuvo un 83,7 % en SWT-bench Lite.</>
+    : <>Marius Smytzek and I built an agent that reads a bug report and ranks the tests it generates to reproduce the bug. It scored 83.7% on SWT-bench Lite.</>}</p>
+</section>

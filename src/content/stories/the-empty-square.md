@@ -1,9 +1,11 @@
 ---
-title: "How do we cover more combinations of features without running more tests?"
-description: "What do we gain by dividing the tests into groups, and what do we gain by taking turns? We separated those decisions to see which bugs we would miss."
+title: "Why the first 30 tests matter"
+description: "We stopped taking turns and still found 90 of the 93 bugs. To see what changed, look at the first 30 files we generated."
+share: "Why the first 30 tests matter"
 story: "Tablao"
 project: "tablao"
 thesis: true
+home: "works out which combinations of features a format allows and tries each one in turn. That way, even rare combinations get tested."
 order: 3
 example: "png"
 ---

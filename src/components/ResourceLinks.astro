@@ -31,6 +31,8 @@ const links = items.filter((item): item is Resource => Boolean(item));
     margin-top:.34rem;
   }
   a { display:inline-flex; align-items:center; min-height:2.5rem; min-width:26px; max-width:100%; text-decoration-line:underline }
+  .reading { flex-basis:100%; border-top:var(--line); gap:.4em }
+  .reading::after { content:'→'; text-decoration:none }
   @media(max-width:700px) {
     .resource-links { font-size:clamp(.875rem, 3.9vw, .94rem) }
     a { min-height:44px }

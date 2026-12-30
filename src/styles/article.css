@@ -25,3 +25,19 @@
   .article-content th { overflow-wrap:normal }
 }
 @media(max-width:420px) { .story-trial { margin-inline:calc(-1 * var(--gutter)); padding:var(--gutter) } }
+
+.story-trial .rule-text { font-size:1rem; color:var(--ink); margin-top:.75rem; text-wrap:pretty }
+.article-content .compact-heading {display:none}
+@media(max-width:540px) {
+  .article-content .wide-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .article-content .compact-heading {display:inline}
+  .article-content table:has(.compact-heading) td:first-child {white-space:nowrap}
+  .article-content table:has(.compact-heading) th {font-size:.8125rem;line-height:1.25}
+  .article-content table:has(.compact-heading) td code {font-size:.8125rem}
+  .article-content table:has(.compact-heading) :is(td,th):not(:first-child) {text-align:right;padding-left:9px;padding-right:0}
+}
+@media(max-width:350px) {
+  .article-content table:has(.compact-heading) th,.article-content table:has(.compact-heading) td code {font-size:.74rem}
+  .article-content table:has(.compact-heading) :is(td,th):not(:first-child) {padding-left:6px}
+  .article-content table:has(.compact-heading) th:last-child {max-width:49px}
+}

@@ -1,4 +1,7 @@
 ---
+import { exampleLabel } from '../lib/posts.js';
+import { publications, projects, paperForProject } from '../lib/data.js';
+import ResourceLinks from './ResourceLinks.astro';
 import PngTrial from './PngTrial.astro';
 import TicketTrial from './TicketTrial.astro';
 import LengthTrial from './LengthTrial.astro';
@@ -8,8 +11,17 @@ const es = locale === 'es';
 const date = new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', { dateStyle:'long', timeZone:'UTC' });
 const blog = localizedHref('/blog/', locale);
 const back = blog + (post.story ? '#stories' : '#essays');
-const backLabel = post.story ? (es ? 'Cómo funcionan los proyectos' : 'Project stories') : (es ? 'Ensayos y notas' : 'Essays and notes');
+const backLabel = post.story ? (es ? 'Historias de los proyectos' : 'Project stories') : (es ? 'Ensayos y notas' : 'Essays and notes');
 const target = post.project ? '/projects/#'+post.project : post.paper ? '/research/#'+post.paper : null;
+const project = post.project && projects.find(p => p.id === post.project && !p.hidden);
+const paper = project ? paperForProject(project.id) : post.paper && publications.find(p => p.id === post.paper);
+const guide = publications.find(p => p.kind === 'guide');
+const links = [
+  { label:es ? 'Todas las entradas' : 'All posts', url:blog },
+  project && { label:es ? 'Código de '+post.story : post.story+' code', url:project.url },
+  project?.id === 'fandango' && { label:es ? 'Guía práctica (inglés)' : 'Get started', url:guide.url, lang:'en' },
+  paper?.pdf && { label:es ? 'Artículo (PDF)' : 'Paper (PDF)', url:paper.pdf },
+];
 // Render a story's experiment at its Markdown break. All HTML here is the site's own compiled Markdown.
 const experiments = { png:PngTrial, ticket:TicketTrial, lengths:LengthTrial };
 const Experiment = experiments[post.example];
@@ -25,6 +37,7 @@ if (post.example && (!Experiment || parts.length!==2)) throw new Error('Expected
       <a href={localizedHref('/about/', locale)}>José Antonio Zamudio Amaya</a>
       {post.date && <time datetime={post.date}>{date.format(new Date(post.date))}</time>}
       {target && <a href={localizedHref(target,locale)}>{post.story}</a>}
+      {Experiment && <a class="jump" data-astro-reload href={'#'+post.example}>{exampleLabel(post.example,locale)} <span aria-hidden="true">↓</span></a>}
     </div>
   </header>
   <div class="article-content">
@@ -34,7 +47,9 @@ if (post.example && (!Experiment || parts.length!==2)) throw new Error('Expected
     <Experiment {locale} />
     <div class="article-content continuation" set:html={parts[1]} />
   </>}
-  <div class="article-end"><a href={blog}>{es ? 'Todas las entradas' : 'All posts'}</a></div>
+  <div class="article-end">
+    {post.isStory ? <ResourceLinks items={links} context={post.story} /> : <a href={blog}>{es ? 'Todas las entradas' : 'All posts'}</a>}
+  </div>
 </article>
 <style>
   article { max-width:790px }
@@ -43,6 +58,7 @@ if (post.example && (!Experiment || parts.length!==2)) throw new Error('Expected
   .back, .byline > a { display:inline-block; padding-block:.25rem }
   .byline { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1.25rem; color:var(--muted) }
   .byline > a { color:var(--ink); text-decoration-color:var(--rule) }
+  .byline a.jump { color:var(--red); text-decoration-color:currentColor; font-weight:550; padding-block:.55rem }
   h1 { font-size:clamp(2.2rem,5vw,4.2rem); line-height:1.04; letter-spacing:-.061em; margin:clamp(1.25rem,3vw,2rem) 0 1rem; text-wrap:balance }
   @media(max-width:600px){
     .byline { font-size:.9rem; gap:0 1rem }

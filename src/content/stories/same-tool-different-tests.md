@@ -1,6 +1,7 @@
 ---
-title: "What do you need to repeat my tests?"
-description: "I changed one file and went from 11% to 27% of the code in a PNG reader. The test generator, its settings and the reader were exactly the same."
+title: "Same tool, same program. Why did coverage jump from 11% to 27%?"
+description: "I tried six ways of describing the same file format. If you wanted to repeat my experiment, which version would you use?"
+share: "Same tool, same program. 11% or 27% coverage?"
 story: "Fanbase"
 project: "fanbase"
 order: 4
@@ -16,7 +17,7 @@ A description like that is often just a text file. You might find it in an examp
 
 Say I am importing a guest list into a spreadsheet. Each row has two fields, a name and a city. A shortcut for reading a row is to start a new column at every comma. I tried three ways of writing my name.
 
-| Row | Columns expected | Splitting at every comma |
+| Row | <span class="wide-heading">Columns expected</span><span class="compact-heading" aria-hidden="true">Expected</span> | <span class="wide-heading">Splitting at every comma</span><span class="compact-heading" aria-hidden="true">By comma</span> |
 | --- | ---: | ---: |
 | `José Zamudio,Madrid` | 2 | 2 |
 | `"José Zamudio",Madrid` | 2 | 2 |

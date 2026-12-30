@@ -1,9 +1,11 @@
 ---
-title: "How do we generate data that a program will accept?"
-description: "Checking that the parts of a file agree can be easy. Could we use the very same checks to generate files with all those dependencies?"
+title: "I can check whether a file is valid. How do I generate one?"
+description: "A Python function can tell me what’s wrong with a file. With Fandango, I can use that answer to decide what to try next."
+share: "Can a check help me generate a valid file?"
 story: "Fandango"
 project: "fandango"
 thesis: true
+home: "uses rules written in Python to generate anything from a single file to a whole conversation between programs."
 order: 1
 example: "ticket"
 ---

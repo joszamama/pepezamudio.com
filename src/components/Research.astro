@@ -2,11 +2,14 @@
 import PageIntro from './PageIntro.astro';
 import PublicationRow from './PublicationRow.astro';
 import { publicationGroups } from '../lib/publication-groups.js';
+import { coauthors } from '../lib/impact.js';
 import { collaborations } from '../lib/data.js';
 import { spanishCollaborations } from '../lib/es-data.js';
+import { localizedHref } from '../lib/locale.js';
 const { locale } = Astro.props;
 const es = locale === 'es';
 const partners = es ? spanishCollaborations(collaborations) : collaborations;
+const home = localizedHref('/',locale);
 
 ---
 <div class="wrap research">
@@ -15,8 +18,8 @@ const partners = es ? spanishCollaborations(collaborations) : collaborations;
     ['collaborations',es?'Colaboradores':'Collaborators'],
   ]}>
     <p id="areas">{es
-      ? 'Investigo cómo generar pruebas a partir de especificaciones de software. A veces me interesa probar una función concreta y otras, averiguar qué ocurre al combinar varias. En seguridad, por ejemplo, estudio por qué dos bibliotecas pueden discrepar al validar el mismo certificado digital.'
-      : 'I use specifications to generate tests that target one feature or explore how several features interact. In my security research, for example, I look for digital certificates that one library accepts and another rejects.'}</p>
+      ? <>Estudio cómo <a href={home+'#generation'}>generar pruebas</a> a partir de las reglas que debe cumplir un programa. Investigo cómo <a href={home+'#ai'}>extraer esas reglas de la documentación con ayuda de la IA</a>. En mis <a href={home+'#security'}>pruebas de seguridad</a> estudio qué ocurre cuando un servicio web o un receptor de navegación por satélite recibe datos inesperados.</>
+      : <>I study how to <a href={home+'#generation'}>generate tests</a> from the rules software should follow. My work on <a href={home+'#ai'}>AI for testing</a> explores how to extract rules from documentation. In <a href={home+'#security'}>security testing</a>, I check how systems from web services to satellite receivers handle unexpected inputs.</>}</p>
   </PageIntro>
   {publicationGroups.map(group =>
     <section class="page-section research-results-section" id={group.id} aria-label={group[locale]}>
@@ -28,6 +31,9 @@ const partners = es ? spanishCollaborations(collaborations) : collaborations;
   )}
   <section class="page-section" id="collaborations">
     <h2>{es ? 'Colaboradores' : 'Collaborators'}</h2>
+    <p class="reach">{es
+      ? <>He colaborado con {coauthors.size} investigadores en los trabajos de esta página.</>
+      : <>I’ve worked with {coauthors.size} other researchers on the papers listed here.</>}</p>
     {partners.map(item =>
       <article class="collaboration">
         <div><h3>{item.institution.replaceAll(' · ', ', ')}</h3><span>{item.place}</span></div>
@@ -37,6 +43,7 @@ const partners = es ? spanishCollaborations(collaborations) : collaborations;
   </section>
 </div>
 <style>
+  .reach { max-width:67ch; font-size:1.07rem; line-height:1.45; margin:.9rem 0 .4rem; letter-spacing:-.02em; text-wrap:pretty }
   .collaboration { display: grid; grid-template-columns: 38% 1fr; gap: 2rem; padding-block: 1.25rem; border-top: var(--line) }
   .collaboration h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -.03em }
   .collaboration span { display: block; margin-top: .3rem; color: var(--muted); font-size: .9rem }

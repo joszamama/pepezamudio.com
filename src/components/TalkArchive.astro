@@ -5,6 +5,7 @@ const cities = { Vienna: 'Viena', Seville: 'Sevilla', Bern: 'Berna', Munich: 'M�
 const talks = talkStops.flatMap(stop => stop.talks.map(talk => ({
   ...talk,
   title: es && talk.titleEs || talk.title,
+  resource: talk.program ? (es ? 'Programa' : 'Program') : (es ? 'Artículo' : 'Paper'),
   year: talk.event.match(/\d{4}/)[0],
   city: es ? (cities[stop.city] || stop.city) : stop.city,
 }))).reverse();
@@ -20,8 +21,11 @@ const years = [...new Set(talks.map(talk => talk.year))].sort().reverse();
           <li>
             <span>{talk.event.replace(' '+year, '')}<small>{talk.city}</small></span>
             <span>
-              {talk.url ? <a href={talk.url}>{talk.title}</a> : talk.title}
-              {talk.slides && <a class="deck" href={talk.slides} data-astro-reload>{es ? 'Diapositivas' : 'Slides'}</a>}
+              {talk.title}
+              {(talk.url || talk.slides) && <span class="talk-links">
+                {talk.url && <a href={talk.url} aria-label={talk.resource+' — '+talk.title}>{talk.resource}</a>}
+                {talk.slides && <a href={talk.slides} aria-label={(es ? 'Diapositivas' : 'Slides')+' — '+talk.title} data-astro-reload>{es ? 'Diapositivas' : 'Slides'}</a>}
+              </span>}
             </span>
           </li>)}
       </ul>
@@ -34,11 +38,10 @@ const years = [...new Set(talks.map(talk => talk.year))].sort().reverse();
   ul { padding:0; list-style:none }
   li { display:grid; grid-template-columns:27% 1fr; gap:1.25rem; font-size:1.07rem; font-weight:530; line-height:1.35 }
   li+li { margin-top:1.25rem }
-  li span:first-child { font-size:.96rem }
+  li > span:first-child { font-size:.96rem }
   small { display:block; font-size:.92rem; color:var(--muted); font-weight:425; margin-top:.12rem }
-  a { color:inherit; text-decoration-color:var(--rule) }
-  a:hover, .deck { color:var(--red) }
-  .deck { display:block; font-size:.94rem; width:fit-content; margin-block:.45rem }
+  .talk-links { display:flex; flex-wrap:wrap; gap:0 1.1rem; font-size:.94rem }
+  .talk-links a { display:inline-flex; min-height:2.2rem; align-items:center }
   @media(max-width:740px) {
     div,li { grid-template-columns:1fr; gap:.3rem }
     div { gap:.95rem }

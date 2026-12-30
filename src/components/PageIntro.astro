@@ -5,7 +5,7 @@ const { locale, title, sections, wrap = false, longTitle = false } = Astro.props
 <header class:list={['page-intro', {wrap}]}>
   <div class:list={['page-heading',{longTitle}]}>
     <h1>{title}</h1>
-    <SectionMenu {locale} {sections} />
+    <slot name="navigation"><SectionMenu {locale} {sections} /></slot>
   </div>
   {Astro.slots.has('default') && (
     <div class="page-lead">

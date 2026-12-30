@@ -1,25 +1,18 @@
 ---
 import ResourceLinks from './ResourceLinks.astro';
 import {summaryFor} from '../lib/contribution-summaries.js';
-import {branchLinks, projectKey, projectStars, byProjectReach, packages} from '../lib/impact.js';
+import {branchLinks, projectKey, projectStars, byProjectReach} from '../lib/impact.js';
 import { contributions, advisories, filedReports, regressionTests, impactProjects, externalRepositoryReach } from '../lib/data.js';
 import { contributionCopy, advisoryCopy, filedReportCopy, regressionTestCopy } from '../lib/es-data.js';
 const locale = Astro.props.locale ?? 'en';
 const isSpanish = locale === 'es';
 const visibleCount = 10;
-const downloadPeriod = period => {
-  if (!isSpanish) return period;
-  if (period === 'all time') return 'en total';
-  const year = period.match(/^since (\d{4})$/)?.[1];
-  if (!year) throw new Error('Missing date for download count');
-  return 'desde '+year;
-};
 const t = isSpanish ? {
   title: 'Correcciones, informes y avisos',
   statusAria: 'Filtrar por estado', languageAria: 'Filtrar por lenguaje', reset: 'Mostrar todo',
   statuses: { merged: 'Integrada', review: 'En revisión', advisory: 'Aviso', notice: 'Nota informativa', test: 'Prueba de regresión' },
   security: 'Seguridad',
-  filters: { merged: 'Correcciones', mine: 'Mis parches', maintainers: 'Tras mi aviso', review: 'En revisión', advisory: 'Avisos', security: 'Seguridad', javascript: 'JS / TS' },
+  filters: { merged: 'Correcciones', mine: 'Mis parches', maintainers: 'Tras mi aviso', review: 'En revisión', advisory: 'Avisos de seguridad', security: 'Seguridad', javascript: 'JS / TS' },
   mergedPr: 'Parche integrado', reproducer: 'Ejemplo para reproducir el fallo', testPr: 'Prueba de regresión', maintainerFix: 'Corrección del proyecto', bugReport: 'Informe del fallo', report: 'Informe', original: 'Incidencia original', fixPr: 'Parche propuesto', patch: 'Parche en el informe', advisory: 'Leer el aviso',
   more: (count) => `Ver ${count} proyectos más`,
 } : {
@@ -85,7 +78,7 @@ const statusOrder = { merged: 0, advisory: 1, notice: 2, test: 3, review: 4 };
 const groups = Object.entries(impactProjects).map(([key, project]) => {
   const items = records.filter((record) => record.project === key).sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
   const stars=projectStars(project);
-  return { key, ...project, items, stars, downloads:packages.find(pkg=>pkg.key===key), languageKeys: [...new Set(project.languages.map(languageKey))] };
+  return { key, ...project, items, stars, languageKeys: [...new Set(project.languages.map(languageKey))] };
 }).filter(group=>group.items.length).sort(byProjectReach);
 
 const unmapped = records.filter((record) => !impactProjects[record.project]);
@@ -106,13 +99,17 @@ const rest = groups.slice(visibleCount);
 ---
 <div class="impact-records" id="records" role="region" aria-label={t.title} data-impact-filter data-locale={locale}>
   <span id="filed"></span><span id="advisories"></span>
+  <h3>{isSpanish ? 'Buscar por proyecto' : 'Find a project'}</h3>
+  <p class="records-scope">{isSpanish
+    ? 'El directorio incluye también proyectos en los que solo figuran avisos o pruebas de regresión.'
+    : 'The directory also includes projects with only advisories or regression tests.'}</p>
   <div class="records-filter">
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <circle cx="8" cy="8" r="6" /><path d="m12.4 12.4 6 6" />
       </svg>
       <input type="search" id="project-search" autocomplete="off" aria-label={isSpanish?'Buscar proyecto':'Find a project'}
-        placeholder={isSpanish?'Buscar un proyecto':'Find a project'} />
+        placeholder={isSpanish?'Nombre del proyecto':'Project name'} />
     </label>
     <select data-filter="status" aria-label={t.statusAria}>
       <option value="">{isSpanish?'Todos los tipos':'All types'}</option>
@@ -138,10 +135,6 @@ const rest = groups.slice(visibleCount);
         <div class="records-side">
           <a href={group.url}>{isSpanish?'Repositorio':'Repository'}</a>
           <span>{group.languages.join(', ')}</span>
-          {group.downloads && <div class="package-reach">
-            <a href={group.downloads.url}>{group.downloads.registry} · {group.downloads.name}</a>
-            <span>{group.downloads.registry==='crates.io'?'≈ ':''}{group.downloads.count.toLocaleString(isSpanish?'es-ES':'en-US')} {isSpanish?'descargas':'downloads'} {downloadPeriod(group.downloads.period)}</span>
-          </div>}
           {group.related?.map(link=><a href={link.href}>{link[locale]}</a>)}
         </div>
         <ul>{group.items.map((item,index) => <li data-status={item.status} data-role={item.role} data-security={String(item.security)}
@@ -160,11 +153,28 @@ const rest = groups.slice(visibleCount);
     return listIndex === 0 ? content : list.length > 0 && <details class="records-more"><summary>{t.more(list.length)}</summary>{content}</details>;
   })}
   <p class="records-note">{isSpanish
-    ? `La lista incluye ${groups.length} proyectos, también aquellos a los que solo he contribuido con avisos o pruebas de regresión. Están ordenados por el número de estrellas en GitHub el ${externalRepositoryReach.checkedEs}. Cuento cada incidencia resuelta una sola vez, aunque haya enviado varios parches.`
-    : `The ${groups.length} projects include those with only advisories or regression tests. Projects are ordered by GitHub stars as of ${externalRepositoryReach.checked}. Each resolved issue counts once, even when several patches landed.`}</p>
+    ? `Los proyectos están ordenados por el número de estrellas en GitHub el ${externalRepositoryReach.checkedEs}. Cuento cada incidencia resuelta una sola vez, aunque haya enviado varios parches.`
+    : `Projects are ordered by GitHub stars as of ${externalRepositoryReach.checked}. Each resolved issue counts once, even when several patches landed.`}</p>
 </div>
 <script>
   const filterKinds = ['status', 'lang', 'project'];
+
+  // Count matching records and their distinct projects. A fix can span several release branches.
+  function resultCount(status:string, count:number, projects:number, es:boolean) {
+    if (!count) return es ? 'No hay coincidencias.' : 'No matching contributions.';
+    const word = (one:string, many:string) => count === 1 ? one : many;
+    let unit = es ? word('contribución','contribuciones') : word('contribution','contributions');
+    if (['merged','mine','maintainers'].includes(status)) {
+      unit = es ? word('corrección','correcciones') : word('fix','fixes');
+    } else if (status === 'review') {
+      unit = es ? word('incidencia en revisión','incidencias en revisión') : word('issue under review','issues under review');
+    } else if (status === 'advisory') {
+      unit = es ? word('aviso de seguridad','avisos de seguridad') : word('security advisory','security advisories');
+    }
+    const where = es ? (projects === 1 ? 'en 1 proyecto' : `en ${projects} proyectos`)
+                     : (projects === 1 ? 'in 1 project' : `across ${projects} projects`);
+    return `${count} ${unit} ${where}`;
+  }
 
   const applyImpactFilter = () => {
     const root = document.querySelector('[data-impact-filter]');
@@ -195,14 +205,12 @@ const rest = groups.slice(visibleCount);
     const feedback = root.querySelector<HTMLElement>('.records-status')!;
 
     let shown = 0;
-    let total = 0;
 
     for (const group of root.querySelectorAll<HTMLDetailsElement>('.records-project')) {
       const languageMatches = !lang || group.dataset.langs?.split(' ').includes(lang);
-      const nameMatches = group.dataset.name.toLowerCase().includes(query.trim().toLowerCase());
+      const nameMatches = group.dataset.name!.toLowerCase().includes(query.trim().toLowerCase());
       let first:HTMLElement | null = null;
       for (const item of group.querySelectorAll<HTMLElement>('li[data-status]')) {
-        total++;
         const statusMatches = !status || (status === 'security' ? item.dataset.security === 'true' : item.dataset.status === status || item.dataset.role === status);
         const matches = nameMatches && languageMatches && statusMatches;
         item.hidden = !matches;
@@ -230,6 +238,7 @@ const rest = groups.slice(visibleCount);
     }
 
     const filtering = Boolean(status || lang || query);
+    root.querySelector<HTMLElement>('.records-scope')!.hidden = Boolean(status);
     const more = root.querySelector<HTMLDetailsElement>('.records-more');
     if (more) {
       if (filtering) more.open = true;
@@ -240,9 +249,7 @@ const rest = groups.slice(visibleCount);
     root.querySelector<HTMLElement>('.records-feedback')!.hidden = !filtering;
     root.querySelector<HTMLButtonElement>('.records-reset')!.hidden = !filtering;
     const es = root.getAttribute('data-locale') === 'es';
-    feedback.textContent = !filtering ? '' : shown
-      ? es ? `${shown} de ${total} registros` : `${shown} of ${total} entries`
-      : es ? 'No hay coincidencias.' : 'No matching contributions.';
+    feedback.textContent = filtering ? resultCount(status, shown, visibleProjects.length, es) : '';
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.language-switch a')) {
       const url = new URL(link.href);
       for (const kind of filterKinds) {

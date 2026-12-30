@@ -1,9 +1,11 @@
 ---
-title: "¿Cómo generamos datos que un programa acepte?"
-description: "Comprobar que los datos de un archivo cuadran entre sí suele ser sencillo. ¿Podemos aprovechar esas mismas comprobaciones para generar archivos que cumplan todas las condiciones?"
+title: "Sé comprobar si un archivo es válido. ¿Cómo genero uno?"
+description: "Una función de Python puede decirme qué falla en un archivo. Con Fandango puedo aprovechar esa respuesta para decidir qué probar a continuación."
+share: "De comprobar un archivo a generar uno válido"
 story: "Fandango"
 project: "fandango"
 thesis: true
+home: "usa reglas escritas en Python para generar desde un archivo hasta una conversación completa entre programas."
 order: 1
 example: "ticket"
 ---

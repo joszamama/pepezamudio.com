@@ -1,7 +1,29 @@
 ---
-const { locale, showDate = false } = Astro.props;
+import counts from '../lib/cv-pages.json';
+
+const { locale = 'en', showDate = false } = Astro.props;
 const es = locale === 'es';
+const documents = [
+  ['Full-CV', es ? 'CV completo' : 'Full CV'],
+  ['Research', es ? 'CV breve de investigación' : 'Short Research'],
+  ['Engineering', es ? 'CV breve de ingeniería' : 'Short Engineering'],
+].map(([key,title]) => {
+  const count = counts[locale][key];
+  const unit = es ? (count === 1 ? 'página' : 'páginas') : (count === 1 ? 'page' : 'pages');
+  return { title, file: '/Pepe-Zamudio-'+key+'-'+locale.toUpperCase()+'.pdf', pages: '('+count+' '+unit+')' };
+});
 ---
-<a href="/cv-december-2026-one-page.pdf">{es ? 'CV de una página' : 'One-page CV'} (PDF)</a>
-<a href="/cv-december-2026.pdf">{es ? 'CV completo' : 'Full CV'} (PDF)</a>
-{showDate && <time datetime="2026-12">{es ? 'Diciembre de 2026' : 'December 2026'}</time>}
+{showDate && <time datetime="2026-12">PDF · {es ? 'diciembre de 2026' : 'December 2026'}</time>}
+{documents.map(doc =>
+  <a hreflang={locale} href={doc.file} type="application/pdf" aria-label={doc.title+' '+doc.pages+', PDF'}>
+    <span>{doc.title}</span> <span class="pages">{doc.pages}</span>
+  </a>
+)}
+<style>
+  a {gap:.85rem; text-align:left; text-wrap:balance}
+  .pages {font-size:.875rem; white-space:nowrap; color:var(--muted); font-weight:440; letter-spacing:-.02em}
+  @media(max-width:365px) {
+    a {gap:.4rem; font-size:.875rem}
+    .pages {font-size:.8125rem}
+  }
+</style>

@@ -9,6 +9,8 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const Content = post.Content;
 const articleUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const image = post.share ? '/media/share/en/'+post.slug+'.png' : '/og.png';
+const imageAlt = post.share ? 'Pepe Zamudio · '+post.story+' · '+post.share : undefined;
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -18,9 +20,9 @@ const articleSchema = {
   inLanguage: 'en',
   mainEntityOfPage: articleUrl,
   author: { '@type': 'Person', name: 'José Antonio Zamudio Amaya', alternateName: 'Pepe Zamudio', url: 'https://pepezamudio.com/about/' },
-  image: 'https://pepezamudio.com/og.png',
+  image: new URL(image, Astro.site).toString(),
 };
 ---
-<Base title={`${post.title} — José Antonio Zamudio Amaya`} description={post.description} ogType="article" publishedTime={post.date} structuredData={articleSchema}>
+<Base {image} {imageAlt} title={`${post.title} — José Antonio Zamudio Amaya`} description={post.description} ogType="article" publishedTime={post.date} structuredData={articleSchema}>
   <Post locale="en" post={post}><Content /></Post>
 </Base>

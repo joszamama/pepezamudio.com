@@ -1,4 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base hasAlternate={false} noindex title="Page not found — José Antonio Zamudio Amaya"><section class="wrap page-intro"><h1>Page not found</h1><p>Try the homepage or browse Papers and Impact.</p><a href="/">Back to home</a></section></Base>
+<Base hasAlternate={false} noindex title="Page not found / Página no encontrada — Pepe Zamudio" description="Pepe Zamudio · Home / Inicio">
+  <section class="wrap page-intro">
+    <h1>Page not found</h1>
+    <p>Try the <a href="/">homepage</a>, <a href="/projects/">projects</a> or <a href="/blog/">blog</a>.</p>
+  </section>
+  <section class="wrap rule page-intro" lang="es">
+    <h2>Página no encontrada</h2>
+    <p>Visita la <a href="/es/">portada</a>, los <a href="/es/projects/">proyectos</a> o el <a href="/es/blog/">blog</a>.</p>
+  </section>
+</Base>
+<style>
+  h1,h2 {font-size:clamp(2rem,5vw,4rem);font-weight:650;letter-spacing:-.06em;line-height:1.07}
+</style>

@@ -1,7 +1,8 @@
 ---
-title: "¿Cómo probamos una conversación si el siguiente mensaje depende de la respuesta?"
-description: "En las pruebas con FTP llegamos a cubrir las mismas interacciones en ocho minutos o en tres horas, según cómo eligiéramos el siguiente mensaje. ¿Qué información marcó la diferencia?"
+title: "Ocho minutos o tres horas para alcanzar la misma cobertura"
+description: "Probamos dos formas de elegir el siguiente mensaje en una conversación por FTP. La más rápida tenía en cuenta lo que ya se habían dicho el cliente y el servidor."
 date: "2026-11-04"
+share: "Ocho minutos o tres horas para alcanzar la misma cobertura"
 story: "Protocolos"
 order: 5
 paper: "protocols"

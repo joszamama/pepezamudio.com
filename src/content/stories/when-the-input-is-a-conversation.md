@@ -1,7 +1,8 @@
 ---
-title: "How do we test a conversation when the next message depends on the reply?"
-description: "In our FTP experiment, two ways of choosing the next message covered the same interactions. One took about eight minutes, the other three hours. What did the faster one remember?"
+title: "Eight minutes or three hours for the same coverage"
+description: "Two ways of choosing the next message covered the same FTP interactions. The faster one remembered what the client and server had already said."
 date: "2026-11-04"
+share: "Eight minutes or three hours for the same coverage"
 story: "Protocols"
 order: 5
 paper: "protocols"

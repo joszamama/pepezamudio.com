@@ -1,49 +1,51 @@
 ---
 import PageIntro from './PageIntro.astro';
-import { projects, paperForProject } from '../lib/data.js';
+import { projects, paperForProject, publications } from '../lib/data.js';
 import { storiesFor, postUrl } from '../lib/posts.js';
+import { localizedHref } from '../lib/locale.js';
 import ResourceLinks from './ResourceLinks.astro';
 const { locale } = Astro.props;
 const es = locale === 'es';
 const stories = storiesFor(locale).filter(post => post.project);
 const ordered = stories.map(post => post.project);
 const tools = projects.filter(p=>!p.hidden).sort((a,b) => ordered.indexOf(a.id)-ordered.indexOf(b.id));
-const findings = {
-  fandango: es ? 'Puedes escribir esas condiciones en Python y añadir las que te interesen para una prueba concreta. Fandango busca combinaciones de valores que las cumplan todas a la vez.' : 'You can write those constraints in Python and add your own to target a particular case. Fandango searches for combinations of values that satisfy them all.',
-  compas: es ? 'En diez formatos, el porcentaje medio de pruebas que ejecutaron el código elegido pasó del 26 % al 100 %.' : 'Across ten formats, the average share of inputs that reached the intended code rose from 26% to 100% with focused generation.',
-  tablao: es ? 'Con el mismo límite de archivos válidos, Tablao recorrió un 59,8 % más de ramas de código de media en ocho formatos. En cada uno lo comparamos con la mejor de las otras dos herramientas.' : 'With the same limit on valid inputs, Tablao covered 59.8% more branches on average across eight formats. We compared it with the better of two alternatives for each format.',
-  fanbase: es ? 'Desde la línea de comandos puedes buscar una especificación e instalar la versión que necesitas.' : 'The command-line tool lets you find and install a specification for your tests.',
-};
-for (const project of tools) {
-  if (!project.what || !project.whatEs || !findings[project.id]) throw new Error('Incomplete project description for '+project.title);
-}
+const guide = publications.find(p => p.kind === 'guide');
 const resourcesFor = project => {
+  if (!project.problem || !project.problemEs || !project.what || !project.whatEs) throw new Error('Missing project description for '+project.title);
   const paper = paperForProject(project.id);
   const post = stories.find(story => story.project === project.id);
   return [
+    project.id === 'fandango' && {label:es ? 'Guía (EN)' : 'Get started', url:guide.url, lang:'en'},
+    project.cli && {label:es ? 'Instalar especificaciones' : 'Install specifications', url:project.cli},
     {label:project.package ? 'PyPI' : es ? 'Código' : 'Code', url:project.url},
     paper?.pdf && {label:es ? 'Artículo (PDF)' : 'Paper (PDF)', url:paper.pdf, title:paper.title},
     post && {
-      label:es ? 'Cómo funciona' : 'Project story',
+      class:'reading', label:es ? 'Cómo funciona' : 'How it works',
       url:postUrl(post,locale),
       id:project.id==='tablao' ? 'png' : undefined,
+    },
+    project.id === 'fandango' && {
+      class:'reading', label: es ? 'Cómo ha crecido Fandango' : 'Building Fandango',
+      url: localizedHref('/about/#building-fandango',locale),
     },
   ];
 };
 ---
 <div class="wrap">
   <PageIntro {locale} title={es ? 'Proyectos' : 'Projects'}
-    sections={tools.map(project => [project.id,project.title])} />
+    sections={tools.map(project => [project.id,project.title])}>
+    <p>Fandango, Compás, Tablao. <a class="naming" href={localizedHref('/blog/why-flamenco/',locale)}>{es ? '¿Por qué el flamenco?' : 'Why flamenco?'}</a></p>
+  </PageIntro>
   {tools.map(project => (
     <section id={project.id}>
       <div class="tool">
         <h2>{project.title}</h2>
         <div class="copy">
+          <p>{es ? project.problemEs : project.problem}</p>
           <p>{es ? project.whatEs : project.what}</p>
-          <p class="finding">{findings[project.id]}</p>
           <ResourceLinks class="links" context={project.title} items={resourcesFor(project)} />
         </div>
-        <img src={'/media/stories/'+project.id+'.jpg'} width="1080" height="720" loading="lazy" alt="" />
+        <img src={project.id==='fanbase' ? '/media/stories/fanbase.jpg' : '/media/projects/'+project.id+'.svg'} width="1080" height="720" loading="lazy" alt="" />
       </div>
     </section>
   ))}
@@ -56,14 +58,15 @@ const resourcesFor = project => {
   });
 </script>
 <style>
+  .naming { display:inline-block }
   section { border-top:var(--line); padding-block:clamp(24px, 3.2vw, 42px) }
   section:first-of-type { border-top:var(--strong-line); padding-top:var(--section-pad) }
   section:last-of-type { padding-bottom:0 }
-  .tool { display:grid; grid-template-columns:22% minmax(0,1fr) 24%; gap:3%; align-items:start }
+  .tool { display:grid; grid-template-columns:var(--list-offset) minmax(0,1fr) 25%; gap:3%; align-items:start }
   h2 { font-size:var(--section-size) }
   section:target h2 { color:var(--red) }
-  .copy p { font-size:clamp(1.07rem,1.6vw,1.24rem); line-height:1.45; letter-spacing:-.03em }
-  .copy .finding { font-size:1rem; line-height:1.5; margin-top:.75rem; color:var(--muted); letter-spacing:-.014em }
+  .copy p { font-size:clamp(1.04rem,1.43vw,1.16rem); line-height:1.46; letter-spacing:-.024em; text-wrap:pretty }
+  .copy p + p { margin-top:.68em }
   .copy :global(.resource-links) { margin-top:.7rem }
   img { width:100%; height:auto; aspect-ratio:3/2 }
   @media(max-width:880px) {
@@ -71,7 +74,9 @@ const resourcesFor = project => {
     h2 { grid-column:1/-1 }
   }
   @media(max-width:700px) {
-    .tool { grid-template-columns:1fr; gap:1rem }
-    img { grid-row:2; max-width:26rem }
+    .tool { grid-template-columns:1fr 30%; gap:1rem; align-items:center }
+    h2 { grid-column:1 }
+    .copy { grid-column:1/-1 }
+    img { grid-area:1/2 }
   }
 </style>

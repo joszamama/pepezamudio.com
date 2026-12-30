@@ -6,15 +6,16 @@ import { localizedHref, englishPath, spanishPath } from '../lib/locale.js';
 const {
   title = 'José Antonio Zamudio Amaya — Software testing and security',
   description = 'Publications, research software, merged fixes, and public security reports by José Antonio “Pepe” Zamudio Amaya.',
-  image = '/og.png',
   locale = Astro.currentLocale === 'es' ? 'es' : 'en',
+  image = locale === 'es' ? '/media/share/es/profile.png' : '/og.png',
+  imageAlt = 'José Antonio Zamudio Amaya (Pepe Zamudio)',
   hasAlternate = true,
   noindex = false,
   ogType = 'website',
   publishedTime,
   structuredData,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, Astro.site).toString();
 const current = Astro.url.pathname;
 const currentEnglishPath = englishPath(current);
 const englishUrl = new URL(currentEnglishPath, Astro.site).toString();
@@ -26,12 +27,13 @@ const imageUrl = new URL(image, Astro.site).toString();
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
 const sections = [
   ['About', 'Sobre mí', '/about/'],
-  ['Papers', 'Artículos', '/research/'],
   ['Projects', 'Proyectos', '/projects/'],
   ['Impact', 'Impacto', '/impact/'],
+  ['Papers', 'Publicaciones', '/research/'],
   ['Talks', 'Charlas', '/slides/'],
   ['Blog', 'Blog', '/blog/'],
 ];
+const contact = 'jose.zamudio [at] cispa.de';
 const profiles = [
   ['Scholar', 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ'],
   ['GitHub', 'https://github.com/joszamama'],
@@ -69,13 +71,13 @@ const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="José Antonio Zamudio Amaya (Pepe Zamudio)" />
+    <meta property="og:image:alt" content={imageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="José Antonio Zamudio Amaya (Pepe Zamudio)" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -111,7 +113,7 @@ const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
           </a>
         )}
       </nav>
-      <span class="header-email" id="contact">jose.zamudio [at] cispa.de</span>
+      <span class="header-email" id="contact">{contact}</span>
       <nav class="profile-nav" aria-label={isSpanish ? 'Perfil e idioma' : 'Profile and language'}>
         <details class="link-menu cv-picker" name="site-navigation">
           <summary>CV</summary>
@@ -126,6 +128,17 @@ const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
           )}
         </span>
       </nav>
+      <details class="link-menu compact-nav" name="site-navigation">
+        <summary>{isSpanish ? 'Menú' : 'Menu'}</summary>
+        <nav class="menu-panel" aria-label={isSpanish ? 'Navegación principal' : 'Main navigation'}>
+          {sections.map(([en, es, path]) => (
+            <a href={localizedHref(path,locale)} aria-current={currentEnglishPath.startsWith(path) ? 'page' : undefined}>
+              {isSpanish ? es : en}
+            </a>
+          ))}
+          <span class="header-email">{contact}</span>
+        </nav>
+      </details>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wrap" id="footer">

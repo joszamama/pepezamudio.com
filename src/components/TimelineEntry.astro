@@ -1,16 +1,23 @@
 ---
-const {from,to,city,title,place,locale,id,visit,period} = Astro.props;
+const {from,to,city,title,place,locale,id,visit,period,expected} = Astro.props;
 const es=locale==='es';
-const fmt=new Intl.DateTimeFormat(es?'es-ES':'en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
-const date=(v) => fmt.format(new Date(v+'-01T00:00:00Z')).replace('.', '').replace(/^Sept /,'Sep ');
+const date=(v: string, month: 'short' | 'long' = 'short') =>
+  new Intl.DateTimeFormat(es?'es-ES':'en-GB',{month,year:'numeric',timeZone:'UTC'})
+    .format(new Date(v+'-01T00:00:00Z')).replace('.', '').replace(/^Sept /,'Sep ');
 ---
 <li class:list={['entry', period?'position':'milestone',{visit}]} id={id} data-period={period} data-from={from} data-to={to}>
   <div class="stamp">
-    <span>{to && <>{to==='now' ? (es?'Actualidad':'Present') : <time datetime={to}>{date(to)}</time>} – </>}<time datetime={from}>{date(from)}</time></span>
+    <span><time datetime={from}>{date(from)}</time>{to && <> – {to==='now' ? (es?'actualidad':'Present') : <time datetime={to}>{date(to)}</time>}</>}</span>
     {city && <span class="city">{city}</span>}
   </div>
   <div class="moment">
-    {period && <><h3>{title}</h3><div class="institution">{place}</div></>}
+    {period && <>
+      <h3>{title}</h3>
+      <div class="institution">
+        <span>{place}</span>
+        {expected && <span class="completion">{es ? 'Fin previsto en' : 'Expected completion in'} <time datetime={expected}>{date(expected,'long')}</time></span>}
+      </div>
+    </>}
     {visit && <h4>{title}</h4>}
     <slot/>
   </div>

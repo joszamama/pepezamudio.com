@@ -1,6 +1,7 @@
 ---
-title: "¿Qué necesitas para repetir mis pruebas?"
-description: "Cambié un archivo y pasé de ejecutar el 11 % del código de un lector de PNG al 27 %. Seguí usando el mismo generador, con la misma configuración y el mismo lector."
+title: "Misma herramienta, mismo programa. ¿Por qué pasamos del 11 % al 27 % de cobertura?"
+description: "Probé seis formas de describir el mismo formato de archivo. Si quisieras repetir mi experimento, ¿qué versión usarías?"
+share: "Mismo programa, misma herramienta. ¿Un 11 % o un 27 %?"
 story: "Fanbase"
 project: "fanbase"
 order: 4
@@ -16,7 +17,7 @@ Una descripción de ese tipo suele caber en un archivo de texto. A lo mejor lo e
 
 Quiero importar una lista de invitados en una hoja de cálculo. Cada fila tiene dos campos, el nombre y la ciudad. Una forma rápida de leerla es abrir una columna nueva cada vez que aparezca una coma. Probé a escribir mi nombre de tres maneras.
 
-| Fila | Columnas previstas | Al separar por cada coma |
+| Fila | <span class="wide-heading">Columnas previstas</span><span class="compact-heading" aria-hidden="true">Previstas</span> | <span class="wide-heading">Al separar por cada coma</span><span class="compact-heading" aria-hidden="true">Por coma</span> |
 | --- | ---: | ---: |
 | `José Zamudio,Madrid` | 2 | 2 |
 | `"José Zamudio",Madrid` | 2 | 2 |

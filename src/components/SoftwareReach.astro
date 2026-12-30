@@ -1,21 +1,22 @@
 ---
 import { softwareReach } from '../lib/data.js';
-import { coauthors, softwareDownloads } from '../lib/impact.js';
+import { countryCount, institutionCount, softwareDownloads } from '../lib/impact.js';
 import { localizedHref } from '../lib/locale.js';
 const {locale} = Astro.props;
 const es = locale === 'es';
 const fmt = new Intl.NumberFormat(es?'es-ES':'en-US');
 const collaborators = localizedHref('/research/#collaborations', locale);
+const fandango = softwareReach.downloads.find(entry => entry.project === 'fandango');
 const org = 'https://github.com/orgs/fandango-fuzzer/repositories';
 ---
 <section class="wrap page-section software-reach" id="software-reach" aria-labelledby="software-title">
   <h2 id="software-title">{es?'Investigación y software':'Research and software'}</h2>
   <p>{es
-    ? <>He publicado con <a href={collaborators}>{coauthors.size} investigadores de cuatro países</a>.</>
-    : <>I’ve written papers with <a href={collaborators}>{coauthors.size} coauthors</a> across four countries.</>}</p>
+    ? <>He colaborado con investigadores de <a href={collaborators}>{institutionCount} instituciones de {countryCount} países</a>.</>
+    : <>I’ve worked with researchers at <a href={collaborators}>{institutionCount} institutions across {countryCount} countries</a>.</>}</p>
   <p>{es
-    ? <>Fundé la organización Fandango, que hoy cuenta con <a href={org}>{softwareReach.fandangoRepositoryCount} repositorios públicos</a>. En total, PyPI y GitHub han registrado <strong>{fmt.format(softwareDownloads)} descargas</strong> de software de Fandango y de mis otros proyectos.</>
-    : <>I founded the Fandango organization, which now hosts <a href={org}>{softwareReach.fandangoRepositoryCount} public repositories</a>. PyPI and GitHub have recorded <strong>{fmt.format(softwareDownloads)} downloads</strong> across Fandango and my other projects.</>}</p>
+    ? <>Fundé la organización Fandango, que hoy cuenta con <a href={org}>{softwareReach.fandangoRepositoryCount} repositorios públicos</a>. En total, PyPI y GitHub han registrado <strong>{fmt.format(softwareDownloads)} descargas</strong> de mis proyectos, de las que <a href={fandango.url}>{fmt.format(fandango.count)} corresponden a Fandango en PyPI</a>.</>
+    : <>I founded the Fandango organization, which now hosts <a href={org}>{softwareReach.fandangoRepositoryCount} public repositories</a>. PyPI and GitHub have recorded <strong>{fmt.format(softwareDownloads)} downloads</strong> across my projects, including <a href={fandango.url}>{fmt.format(fandango.count)} for Fandango on PyPI</a>.</>}</p>
   <p class="note">{es ? `Cifras del ${softwareReach.checkedEs}. Incluyen descargas repetidas y automáticas.` : `As of ${softwareReach.checked}. Includes repeat and automated downloads.`}</p>
 </section>
 <style>

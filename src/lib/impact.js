@@ -1,4 +1,4 @@
-import { filedReports, contributions, advisories, impactProjects, externalRepositoryReach, publications, softwareReach } from './data.js';
+import { filedReports, contributions, advisories, impactProjects, externalRepositoryReach, publications, softwareReach, collaborations } from './data.js';
 
 // Each record is one resolved issue, even for a fix merged on several branches.
 // Use the directory's project grouping so multiple repos do not inflate reach.
@@ -9,10 +9,6 @@ export const resolved = contributions.length;
 export const projectCount = projects.size;
 export const reported = contributions.filter(c=>c.maintainerFix).length;
 export const mine = resolved - reported;
-export const packages = Object.entries(externalRepositoryReach.downloads)
-  .filter(([key]) => projects.has(key))
-  .map(([key, data]) => ({ ...data, key, name:data.url.split('/').pop() }))
-  .sort((a,b) => b.count-a.count);
 
 // Open items include proposed patches on existing issues. Count an issue
 // only once, whether it has a report, a pull request or both. Advisories
@@ -47,6 +43,10 @@ export function byProjectReach(a,b) {
 const ownNames = new Set(['José Antonio Zamudio Amaya','José A. Zamudio']);
 export const coauthors = new Set(publications.filter(p=>p.kind!=='guide')
   .flatMap(p=>p.authors.split(', ')).filter(author=>!ownNames.has(author)));
+
+// This directory also covers research partnerships outside the listed bylines.
+export const institutionCount = new Set(collaborations.flatMap(row => row.institutions)).size;
+export const countryCount = new Set(collaborations.map(row => row.place.split(', ').at(-1))).size;
 
 // The first-party snapshot spans personal and organization releases. Never mix in dependencies.
 export const softwareDownloads = softwareReach.downloads.reduce((sum,entry)=>sum+entry.count,0);

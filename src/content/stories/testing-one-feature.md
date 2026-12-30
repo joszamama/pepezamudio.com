@@ -1,9 +1,11 @@
 ---
-title: "How do we test one feature in many different ways?"
-description: "Two sets of GIFs ran exactly the same percentage of the reader’s code. Which set would you keep if you had just fixed a bug in the way it draws an animation?"
+title: "Two test suites, identical coverage, different results"
+description: "Both ran 39.9% of the code. You’ve just fixed a bug in one feature. Which tests would you run again?"
+share: "Same coverage. Which tests would you run again?"
 story: "Compás"
 project: "compas"
 thesis: true
+home: "lets me choose a feature to test in depth. I can then generate thousands of different files, knowing that every one will use that feature."
 order: 2
 ---
 

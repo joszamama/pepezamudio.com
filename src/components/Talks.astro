@@ -1,4 +1,5 @@
 ---
+import { localizedHref } from '../lib/locale.js';
 import PageIntro from './PageIntro.astro';
 import TalkArchive from './TalkArchive.astro';
 const { locale } = Astro.props;
@@ -9,11 +10,11 @@ const decks = [
     image: 'compas',
     title: 'Compás: Feature-Focused Test Generation',
     event: es ? 'ASE 2026, Múnich' : 'ASE 2026, Munich',
-    language: es ? 'Inglés' : 'English',
+    language: es ? 'inglés' : 'English',
     slides: 41,
     blurb: es
-      ? 'Acabas de conseguir que tu programa reproduzca animaciones en PNG. ¿Cómo generas miles de imágenes animadas para probarlo?'
-      : 'How to choose a feature of a file format, such as animation in PNG, and generate files that include it.',
+      ? 'Cómo elegir una característica de un formato y generar miles de archivos distintos que la incluyan.'
+      : 'How to choose a feature of a file format and generate thousands of different files that include it.',
     paper: '/papers/feature-focused-test-generation.pdf',
   },
   {
@@ -21,11 +22,12 @@ const decks = [
     image: 'sevilla',
     title: 'Hackea tu software',
     event: es ? 'INNOSOFT 2026, ETSII, Universidad de Sevilla' : 'INNOSOFT 2026, ETSII, University of Seville',
-    language: es ? 'Español' : 'Spanish',
+    language: es ? 'español' : 'Spanish',
     slides: 50,
+    materials: 'https://github.com/joszamama/workshop-fuzzing',
     blurb: es
-      ? 'Un taller práctico sobre las diferencias entre las pruebas aleatorias, las guiadas por cobertura y las basadas en gramáticas.'
-      : 'A hands-on workshop comparing random, coverage-guided and grammar-based testing.',
+      ? '¿Ha rechazado el mensaje o se ha roto el programa? En cuatro ejercicios le enviamos mensajes a un programa de menos de 200 líneas y probamos distintas formas de hacerlo fallar.'
+      : 'Did the program reject the message or did it crash? In four hands-on exercises, we send messages to a program under 200 lines long and try different ways to make it fail.',
   }
 ];
 ---
@@ -44,6 +46,8 @@ const decks = [
       <p>{deck.blurb}</p>
       <div>
         <a href={'/slides/' + deck.slug + '/'} data-astro-reload>{es ? 'Ver' : 'Open'} {deck.slides} {es ? 'diapositivas' : 'slides'} ({deck.language})</a>
+        {deck.materials && <a href={deck.materials} hreflang="es">{es ? 'Material del taller' : 'Workshop materials (Spanish)'}</a>}
+        {deck.image === 'compas' && <a href={localizedHref('/blog/testing-one-feature/',locale)}>{es ? 'Cómo funciona Compás' : 'How Compás works'}</a>}
         {deck.paper && <a href={deck.paper}>{es ? 'Artículo' : 'Paper'} (PDF)</a>}
       </div>
     </article>
@@ -60,5 +64,10 @@ const decks = [
   .meta { font-size:.94rem; color:var(--muted); margin:.6rem 0 }
   article div { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; padding-top:.7rem; margin-top:auto; font-size:.94rem }
   article div a { padding-block:.45rem }
+  @media(width > 720px) {
+    .decks { row-gap:0 }
+    .decks article { display:grid; grid-row:span 4; grid-template-rows:subgrid; align-items:start }
+    article div { margin-top:0 }
+  }
   @media(max-width:720px) { .decks { grid-template-columns:1fr; gap:1.75rem } }
 </style>
