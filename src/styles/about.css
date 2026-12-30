@@ -1,10 +1,9 @@
 .about { --inset:23%; --rail:clamp(23px,3vw,44px) }
-.cv-links { flex:none; display:flex; flex-direction:column; align-items:stretch; text-align:left }
+.cv-links { flex:none; display:flex; flex-direction:column; align-items:flex-start; text-align:left }
 .cv-links a { display:inline-flex; align-items:center; justify-content:space-between; min-height:44px; font-weight:540 }
 .cv-links a { text-decoration:none }
 .cv-links a span:first-child { text-decoration:underline; text-underline-offset:.2em; text-decoration-color:var(--rule) }
 .cv-links a:hover span:first-child { text-decoration-color:currentColor }
-.cv-links a + a { border-top:var(--line) }
 .cv-links time { padding-bottom:.4rem; font-size:.9rem; color:var(--muted) }
 .about ul,.about ol { padding:0; list-style:none }
 .about .page-section h2 { margin-bottom:var(--section-pad) }

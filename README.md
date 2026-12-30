@@ -19,8 +19,7 @@ Run `PAGES_BASE_PATH=/ npm run build:pages` to build the static site as it appea
 - Enter bilingual news in `src/lib/news.js` using ISO dates. The homepage shows the three newest items and keeps the rest in the expandable news archive.
 - About, Papers, Projects, Impact, Talks and Blog share `src/components/PageIntro.astro`. Pair each section ID with its localized heading in the section menu. For an introduction, pass one paragraph under the title. Papers keeps the old `#areas` link on that paragraph and lists all papers by track. The method tags stay in the data.
 - The homepage groups three areas under `#questions` in `src/components/ResearchQuestions.astro`. Keep `#generation`, `#ai` and `#security` stable across languages for links from About, Papers and the CVs. The AI column uses `src/components/AIResearch.astro`. Each column has one heading with its illustration, an introduction and three examples. These rows align across the desktop grid. Check the line breaks in both languages after editing. The story behind Fandango, Compás and Tablao lives in the bilingual essay `why-flamenco.md` and is linked from Projects.
-- Edit the CV menu in `src/components/CVLinks.astro`. The header and About use the same three links. The order is Full CV, Short Research, Short Engineering. Labels follow the current language and page counts come from the rendered PDFs through `src/lib/cv-pages.json`.
-- The six PDFs are prebuilt. To update the template or text, see [Rebuilding the CVs](#rebuilding-the-cvs).
+- The header and About page use one direct link to the complete CV for the current language. Edit `src/components/CVLinks.astro`. The two PDF files are prebuilt. The generator updates the counts in `src/lib/cv-pages.json`. See [Rebuilding the CV](#rebuilding-the-cv).
 - About uses `src/components/ProfileTimeline.astro`. Give each degree its own timeline segment. Nest dated milestones and visits in the degree’s events list, newest first. Group student research with the degree in progress when the role began. Give visits their own dates, city and host institution. Only the visit uses a dashed segment in the color of the degree. Store start and end dates in their normal order. List entries newest first and display each range from its start to its end. Teaching precedes the timeline. Edit both languages in the same entry. Teaching, reviewing and courses live in `src/components/TeachingService.astro`.
 - Each arXiv entry in `src/lib/data.js` has a stable ID, version number and version date matching its local PDF. The paper list orders preprints by this date. Check the timeline, news and linked copy together when revising a preprint.
 - Talk locations and events are in `src/lib/talks.js`.
@@ -52,15 +51,16 @@ Follow the three homepage cards to the matching sections on Projects. Switch lan
 - The publication groups and venue ranks are separate. See `src/lib/publication-groups.js`, `src/lib/venues.js` and [the evidence notes](docs/website-evidence.md). Check the original conference entry before changing a ranking or edition. Verify the article’s track against the publication record.
 - Use independent announcements as funding links. The header in `src/layouts/Base.astro` shows the contact address as plain text with `[at]`. Keep the full address out of HTML, scripts, metadata and mail links.
 
-## Rebuilding the CVs
+## Rebuilding the CV
 
-The PDF generator reads the website’s Inter font, PZ logo, publication list, open-source records, talks, press links and fellowship data. The abbreviated CVs use `scripts/cv/profiles.py`. The full CV uses `scripts/cv/full.py`. All use `scripts/cv/layout.py`. Use a Python environment with ReportLab, fontTools, Brotli and pypdf, and the same Node installation as the site.
+The CV has one English PDF and one Spanish PDF. Keep the existing Full-CV filenames for inbound links. The generator reads the website’s Inter font, PZ logo, publication list, open-source records, talks, press and fellowship data. Edit the profile in `scripts/cv/copy.json` and the other bilingual content in `scripts/cv/full.py` and `scripts/cv/profiles.py`. Use the website records and [source map](scripts/cv/SOURCES.md) when changing claims, dates or authorship. The public email stays obfuscated in both languages.
 
 ```sh
 python3 -m pip install -r scripts/cv/requirements.txt
 python3 -B scripts/cv/build.py
 PAGES_BASE_PATH=/ npm run build:pages
 python3 -B scripts/cv/verify.py
+python3 -B scripts/cv/regression.py
 ```
 
-Use the [website source map](scripts/cv/SOURCES.md) for claims, dates and status. Both short editions have a two-page maximum. Open the English and Spanish PDFs in `public/` to review their wording and spacing. Check the publication records and dates whenever you update an entry. Each document has a language suffix. The generator also refreshes the previous December URLs for the English full and research editions. Update the issue date in the footer, PDF metadata and CV menu for a new edition.
+Check the headings, links, reading order and page breaks in both languages. Refresh the edition date in the footer, metadata and About link when updating the website snapshot.

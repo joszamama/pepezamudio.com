@@ -115,12 +115,7 @@ const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
       </nav>
       <span class="header-email" id="contact">{contact}</span>
       <nav class="profile-nav" aria-label={isSpanish ? 'Perfil e idioma' : 'Profile and language'}>
-        <details class="link-menu cv-picker" name="site-navigation">
-          <summary>CV</summary>
-          <div class="menu-panel">
-            <CVLinks {locale} />
-          </div>
-        </details>
+        <CVLinks {locale} compact />
         <span class="language-switch" role="group" aria-label={isSpanish ? 'Idioma' : 'Language'}>
           {['en','es'].map(code => code === locale
             ? <span lang={code} aria-current="true" aria-label={code==='en'?'English':'Español'}>{code.toUpperCase()}</span>

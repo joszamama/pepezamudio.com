@@ -5,43 +5,60 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 from pypdf import PdfReader
+from checks import fixed_template, check_text, words
 
 root = Path(__file__).resolve().parents[2]
+fixed_template(root)
 dist = root/'dist'
 pdf_dir = dist if dist.is_dir() else root/'public'
 counts = json.loads((root/'src/lib/cv-pages.json').read_text())
 data = json.loads(subprocess.check_output(['node','scripts/cv/data.mjs'],cwd=root))
-documents = list(pdf_dir.glob('Pepe-Zamudio-*.pdf'))
-assert len(documents) == 6
-
-
-def words(s):
-    return ''.join(ch for ch in s.casefold() if ch.isalnum())
-
-
+expected = {f'Pepe-Zamudio-Full-CV-{lang}.pdf' for lang in ('EN','ES')}
+for folder in (pdf_dir, root/'public'):
+    assert {p.name for p in folder.glob('*.pdf')}==expected,folder
+documents=[pdf_dir/name for name in expected]
 for path in sorted(documents):
     doc = PdfReader(path)
     lang = path.stem[-2:].lower()
-    kind = path.stem.removeprefix('Pepe-Zamudio-')[:-3]
-    assert len(doc.pages) == len(doc.outline) == counts[lang][kind]
-    assert doc.trailer['/Root']['/Lang'] == lang
-    assert kind == 'Full-CV' or len(doc.pages) <= 2
+    assert len(doc.pages)==len(doc.outline)==counts[lang]
+    catalog=doc.trailer['/Root']
+    assert catalog['/Lang']==lang and catalog['/MarkInfo']['/Marked']
+    sections=catalog['/StructTreeRoot']['/K'][0].get_object()['/K']
+    assert len(sections)==counts[lang]
     assert path.read_bytes() == (root/'public'/path.name).read_bytes()
     pages = [page.extract_text() for page in doc.pages]
-    body = ' '.join(pages)
-    assert '—' not in body and '@cispa' not in body and '\ufffd' not in body
-    for s in ['José Antonio Zamudio Amaya','Google PhD Fellow','jose.zamudio [at] cispa.de',
-              'Fandango','Compás','Tablao','TensorFlow','DoGFuzz','122','72','53','32','21']:
-        assert s in body, (path,s)
-    if kind == 'Engineering':
-        for s in ['CISPA','Python','OpenCV','FlamaPy','parse5','CVE','2027']:
-            assert s in pages[0], s
-    if kind == 'Research':
-        assert all(w in pages[0] for w in ['ISSTA 2025','ASE 2026','ICST 2027','GnuTLS'])
+    check_text(lang,pages,data)
+    for i,section in enumerate(sections):
+        page=doc.pages[i]
+        assert page['/Tabs']=='/S' and page['/StructParents']==i
+        parts=[p.get_object() for p in section.get_object()['/K']]
+        assert any(p['/S']==('/H1' if i==0 else '/H2') for p in parts)
+        if i==0:
+            headings=[j for j,p in enumerate(parts) if p['/S']=='/H2']
+            assert len(headings)==4
+            profile=[p['/Alt'] for p in parts[headings[0]:headings[1]] if p['/S']=='/Link']
+            assert profile[1:]==(['Software engineering','Security','AI4SE'] if lang=='en' else
+                                ['Ingeniería del software','Seguridad','AI4SE']),profile
+        if i==3:
+            assert sum(p['/S']=='/H3' for p in parts)==2
+        ids=[int(n) for n in re.findall(rb'/MCID (\d+)',page.get_contents().get_data())]
+        assert ids==list(range(len(parts)))
+        assert [node['/K'][0] for node in parts]==ids
+        text=pages[i]
+        assert (f'Page {i+1} of 7' if lang=='en' else f'Página {i+1} de 7') in text
+    for page in doc.pages:
+        # ReportLab's SVG renderer sets a font while drawing the PZ paths.
+        # Check actual text runs instead of fonts that have no glyphs on the page.
+        def verify_run(text, cm, tm, font, size):
+            if text.strip():
+                assert 'Inter' in font['/BaseFont'],font['/BaseFont']
+                assert '/ToUnicode' in font and '/FontFile2' in font['/FontDescriptor']
+        page.extract_text(visitor_text=verify_run)
     urls = set()
     for page in doc.pages:
         for obj in page.get('/Annots',[]):
             annot = obj.get_object()
+            assert annot['/Contents'] and '/StructParent' in annot
             url = annot['/A']['/URI']
             urls.add(url)
             parts = urlsplit(url)
@@ -56,24 +73,24 @@ for path in sorted(documents):
                 html = (dist/parts.path.lstrip('/')/'index.html').read_text()
                 if parts.fragment:
                     assert f'id="{parts.fragment}"' in html, url
-    if kind == 'Full-CV':
-        for row in [*data['publications'],*data['notices'],*[i for g in data['pressGroups'] for i in g['items']]]:
-            assert row['url'] in urls, row['url']
-        for row in data['publications'] + data['talks']:
-            name = row.get('titleEs',row['title']) if lang=='es' else row['title']
-            assert words(name) in words(body),name
-        for row in data['notices']:
-            assert row['id'] in body,row['id']
+
+    for row in [*data['publications'],*data['notices'],*[i for g in data['pressGroups'] for i in g['items']]]:
+        assert row['url'] in urls, row['url']
     print(path.name, len(pages),'pages,',len(urls),'unique links')
 
 if dist.is_dir():
+    checked=0
     for path in dist.rglob('*.html'):
         html = path.read_text()
+        assert not re.search(r'/(?:Pepe-Zamudio-(?:Engineering|Research)-[A-Z]+|cv-[^"/]+)\.pdf',html),path
         if 'class="site-header ' not in html:
             continue
         lang = 'es' if path.relative_to(dist).parts[0]=='es' else 'en'
-        records = re.findall(r'href="/Pepe-Zamudio-(Full-CV|Research|Engineering)-(EN|ES)\.pdf"[^>]*aria-label="([^"]+)"',html)
-        expected = ['Full-CV','Research','Engineering']
-        assert [r[0] for r in records] == expected*(2 if path.parent.name=='about' else 1),path
-        for variant,code,label in records:
-            assert lang == code.lower() and '('+str(counts[lang][variant])+' ' in label,path
+        records = re.findall(r'href="/(Pepe-Zamudio-[^"]+\.pdf)"[^>]*aria-label="([^"]+)"',html)
+        assert len(records)==(2 if path.parent.name=='about' else 1),path
+        for filename,label in records:
+            assert filename==f'Pepe-Zamudio-Full-CV-{lang.upper()}.pdf',path
+            assert str(counts[lang])+(' páginas' if lang=='es' else ' pages') in label,path
+        checked+=1
+    assert checked>=4, 'Check the header selector'
+    print('Checked localized navigation on',checked,'pages')

@@ -1,56 +1,40 @@
-"""Build the three localized CVs. Run from the site root with Python and Node."""
+"""Generate one localized copy of the complete CV for each website language."""
 import json
-import subprocess
+import os
+from datetime import datetime, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from shutil import copyfile
+from subprocess import check_output
+from tempfile import TemporaryDirectory
 from pypdf import PdfReader
 
-from layout import CV, NAME, PUBLIC, ROOT, fonts
-from profiles import research, research_more, engineering, engineering_more
+from checks import fixed_template, check_text
+from layout import CV, PUBLIC, ROOT, fonts
 from full import overview, papers, software, teaching, outreach, security
 
-EDITIONS = {
-    'Full-CV': [overview, papers, software, security, teaching, outreach],
-    'Research': [research, research_more],
-    'Engineering': [engineering, engineering_more],
-}
-
+# Publications and preprints occupy two pages.
+SECTIONS = [overview, papers, software, security, teaching, outreach]
 
 def build():
-    data = json.loads(subprocess.check_output(['node', 'scripts/cv/data.mjs'], cwd=ROOT))
-    if (data['downloads']['count'] != 231681 or data['counts']['advisories'] != 9
-            or {p.get('id') for p in data['publications'] if p.get('accepted')} != {'tablao', 'fancert'}
-            or not any(p.get('scheduled') and p.get('id') == 'icse-tutorial' for p in data['publications'])):
-        raise ValueError('Check the dated website record against the CV text before updating')
+    data=json.loads(check_output(['node','scripts/cv/data.mjs'],cwd=ROOT))
+    os.environ['SOURCE_DATE_EPOCH']=str(int(datetime(2026,12,30,tzinfo=timezone.utc).timestamp()))
+    fixed_template(ROOT)
     fonts()
-    counts = {}
+    counts={}
     with TemporaryDirectory() as tmp:
-        folder = Path(tmp)
-        for lang in ['en', 'es']:
-            counts[lang] = {}
-            for kind, sections in EDITIONS.items():
-                # Bibliography spans two pages. Only the two short editions have a hard limit.
-                cv = CV(kind, lang, len(sections) + int(papers in sections), folder)
-                for section in sections:
-                    section(cv, data)
-                cv.save()
-                pdf = PdfReader(cv.out)
-                pages = len(pdf.pages)
-                if kind != 'Full-CV' and pages > 2:
-                    raise ValueError('Short edition exceeds two pages')
-                for page in pdf.pages:
-                    text = page.extract_text()
-                    if NAME not in text or any(mark in text for mark in ['—', '\ufffd', '\x00']):
-                        raise ValueError('Invalid text on '+cv.out.name)
-                counts[lang][kind] = pages
+        folder=Path(tmp)
+        for lang in ('en','es'):
+            cv=CV(lang,len(SECTIONS)+1,folder)
+            for section in SECTIONS:
+                section(cv,data)
+            cv.save()
+            pdf=PdfReader(cv.out)
+            check_text(lang,[p.extract_text() for p in pdf.pages],data)
+            counts[lang]=len(pdf.pages)
+            assert counts[lang]==len(pdf.outline)==7
         for pdf in folder.glob('*.pdf'):
-            copyfile(pdf, PUBLIC / pdf.name)
-        # Existing inbound links stay usable without maintaining further editions.
-        for kind,name in [('Full-CV','cv-december-2026'),('Research','cv-december-2026-one-page')]:
-            copyfile(folder/f'Pepe-Zamudio-{kind}-EN.pdf', PUBLIC/(name+'.pdf'))
+            copyfile(pdf,PUBLIC/pdf.name)
         (ROOT/'src/lib/cv-pages.json').write_text(json.dumps(counts,indent=2)+'\n')
 
-
-if __name__ == '__main__':
+if __name__=='__main__':
     build()

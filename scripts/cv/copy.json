@@ -1,0 +1,22 @@
+{
+  "lead": [
+    "I created <b>Fandango</b>, an open-source tool that turns software specifications into tests. The same rules generate files and network messages and check how programs respond.",
+    "Creé <b>Fandango</b>, una herramienta de código abierto que convierte especificaciones en pruebas. Las mismas reglas generan archivos y mensajes de red y verifican la respuesta del programa."
+  ],
+  "se": [
+    "I designed Fandango’s search algorithm in Python. Across five benchmarks, it generated <b>29 to 1,355 times as many accepted inputs per second</b> as ISLa.",
+    "Diseñé en Python el algoritmo de búsqueda de Fandango. En cinco pruebas, su tasa de entradas aceptadas por segundo fue <b>entre 29 y 1355 veces</b> la de ISLa."
+  ],
+  "security": [
+    "We found <b>93 bugs and 14 vulnerabilities</b> in file readers with Tablao. FanCert exposed a certificate validation flaw in GnuTLS.",
+    "Con Tablao hallamos <b>93 fallos y 14 vulnerabilidades</b> en lectores de archivos. FanCert reveló un fallo en la validación de certificados de GnuTLS."
+  ],
+  "ai": [
+    "We used LLMs to write test specifications. Across 182 formats, all methods combined found <b>51 bugs in 27 OSS-Fuzz projects</b>.",
+    "Usamos modelos de lenguaje para generar reglas de prueba. En 182 formatos, los métodos evaluados revelaron <b>51 fallos en 27 proyectos de OSS-Fuzz</b>."
+  ],
+  "papers": [
+    "I am first author of Fandango (ISSTA 2025), Compás (ASE 2026), Tablao (accepted at ICST 2027) and a MATCOM 2025 paper on graph algorithms.",
+    "Soy primer autor de Fandango (ISSTA 2025), Compás (ASE 2026), Tablao (aceptado en ICST 2027) y un artículo sobre grafos en MATCOM 2025."
+  ]
+}

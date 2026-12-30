@@ -8,7 +8,9 @@ from fontTools.ttLib import TTFont as Font
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.svgLib.path import parse_path
 from fontTools.pens.reportLabPen import ReportLabPen
-from reportlab.graphics import renderPDF
+from reportlab.graphics.shapes import _renderPath
+from structure import ReadingOrder
+import re
 from reportlab.graphics.shapes import Drawing
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -68,19 +70,20 @@ def text_width(label, size, face, tracking=0):
 
 
 class CV:
-    def __init__(self, kind, lang, total, folder):
-        self.kind, self.lang, self.total = kind, lang, total
-        self.title = {'Research': self.t('Research','Investigación'), 'Engineering': self.t('Engineering','Ingeniería'),
-                      'Full-CV': self.t('Full CV','CV completo')}[kind]
-        self.out = folder / f'Pepe-Zamudio-{kind}-{lang.upper()}.pdf'
+    def __init__(self, lang, total, folder):
+        self.lang,self.total=lang,total
+        self.title=self.t('Curriculum vitae','Currículum')
+        self.out=folder / f'Pepe-Zamudio-Full-CV-{lang.upper()}.pdf'
         self.buf = BytesIO()
         self.c = Canvas(self.buf, pagesize=A4, invariant=True, lang=lang, initialFontName=REG, pageCompression=1)
+        self.order=ReadingOrder(self.c)
+        self.mark=self.order.mark
         self.c.setTitle(NAME+' | '+self.title)
         self.c.setAuthor(NAME)
         self.c.setCreator('Pepe Zamudio')
         self.c.setDateFormatter(lambda *_: "D:20261230000000+00'00'")
         self.c.setSubject(self.t('Software testing, AI and security','Pruebas de software, IA y seguridad'))
-        self.mark = logo()
+        self.logo=logo()
         self.number = 0
 
     def t(self, en, es):
@@ -89,43 +92,61 @@ class CV:
     def site(self, path='/'):
         return SITE + self.t('', '/es') + path
 
-    def text(self, x, top, value, size=10, face=REG, color=INK, right=False, url=None, track=0):
+    def text(self, x, top, value, size=10, face=REG, color=INK, right=False, url=None, track=0, tag=None):
         width = text_width(value, size, face, track)
         if right:
             x -= width
         assert M-0.1 <= x and x+width <= R+.1, (value, x, width)
         baseline = H-top-size*.82
         c = self.c
-        c.setFillColor(HexColor(color))
-        c.setFont(face, size)
-        c.drawString(x, baseline, value, charSpace=track)
-        if url:
-            c.linkURL(url,(x,baseline-size*.23,x+width,baseline+size*.86),thickness=0)
+        with self.mark(tag or ('Link' if url else 'P'),value if url else None):
+            c.saveState()
+            c.setFillColor(HexColor(color))
+            # Keep the header's physical size, with a text size smaller than
+            # its baseline advance so extractors separate name and affiliation.
+            scale=1.3 if size>30 else 1
+            if scale!=1:
+                c.scale(scale,scale)
+            c.setFont(face,size/scale)
+            c.drawString(x/scale,baseline/scale,value,charSpace=track/scale)
+            c.restoreState()
+            if url:
+                c.linkURL(url,(x,baseline-size*.23,x+width,baseline+size*.86),thickness=0)
         return x+width
 
     def line(self, top, color=LINE, weight=.6, x=M):
         self.c.setLineWidth(weight)
         self.c.setStrokeColor(HexColor(color))
-        self.c.line(x, H-top, R, H-top)
+        with self.mark('Artifact'):
+            self.c.line(x, H-top, R, H-top)
 
     def monogram(self, top, width):
         c = self.c
-        c.saveState()
-        c.translate(R-width,H-top-width*44/48)
-        c.scale(width/48,width/48)
-        renderPDF.draw(self.mark,c,0,0)
-        c.restoreState()
-        c.linkURL(self.site(),(R-width,H-top-width*44/48,R,H-top),thickness=0)
+        # Paint the site's vector mark directly. Avoid the unused Times
+        # resource created by ReportLab's generic graphics renderer.
+        with self.mark('Link','pepezamudio.com'):
+            c.saveState()
+            c.translate(R-width,H-top-width*44/48)
+            c.scale(width/48,width/48)
+            c.transform(*self.logo.transform)
+            for shape in self.logo.contents:
+                path=c.beginPath()
+                _renderPath(shape,(path.moveTo,path.lineTo,path.curveTo,path.close))
+                c.setFillColor(shape.fillColor)
+                c.drawPath(path,stroke=0,fill=1,fillMode=shape.fillMode)
+            c.restoreState()
+            c.linkURL(self.site(),(R-width,H-top-width*44/48,R,H-top),thickness=0)
 
     def start(self, title, first=False):
         self.number += 1
         self.items = []
+        self.order.page()
         c = self.c
         c.bookmarkPage(str(self.number))
-        c.addOutlineEntry(title,str(self.number))
+        c.addOutlineEntry(self.t('Profile and experience','Perfil y experiencia') if first else title,str(self.number))
         if first:
             self.monogram(30, 42)
-            self.text(M, 28, NAME, 31.7, BOLD, track=-1.52)
+            self.text(M, 28, NAME, 31.7, BOLD, track=-1.52,tag="H1")
             stop = self.text(M, 65, title, 12.15, SEMI, track=-.29)
             assert stop < R-48, title
             contact = [
@@ -133,28 +154,28 @@ class CV:
                 ('pepezamudio.com',self.site()),
                 ('Google Scholar','https://scholar.google.es/citations?user=uhmSfGUAAAAJ'),
                 ('ORCID','https://orcid.org/0000-0002-5025-7424'),
-                ('GitHub','https://github.com/joszamama'),
+                ('github.com/joszamama','https://github.com/joszamama'),
                 ('LinkedIn','https://www.linkedin.com/in/joszamama/'),
             ]
-            if self.kind=='Engineering':
-                contact = [contact[i] for i in [0,1,4,5,2,3]]
             spacing=(WIDTH-sum(text_width(s,9.55,MED) for s,u in contact))/(len(contact)-1)
             assert spacing>6
             x=M
-            for s,u in contact:
-                x = self.text(x,89,s,9.55,MED,RED if u else GRAY,url=u)+spacing
+            for i,(s,u) in enumerate(contact):
+                if i:
+                    self.text(x-(spacing+text_width('·',9.55,MED))/2,89,'·',9.55,MED,GRAY,tag='Artifact')
+                x=self.text(x,89,s,9.55,MED,RED if u else GRAY,url=u)+spacing
             self.top = 101
         else:
             self.monogram(28,27)
-            self.text(M,29,NAME,10.6,SEMI,GRAY,track=-.22)
-            end = self.text(M,47,title,24.8,BOLD,track=-1.07)
+            self.text(M,29,NAME,10.6,SEMI,GRAY,track=-.22,tag='Artifact')
+            end = self.text(M,47,title,24.8,BOLD,track=-1.07,tag='H2')
             assert end <= R-32
             self.top = 73
 
     def section(self, label, caption='', url=None):
         def draw(y):
             self.line(y, INK, 1.18)
-            end = self.text(M,y+8,label,16.3,BOLD,track=-.68)
+            end = self.text(M,y+8,label,16.3,BOLD,track=-.68,tag='H2' if self.number==1 else 'H3')
             if caption:
                 cap_width=text_width(caption,9.45,MED)
                 assert end+10 < R-cap_width, (label, caption)
@@ -187,9 +208,20 @@ class CV:
             raise ValueError(f'Text wider than column: {text}')
         return p, height
 
+    def paragraph(self,para,x,base):
+        # A visual soft wrap has no space in ReportLab's text stream. Retain
+        # the word boundary for readers following the PDF structure tree.
+        start=len(self.c._code)
+        para.drawOn(self.c,x,base)
+        for i in range(start,len(self.c._code)):
+            self.c._code[i]=re.sub(r'\) Tj T\*(?! ET)',r' ) Tj T*',self.c._code[i])
+
     def body(self, text, size=10.6, lead=1.35, gap=3, weight=1, color=INK, face=REG):
         p,h = self.para(text, WIDTH, size, size*lead, face, color)
-        self.items.append((h,gap,weight,lambda y:p.drawOn(self.c,M,H-y-h)))
+        def draw(y):
+            with self.mark('P'):
+                self.paragraph(p,M,H-y-h)
+        self.items.append((h,gap,weight,draw))
 
     def row(self, label, body, note='', url=None, *, left=109, size=10.4, lead=1.34,
             gap=3, weight=1, rule=False, label_size=10.5, note_size=9.0, sub='', title=''):
@@ -211,32 +243,15 @@ class CV:
                 self.line(y-4)
             for x,parts in [(M,left_parts),(M+left,right_parts)]:
                 base = y
-                for para,extent in parts:
+                for index,(para,extent) in enumerate(parts):
                     base += extent
-                    para.drawOn(self.c,x,H-base)
+                    hot=(x==M and index==0 and url)
+                    with self.mark('Link' if hot else 'P',label if hot else None):
+                        self.paragraph(para,x,H-base)
+                        if hot:
+                            self.c.linkURL(url,(M,H-base,M+left-7,H-y),thickness=0)
                     base += 1.8
-            if url:
-                self.c.linkURL(url,(M,H-y-left_parts[0][1],M+left-7,H-y),thickness=0)
         self.items.append((h,max(gap,7) if rule else gap,weight,draw))
-
-    def result(self, text):
-        """One outcome per line group, with the bullet in the same text stream."""
-        size = 10.65
-        p = Paragraph('•  '+text, ParagraphStyle('result', fontName=REG, fontSize=size,
-                      leading=size*1.36, firstLineIndent=-10, leftIndent=10, textColor=HexColor(INK),
-                      splitLongWords=False))
-        _, h = p.wrap(WIDTH, H)
-        for width in [WIDTH*.97, WIDTH*.94, WIDTH*.91, WIDTH*.88]:
-            last = p.blPara.lines[-1]
-            if p.width-(last[0] if isinstance(last, tuple) else last.extraSpace) > WIDTH*.28:
-                break
-            candidate = Paragraph('•  '+text, p.style)
-            if candidate.wrap(width,H)[1] > h:
-                break
-            p = candidate
-        if p.minWidth() > WIDTH-11:
-            raise ValueError('Unbreakable text in result')
-        self.items.append((h, 2.5, .8, lambda y:p.drawOn(self.c, M, H-y-h)))
 
     def end(self):
         bottom = H-58 if self.total>1 else H-33
@@ -253,11 +268,11 @@ class CV:
         if self.total>1:
             self.line(H-44)
             self.text(M,H-35,'pepezamudio.com',9.4,MED,RED,url=self.site())
-            self.text(M+110,H-35,self.title+'   /   '+self.t('December 2026','Diciembre de 2026'),9.4,REG,GRAY)
-            self.text(R,H-35,f'{self.number:02d}   /   {self.total:02d}',9.4,SEMI,INK,True)
+            self.text(M+110,H-35,self.title+'   /   '+self.t('December 2026','Diciembre de 2026'),9.4,REG,GRAY,tag='Artifact')
+            self.text(R,H-35,self.t(f'Page {self.number} of {self.total}',f'Página {self.number} de {self.total}'),9.4,SEMI,INK,True,tag='Artifact')
         self.c.showPage()
 
     def save(self):
         assert self.number == self.total
         self.c.save()
-        self.out.write_bytes(self.buf.getvalue())
+        self.order.write(self.buf,self.out)

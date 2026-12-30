@@ -99,13 +99,6 @@ strong, b { font-weight: 600 }
   padding:.32rem 1rem; border:var(--strong-line); background:var(--paper);
   color:var(--ink); text-align:left; font-size:.94rem; font-weight:500; letter-spacing:-.015em
 }
-.cv-picker .menu-panel { right:-1rem; width:min(19.25rem,100vw - 2 * var(--gutter)) }
-.site-header .cv-picker .menu-panel a { justify-content:space-between }
-@media (max-width:485px) {
-  .site-header .profile-nav { position:relative }
-  .site-header .cv-picker { position:static }
-  .site-header .cv-picker .menu-panel { right:0; width:min(19.25rem,100vw - 2 * var(--gutter)) }
-}
 .link-menu .menu-panel a {
   display:flex; align-items:center; justify-content:flex-start; min-height:44px;
   padding-block:.45rem; line-height:1.28; text-decoration:none; color:inherit
@@ -193,12 +186,9 @@ strong, b { font-weight: 600 }
   .compact-nav summary { position:relative; gap:.45rem; padding-left:.9rem }
   .compact-nav summary::before { content:''; position:absolute; left:0; height:1.3rem; border-left:var(--line) }
   .site-header .compact-nav[open] .menu-panel { display:block; width:min(16rem,100vw - 2 * var(--gutter)) }
-  .site-header .cv-picker .menu-panel { width:min(19.25rem,100vw - 2 * var(--gutter)); right:0 }
-  .site-header .profile-nav { position:static }
   .site-header { position:relative }
   .site-footer { font-size:.875rem }
 }
-@media(max-width:365px) { .site-header .cv-picker .menu-panel { padding-inline:.62rem } }
 @media print {
   .site-header, .site-footer, .skip-link { display: none }
   :root { background: white; color: black }
