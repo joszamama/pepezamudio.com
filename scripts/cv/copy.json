@@ -1,19 +1,19 @@
 {
   "lead": [
-    "I designed <b>Fandango</b>, a tool that turns software specifications into tests, and lead its development. I created <b>Compás</b> to target individual features and <b>Tablao</b> to test how they interact.",
-    "Diseñé <b>Fandango</b>, que convierte especificaciones en pruebas, y dirijo su desarrollo. Creé <b>Compás</b> para probar una característica y <b>Tablao</b> para estudiar cómo interactúan varias."
+    "My PhD explores how software specifications can drive more thorough testing. I designed <b>Fandango</b> and lead its development. It uses the same rules to generate inputs and check how a program responds.",
+    "En mi tesis estudio cómo probar software a fondo a partir de especificaciones. Diseñé <b>Fandango</b> y dirijo su desarrollo. Genera datos de entrada y comprueba la respuesta con las mismas reglas."
   ],
   "se": [
-    "With Compás, the share of inputs that reached the target code rose from <b>26% to 100%</b> on average across ten file formats.",
-    "Con Compás, la proporción de entradas que ejecutaron el código elegido pasó del <b>26 % al 100 %</b> de media en diez formatos."
+    "I created <b>Compás</b> to test one feature in depth and <b>Tablao</b> to test every combination of features the specification allows.",
+    "Creé <b>Compás</b> para probar a fondo una característica y <b>Tablao</b> para probar por turnos todas las combinaciones válidas."
   ],
   "security": [
-    "Testing feature combinations with Tablao revealed <b>93 bugs and 14 vulnerabilities</b> in file readers.",
-    "Al probar combinaciones de características con Tablao encontramos <b>93 fallos y 14 vulnerabilidades</b> en lectores de archivos."
+    "I use specifications to detect when web services or satellite navigation receivers accept messages they should reject.",
+    "Compruebo si un servicio web o un receptor de navegación por satélite acepta mensajes que debería rechazar."
   ],
   "ai": [
-    "We generated specifications from format names with LLMs. Across 182 formats, all methods combined found <b>51 bugs in 27 OSS-Fuzz projects</b>.",
-    "Generamos reglas con IA a partir del nombre del formato. En 182 formatos, todos los métodos juntos revelaron <b>51 fallos en 27 proyectos de OSS-Fuzz</b>."
+    "I study how language models turn API documentation or a file format’s name into reusable test specifications.",
+    "Estudio cómo usar modelos de lenguaje para generar especificaciones a partir de la documentación de una API o del nombre de un formato."
   ],
   "papers": [
     "I am first author of Fandango (ISSTA 2025), Compás (ASE 2026), Tablao (accepted at ICST 2027) and a MATCOM 2025 paper on graph algorithms.",

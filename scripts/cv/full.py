@@ -29,7 +29,7 @@ def overview(d, data):
     record(t('Publications','Publicaciones'),copy(d,'papers'),url=d.site('/research/'))
     record('Google Research', t(
         'Google PhD Fellowship in Software Engineering and Programming Languages. <b>USD 70,000 per year for two years</b> to study specification-based testing.',
-        'Google PhD Fellowship en ingeniería del software y lenguajes de programación. <b>70 000 dólares al año durante dos años</b>.'),'2026',data['funding']['url'])
+        'Google PhD Fellowship en Ingeniería del Software y Lenguajes de Programación. <b>70 000 dólares al año durante dos años</b>.'),'2026',data['funding']['url'])
     d.section(t('Research experience','Experiencia investigadora'),t('Research timeline','Trayectoria'),d.site('/about/#path-title'))
     record('Saarbrücken',t(
         'I develop Fandango with Andreas Zeller and seven other PhD researchers. I review Python code, investigate bug reports and prepare releases.',
@@ -101,20 +101,20 @@ def papers(d, data):
     d.section(t('Research papers','Artículos de investigación'),t('Publication list','Lista de publicaciones'),d.site('/research/'))
     first=t('first author','primer autor')
     record('tablao',first,
-           'We tested feature combinations in file readers and found 93 bugs and 14 vulnerabilities. At the same valid-file limit, Tablao covered 59.8% more branches on average across eight formats. We compared it with the better of Fandango and Peach on each format.',
-           'Al probar combinaciones de características hallamos 93 fallos y 14 vulnerabilidades en lectores de archivos. Con el mismo límite de archivos válidos, Tablao cubrió de media un 59,8 % más de ramas en ocho formatos. En cada uno lo comparamos con el mejor resultado de Fandango y Peach.')
+           'Tablao identifies which features can occur together. It tests each valid combination before repeating any. We found 93 bugs and 14 vulnerabilities in file readers.',
+           'Tablao prueba todas las combinaciones válidas de características antes de repetir una. Hallamos 93 fallos y 14 vulnerabilidades en lectores de archivos.')
     record('fancert',t('coauthor','coautor'),
-           'Comparing X.509 certificate validation across three libraries revealed a vulnerability in GnuTLS.',
-           'Las diferencias entre tres bibliotecas al validar certificados X.509 revelaron una vulnerabilidad en GnuTLS.')
+           'The team used FanCert to compare how three libraries validate the same X.509 certificates, revealing a vulnerability in GnuTLS.',
+           'Con FanCert, el equipo comparó cómo validan certificados X.509 tres bibliotecas y detectó una vulnerabilidad en GnuTLS.')
     record('compas',first,
-           'We targeted 41 feature choices across ten formats. With Compás, the average share of inputs reaching the relevant code rose from 26% to 100%.',
-           'Estudiamos 41 opciones en diez formatos. Con Compás, la proporción media de entradas que ejecutaron el código de interés pasó del 26 % al 100 %.'),
+           'Compás rewrites a specification so each input contains the chosen feature. Across ten formats, the average share of inputs reaching the target code rose from 26% to 100%.',
+           'Compás incluye la característica elegida en cada archivo. En diez formatos, la proporción media de entradas que alcanzaron el código objetivo pasó del 26 % al 100 %.'),
     record('fandango',first,
-           'Across five benchmarks, Fandango generated 29 to 1,355 times as many accepted inputs per second as ISLa. On TAR archives, ISLa covered more combinations of grammar rules.',
-           'En cinco pruebas, la tasa de entradas aceptadas por segundo de Fandango fue entre 29 y 1355 veces la de ISLa. En TAR, ISLa cubrió más combinaciones de reglas.')
+           'Fandango uses Python checks to decide which parts of an input to keep, change or combine. Across five benchmarks it generated 29 to 1,355 times as many accepted inputs per second as ISLa.',
+           'Fandango usa reglas en Python para decidir qué conservar, modificar o combinar. En cinco pruebas, su tasa de entradas aceptadas por segundo fue entre 29 y 1355 veces la de ISLa.')
     record('matcom',first,
-           'With Alfredo García Hernández-Díaz, I designed an iterated greedy algorithm for minimum k-weighted dominating sets. On 4,000-vertex graphs, it averaged 38.5 seconds and found smaller sets than Gurobi found in 30 minutes.',
-           'Diseñé con Alfredo García Hernández-Díaz un algoritmo voraz iterativo. En grafos de 4000 vértices tardó 38,5 segundos de media y halló conjuntos dominantes menores que los de Gurobi en 30 minutos.')
+           'We designed an iterated greedy algorithm to cover a weighted network with as few nodes as possible. On graphs with 4,000 nodes, it found smaller sets in 38.5 seconds on average than Gurobi did in 30 minutes.',
+           'Diseñamos una heurística para cubrir redes ponderadas. En grafos de 4000 nodos, halló conjuntos menores en 38,5 segundos de media que Gurobi en 30 minutos.')
     d.section(t('Tools and short papers','Herramientas y artículos breves'))
     record('testing tools and data showcase',t('Tools and data','Herramientas y datos'),
            'We combined grammars, Python constraints and evolutionary search to keep fields consistent.',
@@ -149,8 +149,8 @@ def papers(d, data):
            'DoGFuzz uses a language model to extract constraints from documentation. It generated grammars for 2,043 of 2,048 APIs across five Python libraries. One test exposed a counting error in TensorFlow.',
            'DoGFuzz usa un modelo de lenguaje para extraer restricciones de la documentación. Generó gramáticas para 2043 de las 2048 API de cinco bibliotecas de Python. Una prueba reveló un error de recuento en TensorFlow.')
     record('fandango-rs','',
-           'To test compilers, we used Fandango-RS to generate programs in a subset of C. We averaged 877 valid programs in just over a minute.',
-           'Para probar compiladores generamos programas en un subconjunto de C. Con Fandango-RS obtuvimos una media de 877 programas válidos en poco más de un minuto.')
+           'Fandango-RS translates grammar rules into Rust types so the compiler can optimize test generation for each format. We generated an average of 877 valid programs in a subset of C in just over a minute.',
+           'Fandango-RS traduce las reglas de una gramática a tipos de Rust. Así, el compilador optimiza la generación de pruebas para cada formato. Generamos una media de 877 programas válidos en un subconjunto de C en poco más de un minuto.')
     record('protocols','',
            'We used the same specification to generate client requests and check server replies. On LightFTP, our tests covered 80.3% of statements in about 13.5 minutes.',
            'Usamos la misma especificación para generar las peticiones del cliente y comprobar las respuestas del servidor. En LightFTP cubrimos el 80,3 % de las instrucciones en unos 13,5 minutos.')
@@ -182,8 +182,8 @@ def software(d,data):
         f'Fundé la organización Fandango, que reúne {n["repos"]} repositorios públicos. Mis proyectos suman {total_es} descargas en PyPI y GitHub. Fandango registró {reach(d,data)}. Las cifras incluyen descargas automáticas y repetidas.'),
         t('29 Dec 2026','29 dic 2026'),d.site('/impact/#software-reach'))
     d.row('UniFuzz',t(
-        'I presented a prototype to control how often specific values occur in generated test data.',
-        'Presenté un prototipo para controlar la frecuencia de ciertos valores en los datos de prueba generados.'),'ISSTA 2024',d.site('/research/#unifuzz'))
+        'UniFuzz lets developers choose how often a given value appears across a test suite.',
+        'UniFuzz permite elegir con qué frecuencia aparece un valor en el conjunto de pruebas.'))
     d.row('XAVIER',xml_testing(d),'ISSTA 2025',d.site('/research/#xavier'))
     agent_specs(d,left=109)
     agent_tests(d,left=109)

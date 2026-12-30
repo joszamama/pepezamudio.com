@@ -41,17 +41,17 @@ const stories = storiesFor(locale).filter(story => story.thesis);
         <h3 id="security-title">{es ? 'Seguridad del software' : 'Software security'}</h3>
       </div>
       <p>{es
-        ? <>Comparo la respuesta de un programa con lo que exige la especificación para detectar cuándo acepta datos que debería rechazar.</>
-        : <>I use specifications to detect when software accepts something it should reject. I also compare how different programs handle the same input.</>}</p>
+        ? <>Compruebo si un programa acepta datos que debería rechazar. Comparo su respuesta con la especificación y con la de otros programas.</>
+        : <>I look for inputs a program accepts but should reject. I check the specification and compare how other programs respond.</>}</p>
       <p>{es
-        ? <><a href={local('/research/#fancert')}>FanCert</a> compara cómo validan un mismo certificado tres bibliotecas. El equipo detectó una vulnerabilidad en GnuTLS.</>
-        : <><a href={local('/research/#fancert')}>FanCert</a> compares how three libraries validate the same certificate. The team found a vulnerability in GnuTLS.</>}</p>
+        ? <><a href={local('/research/#xavier')}>XAVIER</a> comprueba si un servicio web confunde lo que escribes en un formulario con la estructura del mensaje XML.</>
+        : <><a href={local('/research/#xavier')}>XAVIER</a> checks whether a web service can mistake what you type into a form for part of the XML structure.</>}</p>
       <p>{es
-        ? <><a href={local('/research/#xavier')}>XAVIER</a> prueba si un servicio web es vulnerable a la inyección de XML al confundir datos del usuario con la estructura del mensaje.</>
-        : <><a href={local('/research/#xavier')}>XAVIER</a> tests for XML injection. It checks whether a web service can mistake user input for part of a message’s structure.</>}</p>
+        ? <>Con Fandango probamos un <a href={local('/research/#gnss')}>receptor de navegación por satélite</a>. Variamos un campo del mensaje sin alterar la validez del resto.</>
+        : <>We tested a <a href={local('/research/#gnss')}>satellite navigation receiver</a> with Fandango, varying one field at a time in otherwise valid messages.</>}</p>
       <p>{es
-        ? <>Enviamos 100 mensajes generados con Fandango a un <a href={local('/research/#gnss')}>receptor de navegación por satélite</a>. Aceptó todos los válidos y rechazó todos los inválidos.</>
-        : <>We used Fandango to send 100 messages to a <a href={local('/research/#gnss')}>satellite navigation receiver</a>. It accepted every valid message and rejected every invalid one.</>}</p>
+        ? <><a href={local('/research/#fancert')}>FanCert</a> busca certificados digitales que unas bibliotecas aceptan y otras rechazan. Así detectó el equipo una vulnerabilidad en GnuTLS.</>
+        : <><a href={local('/research/#fancert')}>FanCert</a> looks for digital certificates that one library accepts and another rejects. That’s how the team found a vulnerability in GnuTLS.</>}</p>
     </section>
   </div>
 </section>

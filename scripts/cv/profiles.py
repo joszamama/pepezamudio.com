@@ -12,8 +12,8 @@ def banner(d):
 
 def receiver(d):
     return d.t(
-        'We sent <b>100 messages</b> generated with Fandango to a satellite navigation receiver. It accepted every valid message and rejected every invalid one in that run.',
-        'Enviamos <b>100 mensajes</b> generados con Fandango a un receptor de navegación por satélite. En esa prueba aceptó todos los mensajes válidos y rechazó todos los inválidos.')
+        'We varied individual fields in messages to a satellite navigation receiver. It correctly accepted or rejected all <b>100 messages</b> in our test.',
+        'Variamos campos concretos en <b>100 mensajes</b> de navegación por satélite. El receptor aceptó todos los válidos y rechazó todos los inválidos.')
 
 
 def xml_testing(d):

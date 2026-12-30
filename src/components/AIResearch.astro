@@ -10,15 +10,15 @@ const local = path => localizedHref(path,locale);
     <h3 id="ai-title">{es ? 'IA e ingeniería del software' : 'AI for software engineering'}</h3>
   </div>
   <p>{es
-    ? <>Estudio cómo usar modelos de lenguaje para <a href={local('/research/#icse-tutorial')}>extraer reglas de un manual</a> y reutilizarlas en miles de pruebas.</>
-    : <>I study how language models can <a href={local('/research/#icse-tutorial')}>turn documentation into specifications</a> we can review and reuse in thousands of tests.</>}</p>
+    ? <>Estudio cómo escribir especificaciones con modelos de lenguaje. Podemos revisar las reglas una vez y usarlas en miles de pruebas.</>
+    : <>I study how to write specifications with language models. We can check the rules once and reuse them in thousands of tests.</>}</p>
   <p>{es
-    ? <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> extrajo reglas para 2043 API de Python. Una de las pruebas reveló un error de cálculo en TensorFlow.</>
-    : <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> extracted rules for 2,043 Python APIs. One test exposed a counting error in TensorFlow.</>}</p>
+    ? <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> extrae de la documentación de una API las condiciones que deben cumplir sus argumentos.</>
+    : <><a href={local('/research/#dogfuzz')}>DoGFuzz</a> reads API documentation to find out which arguments a function can accept together.</>}</p>
   <p>{es
-    ? <>También probamos a dar solo el nombre de 182 formatos. En conjunto, los métodos evaluados revelaron 51 fallos en 27 proyectos de OSS-Fuzz.</>
-    : <>We also tried giving the model just a format name. Across 182 formats, all methods combined found 51 bugs in 27 OSS-Fuzz projects.</>}</p>
+    ? <>También probamos a darle al modelo solo el nombre del formato. En <a href={local('/research/#icse-tutorial')}>ICSE 2027</a> enseñaremos a revisar y corregir las reglas que propone.</>
+    : <>We gave a model just a file format’s name. At <a href={local('/research/#icse-tutorial')}>ICSE 2027</a>, we’ll show how to check and refine the rules it proposes.</>}</p>
   <p>{es
-    ? <>Soy coautor de un estudio con Marius Smytzek sobre pruebas generadas a partir de informes de fallos. El agente del equipo obtuvo un 83,7 % en SWT-bench Lite.</>
-    : <>I coauthored a study with Marius Smytzek on generating tests from bug reports. The team’s agent scored 83.7% on SWT-bench Lite.</>}</p>
+    ? <>Soy coautor de un estudio con Marius Smytzek sobre qué pruebas generadas por IA tienen más probabilidades de reproducir un fallo.</>
+    : <>I coauthored a study with Marius Smytzek on ranking tests generated from a bug report by how likely they are to reproduce the bug.</>}</p>
 </section>

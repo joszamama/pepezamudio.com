@@ -68,7 +68,7 @@ def check_text(lang,pages,data):
         note=paper.get('authorship',{}).get(lang,'')
         need(byline,without_roles.split(name,1)[1][:len(byline)+14])
         if note: need(note,without_roles.split(name,1)[1][:len(byline)+65])
-    for s in ['MATCOM 2025','Gurobi','Peach','ISLa','38.5','59.8','1355','93','14','26','100','Accepted' if en else 'Aceptado']: need(s,region)
+    for s in ['MATCOM 2025','Gurobi','ISLa','38.5','1355','93','14','26','100','Accepted' if en else 'Aceptado']: need(s,region)
     assert 'matcom2024' not in compact
 
     assert pages[0].startswith('José Antonio Zamudio Amaya\n'+('PhD Researcher at CISPA' if en else 'Doctorando en CISPA'))
@@ -76,10 +76,10 @@ def check_text(lang,pages,data):
     contact=['jose.zamudio [at] cispa.de','pepezamudio.com','Google Scholar','ORCID','github.com/joszamama','LinkedIn']
     positions=[pages[0].find(k) for k in contact+['Research Projects and results' if en else 'Investigación Proyectos y resultados']]
     assert min(positions)>=0 and positions==sorted(positions),positions
-    for term in ('CISPA','Python','Google PhD Fellowship','OpenCV','TensorFlow','Compás','OSS-Fuzz',
+    for term in ('CISPA','Python','Google PhD Fellowship','OpenCV','TensorFlow','Compás',
                  'first author of Fandango' if en else 'primer autor de Fandango',
                  'Tablao accepted at ICST 2027' if en else 'Tablao aceptado en ICST 2027',
-                 'ISSTA 2025','ASE 2026','MATCOM 2025','ICST 2027','93','14',
+                 'ISSTA 2025','ASE 2026','MATCOM 2025','ICST 2027',
                  'Expected January 2028' if en else 'Fin previsto en enero de 2028'):
         need(term,first)
     # The three areas must precede the impact record, in parallel, with their own evidence.
@@ -89,15 +89,19 @@ def check_text(lang,pages,data):
     labels=['Software engineering','Security Vulnerability discovery','AI4SE'] if en else ['Ingeniería del software','Seguridad Vulnerabilidades','AI4SE']
     order=[research.index(words(label)) if words(label) in research else -1 for label in labels]
     assert min(order)>=0 and order==sorted(order),labels
-    # All three tools belong to the same research program. Keep the roles and
-    # goals together before presenting evidence for each research area.
+    # A single doctoral question ties the research areas together. Each area
+    # should identify a distinct technical contribution before the impact record.
     lead=research[:order[0]]
-    for term in (('I designed Fandango','lead its development','software specifications','I created Compás','Tablao','interact')
-                 if en else ('Diseñé Fandango','dirijo su desarrollo','especificaciones','Creé Compás','Tablao','interactúan')):
+    for term in (('My PhD','software specifications','I designed Fandango','lead its development','generate inputs','check how a program responds')
+                 if en else ('En mi tesis','especificaciones','Diseñé Fandango','dirijo su desarrollo','datos de entrada','comprueba la respuesta')):
         need(term,lead)
-    for term in ('unpublished','aún sin publicar','I built an agent','desarrollé un agente'):
+    for term in ('unpublished','aún sin publicar','I built an agent','desarrollé un agente','Without taking turns','Sin turnos'):
         assert words(term) not in compact
-    for i,keys in enumerate([('Compás','26','100'),('Tablao','93','14'),('182','51','27','OSS-Fuzz')]):
+    topics=[
+        ('I created Compás','one feature','Tablao','every combination') if en else ('Creé Compás','una característica','Tablao','todas las combinaciones'),
+        ('web services','satellite navigation','should reject') if en else ('servicio web','navegación por satélite','debería rechazar'),
+        ('language models','API documentation','file format') if en else ('modelos de lenguaje','documentación de una API','nombre de un formato')]
+    for i,keys in enumerate(topics):
         for key in keys:
             need(key, research[order[i]:(order+[len(research)])[i+1]])
     for term in ('AI for software testing','IA y pruebas de software'):
@@ -114,9 +118,19 @@ def check_text(lang,pages,data):
     for term in (('Feb Oct 2023','Jan 2022 Oct 2023') if en else ('Feb oct 2023','Ene 2022 oct 2023')):
         need(term,end[0])
     need('Oct 2023 Feb 2024',words(pages[5]))
-    for term in ('GnuTLS','41 feature choices' if en else '41 opciones',
-                 'On TAR archives ISLa' if en else 'En TAR ISLa'):
-        need(term,words(pages[1]))
+    # Check each result against its own publication, including the scope of
+    # the evaluation. A figure elsewhere in the archive cannot satisfy it.
+    for key,terms in {
+        'tablao': ('each valid combination','93 bugs','14 vulnerabilities') if en else ('combinaciones válidas','93 fallos','14 vulnerabilidades'),
+        'fancert': ('X.509','GnuTLS'),
+        'compas': ('chosen feature','ten formats','26% to 100%') if en else ('característica elegida','diez formatos','26 % al 100 %'),
+        'fandango': ('Python','five benchmarks','accepted inputs per second','ISLa') if en else ('Python','cinco pruebas','entradas aceptadas por segundo','ISLa'),
+        'matcom': ('Gurobi','38.5','4000')
+    }.items():
+        entry=words(pages[1]).split(words(papers[key]['title']),1)[1]
+        entry=entry[:min([entry.index(words(q['title'])) for q in pubs if words(q['title']) in entry] or [len(entry)])]
+        for term in terms:
+            need(term,entry)
     need('I coauthored a study with Marius Smytzek' if en else 'Soy coautor de un estudio con Marius Smytzek',words(pages[3]))
     need('The team’s agent scored' if en else 'El agente del equipo obtuvo',words(pages[3]))
     for k in ('XatkitSPL','WebSPL','TensorFlow','FlamaPy','OpenCV','parse5','Z3','C++','Python','Java','Rust','GitHub','SWT-bench Lite'):

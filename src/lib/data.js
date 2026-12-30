@@ -53,9 +53,9 @@ export const projects = [
   {
     id: 'tablao', title: 'Tablao',
     problem: 'Tablao uses the specification to identify which features can occur together. It tries each combination once before repeating any, so even rare combinations get tested early.',
-    what: 'We found 93 bugs and 14 vulnerabilities in file readers. Testing in turns helped us spot disagreements between programs earlier.',
+    what: 'We used Tablao to test how different programs read the same files. We found 93 bugs and 14 vulnerabilities.',
     problemEs: 'Tablao identifica qué características pueden aparecer juntas según la especificación. Prueba todas las combinaciones antes de repetir una, de modo que incluso las menos frecuentes se prueban pronto.',
-    whatEs: 'Encontramos 93 fallos y 14 vulnerabilidades en lectores de archivos. Probar las combinaciones por turnos nos permitió detectar antes las discrepancias entre programas.',
+    whatEs: 'Con Tablao comparamos cómo leían distintos programas los mismos archivos. Encontramos 93 fallos y 14 vulnerabilidades.',
     kind: 'Language-based partition testing', description: 'Tablao reads a Fandango specification, identifies different classes of valid inputs and generates tests from each class in turn. Across eight formats it covered 59.8% more parser branches on average than the stronger baseline at the same valid-input budget.', url: 'https://github.com/fandango-fuzzer/tablao', paperId: 'tablao', label: 'Open-source tool',
   },
   { id: 'parsarium', hidden:true, title: 'Parsarium', kind: 'Parser testbed', description: 'A testbed of 1,163 parser packages across 16 formats and eight languages, each with a pinned Docker harness ready to run, compare, and fuzz.', url: 'https://pypi.org/project/parsarium/', package: true, label: 'Testbed · work in progress' },

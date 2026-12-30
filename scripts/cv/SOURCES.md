@@ -44,6 +44,10 @@ Edición del 30 de diciembre de 2026. Las dos versiones usan los mismos registro
 
 ## Scope of the profile / Alcance del perfil
 
+Page one introduces the research questions. Papers on pages two and three explain the method before reporting results. Page four records the experiments with language models, including the team result, as documented on the [bilingual homepage](https://github.com/joszamama/pepezamudio.com/blob/8787a772cca3de4de9ecd3f08e68efc156c1ff2e/src/components/AIResearch.astro) before this revision.
+
 The first page presents software engineering, security and AI for software engineering at the same level. The project examples and issue record can overlap. Do not add the independent counts together. The 182-format study aggregates all evaluated methods. The advisory total includes four CVEs. The 122 issues include open work. Use the complete breakdown on page 4. The 20-place MSc specialization is described on the [education timeline](https://pepezamudio.com/about/#path-title).
+
+La primera página presenta las preguntas de investigación. Las páginas dos y tres explican el método antes de los resultados. La cuarta recoge los experimentos con modelos de lenguaje y el resultado del equipo según la [versión anterior de la web](https://github.com/joszamama/pepezamudio.com/blob/8787a772cca3de4de9ecd3f08e68efc156c1ff2e/src/components/AIResearch.astro).
 
 La primera página da el mismo peso a la ingeniería del software, la seguridad y la IA aplicada a la ingeniería del software. Algunas incidencias figuran en varios resultados. Las cifras no son acumulables. El estudio de 182 formatos reúne todos los métodos evaluados. Los nueve avisos incluyen cuatro CVE. Las 122 incidencias incluyen trabajo en revisión. El desglose está en la página 4. La especialidad del máster con 20 plazas figura en la [trayectoria académica](https://pepezamudio.com/es/about/#path-title).
