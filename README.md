@@ -11,10 +11,26 @@ npm run dev
 
 Run `PAGES_BASE_PATH=/ npm run build:pages` to build the static site as it appears on GitHub Pages.
 
+## Editorial approach
+
+Write for the person who just opened the page. What should they understand about the work, why would they care, and where can they follow up? Use the author’s own wording and corrections as the starting point. Read the page in context before making changes. A correction about one project is a reason to check the balance of the whole story.
+
+The PhD explores how specifications can drive more thorough testing. Fandango generates inputs and interactions. Compás lets you focus on selected features. Tablao systematically tests valid combinations. This is one connected line of work. Software engineering, software security and AI for software engineering are peer research interests.
+
+- **Home** introduces the person, the central idea and the scale of the work. Make it understandable to someone outside the field.
+- **About** describes the decisions, responsibilities and collaborations behind the work. State design and leadership directly. Distinguish personal contributions from team results and coauthorship.
+- **Projects** explains what each tool lets a developer do. A concrete outcome can help establish its value.
+- **Papers** gives the conceptual contribution in one or two plain sentences. What does the approach make possible, and how? A reader should understand why the paper is interesting without knowing a benchmark, comparison tool or ablation. For tutorials, explain what readers can learn to do.
+- **Impact** puts the complete contribution record in context. Keep denominators, dates and credit clear. Examples should serve the overall record.
+- **Writing and talks** give ideas room for examples and preserve the author’s voice, cultural context and privacy choices.
+- **CV** gives a coherent account of research, engineering and impact in the existing design. Keep the complete bilingual record, clear attribution, publication status and verifiable evidence.
+
+Read both languages as original prose. Keep titles, roles and facts aligned while allowing different phrasing. Look at the first screen and the whole page on desktop and mobile. Check visual rhythm, line breaks, parallel sections, working links and what gets disproportionate attention. For CV edits, also review the rendered pages and extracted text.
+
 ## Edit content
 
 - English blog posts are Markdown files in `src/content/posts/`. Spanish versions with matching filenames are in `src/content/posts-es/`.
-- Publications, projects, contributions, and impact records are in `src/lib/data.js`. For each visible project, pair `problem` and `problemEs` with `what` and `whatEs` to explain the question and how the tool addresses it. Put study results beside the corresponding papers in `PublicationRow.astro`. Pair new reports with Spanish copy in `src/lib/es-data.js`. Publication types and source notes have complete Spanish labels in `PublicationRow.astro`. The build flags missing translations for these records.
+- Publications, projects, contributions, and impact records are in `src/lib/data.js`. For each visible project, pair `problem` and `problemEs` with `what` and `whatEs` to explain the question and how the tool addresses it. Write a short bilingual explanation of the central idea in `PublicationRow.astro` following the [editorial approach](#editorial-approach). Pair new reports with Spanish copy in `src/lib/es-data.js`. Publication types and source notes have complete Spanish labels in `PublicationRow.astro`. The build flags missing translations for these records.
 - In `TeachingService.astro`, reuse the bilingual role labels for all committee appointments. List separate roles at the same venue in the same record. The ICSE 2027 tutorial is scheduled. FSE 2026 has already taken place.
 - Enter bilingual news in `src/lib/news.js` using ISO dates. The homepage shows the three newest items and keeps the rest in the expandable news archive.
 - About, Papers, Projects, Impact, Talks and Blog share `src/components/PageIntro.astro`. Pair each section ID with its localized heading in the section menu. For an introduction, pass one paragraph under the title. Papers keeps the old `#areas` link on that paragraph and lists all papers by track. The method tags stay in the data.

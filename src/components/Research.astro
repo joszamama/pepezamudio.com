@@ -18,8 +18,8 @@ const home = localizedHref('/',locale);
     ['collaborations',es?'Colaboradores':'Collaborators'],
   ]}>
     <p id="areas">{es
-      ? <>Investigo sobre <a href={home+'#generation'}>generación de pruebas</a>, <a href={home+'#security'}>seguridad del software</a> e <a href={home+'#ai'}>IA para la ingeniería del software</a>. Aquí reúno los resultados, el código y los materiales de los tutoriales.</>
-      : <>I study <a href={home+'#generation'}>test generation</a>, <a href={home+'#security'}>software security</a> and <a href={home+'#ai'}>AI for software engineering</a>. Here you’ll find results, code and tutorial materials.</>}</p>
+      ? <>Investigo sobre <a href={home+'#generation'}>generación de pruebas</a>, <a href={home+'#security'}>seguridad del software</a> e <a href={home+'#ai'}>IA para la ingeniería del software</a>.</>
+      : <>I study <a href={home+'#generation'}>test generation</a>, <a href={home+'#security'}>software security</a> and <a href={home+'#ai'}>AI for software engineering</a>.</>}</p>
   </PageIntro>
   {publicationGroups.map(group =>
     <section class="page-section research-results-section" id={group.id} aria-label={group[locale]}>
