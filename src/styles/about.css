@@ -1,4 +1,5 @@
 .about { --inset:23%; --rail:clamp(23px,3vw,44px) }
+.about .page-lead p + p { margin-top:.75em }
 .cv-links { flex:none; display:flex; flex-direction:column; align-items:flex-start; text-align:left }
 .cv-links a { display:inline-flex; align-items:center; justify-content:space-between; min-height:44px; font-weight:540 }
 .cv-links a { text-decoration:none }

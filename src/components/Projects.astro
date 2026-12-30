@@ -25,7 +25,7 @@ const resourcesFor = project => {
       id:project.id==='tablao' ? 'png' : undefined,
     },
     project.id === 'fandango' && {
-      class:'reading', label: es ? 'Cómo ha crecido Fandango' : 'Building Fandango',
+      class:'reading', label: es ? 'El desarrollo de Fandango' : 'Building Fandango',
       url: localizedHref('/about/#building-fandango',locale),
     },
   ];
@@ -34,7 +34,9 @@ const resourcesFor = project => {
 <div class="wrap">
   <PageIntro {locale} title={es ? 'Proyectos' : 'Projects'}
     sections={tools.map(project => [project.id,project.title])}>
-    <p>Fandango, Compás, Tablao. <a class="naming" href={localizedHref('/blog/why-flamenco/',locale)}>{es ? '¿Por qué el flamenco?' : 'Why flamenco?'}</a></p>
+    <p>{es
+      ? <>Fandango genera las pruebas. Con Compás elijo una característica y con Tablao pruebo cómo interactúan varias. <a class="naming" href={localizedHref('/blog/why-flamenco/',locale)}>¿Por qué les puse nombres del flamenco?</a></>
+      : <>Fandango generates the tests. With Compás I can focus on one feature, and with Tablao I can test how features interact. <a class="naming" href={localizedHref('/blog/why-flamenco/',locale)}>Why I named them after flamenco</a>.</>}</p>
   </PageIntro>
   {tools.map(project => (
     <section id={project.id}>

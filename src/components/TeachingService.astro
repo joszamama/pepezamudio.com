@@ -42,18 +42,18 @@ const byYear = (items) => [...new Set(items.map(item=>item.year))]
         <p>{t('At Saarland University, I supervise theses on certificate validation, injection testing, property-based testing and program repair.','En la Universidad del Sarre dirijo trabajos sobre validación de certificados, detección de inyecciones, pruebas basadas en propiedades y reparación de programas.')}</p>
       </div>
       <p class="outcomes">{isSpanish
-        ? <>Uno de los trabajos que dirigí dio lugar a un <strong>artículo en ISSTA 2025</strong>. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una startup.</>
-        : <>One thesis I supervised led to <strong>an ISSTA 2025 paper</strong>. One student started a PhD at CISPA and another became a founding engineer at a startup.</>}</p>
+        ? <>Uno de estos trabajos dio lugar a un <strong>artículo en ISSTA 2025</strong>. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una startup.</>
+        : <>One thesis led to <strong>an ISSTA 2025 paper</strong>. One student started a PhD at CISPA and another became a founding engineer at a startup.</>}</p>
     </article>
     <article>
       <h3><span>2</span> {t('conference tutorials','tutoriales en congresos')}</h3>
-      <div class="teaching-date">2025–{t('present','actualidad')}</div>
+      <div class="teaching-date">2026–2027</div>
       <p>{isSpanish ? <>En <a href={fse.pdf}>FSE 2026</a> generamos pruebas para archivos y protocolos. En <a href={icse.url}>ICSE 2027</a> escribiremos reglas a mano y con ayuda de modelos de lenguaje.</> : <>At <a href={fse.pdf}>FSE 2026</a>, we taught test generation for files and protocols. At <a href={icse.url}>ICSE 2027</a>, we’ll write rules by hand and with language models.</>}</p>
     </article>
     <article>
       <h3><span>207</span> {t('students','estudiantes')}</h3>
-      <div class="teaching-date">2023–2024</div>
-      <p>{t('I helped teach Security Testing at Saarland University and designed exercises, projects and exams with the team.', 'En la Universidad del Sarre colaboré en la docencia de Security Testing. Participé en la preparación de los ejercicios, los proyectos y los exámenes.')}</p>
+      <div class="teaching-date">{t('Oct 2023 – Feb 2024','Oct 2023 – feb 2024')}</div>
+      <p>{t('As a teaching assistant for Security Testing at Saarland University, I helped design exercises, programming projects and exams.', 'Como ayudante de docencia en la asignatura Security Testing de la Universidad del Sarre, preparé ejercicios, proyectos de programación y exámenes con el equipo docente.')}</p>
     </article>
   </div>
 </section>

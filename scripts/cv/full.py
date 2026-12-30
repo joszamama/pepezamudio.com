@@ -19,12 +19,12 @@ def overview(d, data):
     record=partial(d.row,left=123)
     d.section(t('Impact and recognition','Impacto y reconocimientos'),t('Open-source record','Contribuciones'),d.site('/impact/'))
     record(t('Software adoption','Uso de Fandango'),t(
-        f"Fandango has <b>{data['downloads']['count']:,} downloads on PyPI</b>. We use it to test embedded systems in research collaborations with Bosch and Volkswagen.",
-        f"Fandango suma <b>{data['downloads']['count']:,} descargas en PyPI</b>. Lo usamos para probar sistemas empotrados en proyectos de investigación con Bosch y Volkswagen.".replace(',',' ')),
+        f"We use Fandango in embedded systems research with Bosch and Volkswagen. It has <b>{data['downloads']['count']:,} PyPI downloads</b>.",
+        f"Probamos sistemas empotrados con Fandango en proyectos de investigación con Bosch y Volkswagen. Fandango suma <b>{data['downloads']['count']:,} descargas en PyPI</b>.".replace(',',' ')),
         url=d.site('/impact/#software-reach'))
     record(t('Open source','Software libre'),t(
-        f"I submitted reports and patches for <b>{n['issues']} issues across {n['projects']} projects</b>. My {n['mine']} fixes include patches to TensorFlow and OpenCV. Nine advisories credit my reports, four with CVE IDs.",
-        f"Envié informes y parches sobre <b>{n['issues']} incidencias en {n['projects']} proyectos</b>. Corregí {n['mine']}, incluidos fallos en TensorFlow y OpenCV. Mis informes figuran en nueve avisos de seguridad, cuatro con CVE."),
+        f"I reported or helped fix <b>{n['issues']} issues across {n['projects']} projects</b>. I wrote {n['mine']} fixes, including patches for TensorFlow and OpenCV. Nine advisories credit my reports, four with CVE IDs.",
+        f"Notifiqué o ayudé a corregir <b>{n['issues']} incidencias en {n['projects']} proyectos</b>. Escribí {n['mine']} parches, entre ellos los de TensorFlow y OpenCV. Mis informes figuran en nueve avisos de seguridad, cuatro con CVE."),
         url=d.site('/impact/#fixes'))
     record(t('Publications','Publicaciones'),copy(d,'papers'),url=d.site('/research/'))
     record('Google Research', t(
@@ -32,37 +32,37 @@ def overview(d, data):
         'Google PhD Fellowship en ingeniería del software y lenguajes de programación. <b>70 000 dólares al año durante dos años</b>.'),'2026',data['funding']['url'])
     d.section(t('Research experience','Experiencia investigadora'),t('Research timeline','Trayectoria'),d.site('/about/#path-title'))
     record('Saarbrücken',t(
-        'I lead Fandango’s Python development with Andreas Zeller and seven other PhD researchers. One of the seven theses I supervised led to a paper at ISSTA 2025.',
-        'Desarrollo Fandango en Python con Andreas Zeller y siete doctorandos. De los siete trabajos que dirigí, uno dio lugar a un artículo en ISSTA 2025.'),
+        'I develop Fandango with Andreas Zeller and seven other PhD researchers. I review Python code, investigate bug reports and prepare releases.',
+        'Desarrollo Fandango en Python con Andreas Zeller y otros siete doctorandos. Reviso código, investigo fallos y preparo versiones.'),
         t('Oct 2023 - present','Desde oct 2023'), 'https://cispa.de/',
         title=t('Doctoral researcher in systems security · CISPA','Investigador predoctoral en seguridad de sistemas · CISPA'))
     record('Bochum',t(
-        'I worked with Marcel Böhme on Compás. It rewrites a test specification so every generated file uses a feature chosen by the developer.',
-        'Trabajé con Marcel Böhme en Compás. La herramienta adapta una especificación para que cada archivo incluya la característica que se quiere probar.'),
+        'I developed Compás in Marcel Böhme’s group, applying feature models from software product lines to test generation.',
+        'Desarrollé Compás en el grupo de Marcel Böhme. Apliqué modelos de características de líneas de productos software a la generación de pruebas.'),
         t('Sep - Dec 2025','Sep - dic 2025'),d.site('/research/#compas'),
         title=t('Visiting researcher · Max Planck Institute for Security and Privacy','Investigador visitante · Max Planck Institute for Security and Privacy'))
     record(t('Seville','Sevilla'),t(
-        'On 4,000-vertex graphs, our algorithm found smaller dominating sets in 38.5 seconds on average than Gurobi found in 30 minutes.',
-        'En grafos de 4000 vértices, nuestro algoritmo obtuvo en 38,5 segundos de media conjuntos dominantes menores que los de Gurobi en 30 minutos.'),
-        t('Joined Feb 2023','Inicio en feb 2023'),d.site('/research/#matcom'),
-        title=t('Research · Universidad Pablo de Olavide','Investigación · Universidad Pablo de Olavide'))
+        'I designed and implemented an iterated greedy algorithm for graph optimization with Alfredo García Hernández-Díaz (MATCOM 2025).',
+        'Diseñé e implementé con Alfredo García Hernández-Díaz un algoritmo de optimización en grafos (MATCOM 2025).'),
+        t('Feb - Oct 2023','Feb - oct 2023'),d.site('/research/#matcom'),
+        title=t('Student researcher · Universidad Pablo de Olavide','Investigador en formación · Universidad Pablo de Olavide'))
     record(t('Seville','Sevilla'),t(
-        'I studied real-time recommendations with David Benavides (SPLC 2023).',
-        'Estudié con David Benavides las recomendaciones en tiempo real (SPLC 2023).'),
-        t('Joined Jan 2022','Inicio en ene 2022'),d.site('/research/#recommenders'),
-        title=t('Research · Diverso Lab, University of Seville','Investigación · Diverso Lab, Universidad de Sevilla'))
+        'I studied how feature models can guide recommendations (SPLC 2023).',
+        'Estudié el uso de modelos de características en recomendaciones (SPLC 2023).'),
+        t('Jan 2022 - Oct 2023','Ene 2022 - oct 2023'),d.site('/research/#recommenders'),
+        title=t('Student researcher · Diverso Lab, University of Seville','Investigador en formación · Diverso Lab, Universidad de Sevilla'))
     d.section(t('Education and honors','Formación y distinciones'),t('University record','Trayectoria académica'),d.site('/about/#path-title'))
     record('Saarbrücken', t(
         '<b>PhD in Computer Science · Saarland University</b><br/>Systems security with Andreas Zeller. Expected January 2028.',
         '<b>Doctorado en Informática · Universidad del Sarre</b><br/>Seguridad de sistemas con Andreas Zeller. Fin previsto en enero de 2028.'),
         t('Oct 2023 - present','Desde oct 2023'))
     record(t('Seville','Sevilla'),t(
-        '<b>MSc in Software Engineering · University of Seville</b><br/>My thesis on chatbot generation earned the only top distinction in my class.',
-        '<b>Máster en Ingeniería del Software · Universidad de Sevilla</b><br/>Mi TFM sobre generación de chatbots fue el único con matrícula de honor.'),
+        '<b>MSc in Software Engineering · University of Seville</b><br/>My thesis, XatkitSPL, was the only one in my class to earn highest honors.',
+        '<b>Máster en Ingeniería del Software · Universidad de Sevilla</b><br/>Mi TFM, XatkitSPL, fue el único de mi promoción con matrícula de honor.'),
         t('Sep 2022 - Jul 2023','Sep 2022 - jul 2023'),'https://hdl.handle.net/11705/JISBD/2023/9205')
     record(t('Seville','Sevilla'),t(
-        '<b>BSc in Software Engineering · University of Seville</b><br/>Completed in English. Thesis with highest honors, top 5% in the department.',
-        '<b>Grado en Ingeniería del Software · Universidad de Sevilla</b><br/>En inglés. TFG con matrícula de honor, entre el 5 % mejor del departamento.'),
+        '<b>BSc in Software Engineering · University of Seville</b><br/>Thesis on WebSPL with highest honors, top 5% in the department.',
+        '<b>Grado en Ingeniería del Software · Universidad de Sevilla</b><br/>TFG con matrícula de honor, entre el 5 % mejor valorado del departamento.'),
         t('Sep 2018 - Jul 2022','Sep 2018 - jul 2022'),'https://hdl.handle.net/11705/JISBD/2022/2185')
     d.end()
 
@@ -107,19 +107,23 @@ def papers(d, data):
            'Comparing X.509 certificate validation across three libraries revealed a vulnerability in GnuTLS.',
            'Las diferencias entre tres bibliotecas al validar certificados X.509 revelaron una vulnerabilidad en GnuTLS.')
     record('compas',first,
-           'Compás lets testers select features of generated files. Across ten formats, the average share of inputs reaching the targeted code rose from 26% to 100%.',
-           'Compás permite elegir las características de los archivos generados. En diez formatos, la proporción media de entradas que alcanzaron el código de interés pasó del 26 % al 100 %.')
+           'We targeted 41 feature choices across ten formats. With Compás, the average share of inputs reaching the relevant code rose from 26% to 100%.',
+           'Estudiamos 41 opciones en diez formatos. Con Compás, la proporción media de entradas que ejecutaron el código de interés pasó del 26 % al 100 %.'),
     record('fandango',first,
-           'Evolutionary search uses Python checks to guide generation. Across five benchmarks, Fandango generated 29 to 1,355 times as many accepted inputs per second as ISLa.',
-           'Las comprobaciones en Python guían la búsqueda evolutiva. En cinco pruebas comparativas, la tasa de entradas aceptadas por segundo de Fandango fue entre 29 y 1355 veces la de ISLa.')
+           'Across five benchmarks, Fandango generated 29 to 1,355 times as many accepted inputs per second as ISLa. On TAR archives, ISLa covered more combinations of grammar rules.',
+           'En cinco pruebas, la tasa de entradas aceptadas por segundo de Fandango fue entre 29 y 1355 veces la de ISLa. En TAR, ISLa cubrió más combinaciones de reglas.')
     record('matcom',first,
            'With Alfredo García Hernández-Díaz, I designed an iterated greedy algorithm for minimum k-weighted dominating sets. On 4,000-vertex graphs, it averaged 38.5 seconds and found smaller sets than Gurobi found in 30 minutes.',
            'Diseñé con Alfredo García Hernández-Díaz un algoritmo voraz iterativo. En grafos de 4000 vértices tardó 38,5 segundos de media y halló conjuntos dominantes menores que los de Gurobi en 30 minutos.')
     d.section(t('Tools and short papers','Herramientas y artículos breves'))
-    record('testing tools and data showcase',t('Tools and data','Herramientas y datos'))
+    record('testing tools and data showcase',t('Tools and data','Herramientas y datos'),
+           'We combined grammars, Python constraints and evolutionary search to keep fields consistent.',
+           'Combinamos gramáticas, restricciones en Python y búsqueda evolutiva para generar valores coherentes entre campos.')
     record('xavier',t('Tool demo','Demostración'),xml_testing(d))
     record('gnss',t('Workshop','Taller'),receiver(d))
-    record('recommenders',t('Short paper','Artículo breve'))
+    record('recommenders',t('Short paper','Artículo breve'),
+           'Feature models let us update the available options after each user choice.',
+           'Actualizamos las opciones tras cada elección del usuario con modelos de características.')
     d.end()
 
     d.start(t('Tutorials and preprints','Tutoriales y preprints'))
@@ -128,24 +132,28 @@ def papers(d, data):
            'In this hands-on tutorial, participants will write and refine specifications with language models and inspect the files that Fandango generates.',
            'Los participantes escribirán y revisarán especificaciones con modelos de lenguaje y comprobarán los archivos que genere Fandango.')
     record('fse-tutorial',t('Tutorial','Tutorial'),
-           'Participants wrote executable specifications for file formats and used them to test exchanges between clients and servers.',
-           'Los participantes escribieron especificaciones ejecutables de formatos de archivo y las usaron para probar intercambios entre clientes y servidores.')
+           'I co-taught a hands-on tutorial on writing executable specifications in Python to test files and conversations between programs.',
+           'Impartí con mis coautores un tutorial práctico sobre cómo escribir especificaciones ejecutables en Python para probar archivos e intercambios entre programas.')
     record('tutorial and reference',t('Documentation','Documentación'),
            'A guide to writing grammars and constraints and running tests with Fandango.',
            'Guía para escribir gramáticas y restricciones y ejecutar pruebas con Fandango.')
     d.section(t('Other conference contributions','Otras contribuciones a congresos'))
-    record('Hot off the Press','Hot off the Press')
-    record('unifuzz',t('Doctoral symposium','Simposio doctoral'))
+    record('Hot off the Press','Hot off the Press',
+           'We showed how a Python check for agreement between fields can guide the search for new inputs that satisfy the same constraint.',
+           'Mostramos cómo una función de Python que comprueba si varios campos concuerdan puede guiar la búsqueda de entradas que cumplan esa condición.')
+    record('unifuzz',t('Doctoral symposium','Simposio doctoral'),
+           'I presented UniFuzz, a prototype that lets developers control how often a given value appears in a test suite.',
+           'Presenté UniFuzz, un prototipo para controlar con qué frecuencia aparece un valor en un conjunto de pruebas.')
     d.section('Preprints',t('Manuscripts on arXiv','Manuscritos en arXiv'),d.site('/research/#preprints'))
     record('dogfuzz','',
-           'DoGFuzz uses a language model to extract constraints from documentation. It generated grammars for 2,043 of 2,048 APIs. One test exposed a counting error in TensorFlow.',
-           'DoGFuzz usa un modelo de lenguaje para extraer restricciones de la documentación. Generó gramáticas para 2043 de las 2048 API. Una prueba reveló un error de recuento en TensorFlow.')
+           'DoGFuzz uses a language model to extract constraints from documentation. It generated grammars for 2,043 of 2,048 APIs across five Python libraries. One test exposed a counting error in TensorFlow.',
+           'DoGFuzz usa un modelo de lenguaje para extraer restricciones de la documentación. Generó gramáticas para 2043 de las 2048 API de cinco bibliotecas de Python. Una prueba reveló un error de recuento en TensorFlow.')
     record('fandango-rs','',
-           'With Fandango-RS we generated an average of 877 valid programs in a subset of C in just over a minute.',
-           'Con Fandango-RS generamos una media de 877 programas válidos en un subconjunto de C en poco más de un minuto.')
+           'To test compilers, we used Fandango-RS to generate programs in a subset of C. We averaged 877 valid programs in just over a minute.',
+           'Para probar compiladores generamos programas en un subconjunto de C. Con Fandango-RS obtuvimos una media de 877 programas válidos en poco más de un minuto.')
     record('protocols','',
-           'One grammar drives both sides of a conversation and checks the replies. On LightFTP, our tests covered 80.3% of statements in about 13.5 minutes.',
-           'Una gramática describe ambos lados de una conversación y permite comprobar las respuestas. En LightFTP cubrimos el 80,3 % de las instrucciones en unos 13,5 minutos.')
+           'We used the same specification to generate client requests and check server replies. On LightFTP, our tests covered 80.3% of statements in about 13.5 minutes.',
+           'Usamos la misma especificación para generar las peticiones del cliente y comprobar las respuestas del servidor. En LightFTP cubrimos el 80,3 % de las instrucciones en unos 13,5 minutos.')
     assert sorted(used)==sorted(p['title'] for p in pub), 'Check the publication list'
     d.end()
 
@@ -156,23 +164,23 @@ def software(d,data):
     d.start(t('Research software and open source','Software de investigación y código abierto'))
     d.section(t('Systems and experiments','Sistemas y experimentos'),t('Projects','Proyectos'),d.site('/projects/'))
     d.row('Fandango',t(
-        'I designed the search algorithm in Python and lead code reviews and releases. I separated input selection, scoring and search settings so I could limit memory use without setting a time limit on test runs.',
-        'Diseñé el algoritmo de búsqueda en Python, reviso código y preparo versiones. Separé la selección de entradas, su puntuación y los parámetros de búsqueda para limitar el uso de memoria sin poner fin a las pruebas largas.'),
-        t('Lead developer','Desarrollo'),repo['fandango'])
+        'I designed this open-source Python fuzzer. Its search algorithm scores candidate inputs against a grammar and Python constraints, then uses those scores to choose what to keep, change or combine. I separated scoring, selection and search settings to bound memory use during long runs.',
+        'Diseñé este fuzzer de código abierto en Python. El algoritmo puntúa las entradas según las reglas que cumplen y decide qué conservar, modificar o combinar. Separé la puntuación, la selección y los parámetros de búsqueda para limitar el uso de memoria en ejecuciones largas.'),
+        t('Lead developer','Dirección técnica'),repo['fandango'])
+    d.row('Compás',t(
+        'I built Compás to rule out incompatible choices and rewrite a Fandango specification so every file includes the requested feature. Other features can still vary.',
+        'Creé Compás para descartar opciones incompatibles y adaptar la especificación de Fandango. Todos los archivos incluyen la característica elegida y las demás pueden variar.'),
+        'ASE 2026',repo['compas'])
+    d.row('Tablao',integration(d).replace('Tablao',link('Tablao',repo['tablao']),1),t('Integration tests','Integración'),d.site('/blog/maintaining-fandango/'))
+    d.row('Fanbase',t(
+        'I built a registry and CLI to share versioned test specifications. In my '+link('libpng experiment',d.site('/blog/same-tool-different-tests/'))+', six specifications gave <b>11% to 27%</b> line coverage with the same generator, seed and test budget.',
+        'Creé un registro y un cliente de consola para compartir especificaciones con control de versiones. En mi '+link('experimento con libpng',d.site('/blog/same-tool-different-tests/'))+', seis especificaciones dieron <b>entre un 11 % y un 27 %</b> de cobertura de líneas con el mismo generador, semilla y número de pruebas.'),
+        t('Registry and CLI','Registro y cliente'),repo['fanbase'])
     total_es=f'{n["softwareDownloads"]:,}'.replace(',',' ')
     d.row(t('Distribution','Distribución'),t(
         f'I founded the Fandango organization, which hosts {n["repos"]} public repositories. Across my projects, PyPI and GitHub recorded {n["softwareDownloads"]:,} downloads, including {reach(d,data)} for Fandango. Counts include repeat and automated downloads.',
         f'Fundé la organización Fandango, que reúne {n["repos"]} repositorios públicos. Mis proyectos suman {total_es} descargas en PyPI y GitHub. Fandango registró {reach(d,data)}. Las cifras incluyen descargas automáticas y repetidas.'),
         t('29 Dec 2026','29 dic 2026'),d.site('/impact/#software-reach'))
-    d.row('Fanbase',t(
-        'I built a registry and CLI to share versioned test specifications. In my '+link('libpng experiment',d.site('/blog/same-tool-different-tests/'))+', six specifications gave <b>11% to 27%</b> line coverage with the same generator, seed and test budget.',
-        'Creé un registro y un cliente de consola para compartir especificaciones con control de versiones. En mi '+link('experimento con libpng',d.site('/blog/same-tool-different-tests/'))+', seis especificaciones dieron <b>entre un 11 % y un 27 %</b> de cobertura de líneas con el mismo generador, semilla y número de pruebas.'),
-        t('Registry and CLI','Registro y cliente'),repo['fanbase'])
-    d.row('Compás',t(
-        'Compás rewrites grammars so every generated file includes a chosen feature while other compatible features vary.',
-        'Compás reescribe gramáticas para que todos los archivos incluyan la característica elegida y varíen las demás compatibles.'),
-        'ASE 2026',repo['compas'])
-    d.row('Tablao',integration(d).replace('Tablao',link('Tablao',repo['tablao'])),t('Proposed change','Propuesta'),d.site('/blog/maintaining-fandango/'))
     d.row('UniFuzz',t(
         'I presented a prototype to control how often specific values occur in generated test data.',
         'Presenté un prototipo para controlar la frecuencia de ciertos valores en los datos de prueba generados.'),'ISSTA 2024',d.site('/research/#unifuzz'))
@@ -180,8 +188,8 @@ def software(d,data):
     agent_specs(d,left=109)
     agent_tests(d,left=109)
     d.row(t('Product lines','Líneas de productos'),t(
-        'I built '+link('WebSPL','https://hdl.handle.net/11705/JISBD/2022/2185')+' to generate websites and '+link('XatkitSPL','https://hdl.handle.net/11705/JISBD/2023/9205')+' to generate chatbots from the features a user selects.',
-        'Creé '+link('WebSPL','https://hdl.handle.net/11705/JISBD/2022/2185')+' para generar sitios web y '+link('XatkitSPL','https://hdl.handle.net/11705/JISBD/2023/9205')+' para crear chatbots a partir de las características que elige el usuario.'))
+        'I built '+link('WebSPL','https://hdl.handle.net/11705/JISBD/2022/2185')+' to generate WordPress sites and '+link('XatkitSPL','https://hdl.handle.net/11705/JISBD/2023/9205')+' to generate chatbots from the features a user selects.',
+        'Creé '+link('WebSPL','https://hdl.handle.net/11705/JISBD/2022/2185')+' para generar sitios de WordPress y '+link('XatkitSPL','https://hdl.handle.net/11705/JISBD/2023/9205')+' para crear chatbots a partir de las características que elige el usuario.'))
     d.section(t('Open-source contributions','Contribuciones al software libre'),t('All records','Registro completo'),d.site('/impact/#fixes'))
     d.body(impact(d,data))
     d.row('TensorFlow',t(
@@ -239,10 +247,10 @@ def teaching(d,data):
         'I supervised <b>seven theses at Saarland University</b> on certificate validation, injection testing, property-based testing and automated program repair. One led to a paper at ISSTA 2025. One student started a PhD at CISPA and another became a founding engineer at a startup.',
         'He dirigido <b>siete trabajos en la Universidad del Sarre</b> sobre validación de certificados, pruebas de inyección, pruebas basadas en propiedades y reparación automática de programas. Uno dio lugar a un artículo en ISSTA 2025. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una empresa.'),
         t('2024 - present','Desde 2024'))
-    d.row(t('Teaching','Docencia'),t(
+    d.row(t('Teaching assistant','Ayudante docente'),t(
         'I helped teach <b>Security Testing</b> at Saarland University and designed exercises, projects and exams with the team for 207 students.',
         'Colaboré en la docencia de <b>Security Testing</b> en la Universidad del Sarre y preparé con el equipo ejercicios, proyectos y exámenes para 207 estudiantes.'),
-        '2023 - 2024')
+        t('Oct 2023 - Feb 2024','Oct 2023 - feb 2024'))
     d.row(t('Tutorials','Tutoriales'),t(
         'I co-taught the FSE 2026 tutorial on file formats and network protocols. Our tutorial on writing and refining specifications with language models is scheduled for ICSE 2027.',
         'Impartí con mis coautores el tutorial de FSE 2026 sobre formatos de archivo y protocolos de red. En ICSE 2027 está previsto nuestro tutorial sobre cómo escribir y revisar especificaciones con modelos de lenguaje.'),
@@ -264,10 +272,10 @@ def teaching(d,data):
     d.row(t('Courses','Cursos'),t(
         'Scientific Writing I and II at CISPA. Cybersecurity Skills at the National Institute of Cybersecurity. Project management with Impulsplus and pitch coaching with Beth Susanne.',
         'Redacción científica I y II en CISPA. Competencias en ciberseguridad en el Instituto Nacional de Ciberseguridad. Gestión de proyectos con Impulsplus y preparación de presentaciones con Beth Susanne.'),'2024')
-    d.row(t('MSc specialization','Especialidad'),t(
-        'I earned one of 20 places on the machine learning and data engineering track at the University of Seville. I trained models, compared them statistically and processed datasets across multiple machines.',
-        'Obtuve una de las 20 plazas de la especialidad de aprendizaje automático e ingeniería de datos de la Universidad de Sevilla. Entrené modelos, los comparé estadísticamente y procesé datos en varios equipos.'),
-        '2022 - 2023',d.site('/about/#path-title'))
+    d.row(t('University training','Formación previa'),t(
+        'I earned one of 20 places on the machine learning and data engineering track at the University of Seville. I completed my undergraduate degree there in English.',
+        'Obtuve una de las 20 plazas de la especialidad de aprendizaje automático e ingeniería de datos de la Universidad de Sevilla, donde cursé el grado íntegramente en inglés.'),
+        '2018 - 2023',d.site('/about/#path-title'))
     d.section(t('Technical skills','Competencias técnicas'),t('Code and project history','Código y proyectos'),d.site('/impact/#records'))
     d.row(t('Programming','Programación'),t(
         '<b>Python</b> for Fandango and pypdf. Merged contributions in <b>C++</b> (OpenCV), <b>Rust</b> (lopdf) and <b>Java</b> (Kryo). Code review and release management on GitHub.',
@@ -303,8 +311,8 @@ def outreach(d,data):
               else t('The open-source release of Fandango','El lanzamiento de Fandango como software libre'), left=83, size=10.25)
     d.section(t('Writing for developers','Divulgación técnica'),t('Blog','Blog'),d.site('/blog/'))
     d.body(t(
-        'I write in English and Spanish about how I build and evaluate testing tools. I cover the decisions behind new releases, test generation and network protocols.',
-        'Escribo en español e inglés sobre cómo desarrollo y evalúo mis herramientas de pruebas. Cuento cómo tomo decisiones al publicar versiones y cómo genero pruebas para archivos y protocolos de red.'))
+        'I write in English and Spanish about building and maintaining testing tools. Readers can repeat my experiments and see how a change to a specification affects the tests.',
+        'Escribo en español e inglés sobre cómo desarrollo y mantengo herramientas de pruebas. Los lectores pueden repetir mis experimentos y ver cómo cambian las pruebas al modificar una especificación.'))
     d.body('  ·  '.join(link(title,d.site('/blog/'+slug+'/')) for title,slug in [
         (t('Maintaining Fandango','Mantener Fandango'),'maintaining-fandango'),
         (t('Testing one feature','Probar una característica'),'testing-one-feature'),

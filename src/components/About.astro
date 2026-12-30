@@ -10,8 +10,9 @@ import { getPost, postUrl } from '../lib/posts.js';
 import '../styles/about.css';
 const { locale } = Astro.props;
 const es = locale === 'es';
+const project = id => localizedHref('/projects/#'+id,locale);
 const repo = projects.find(project => project.id === 'fandango').url;
-const building = es ? 'Cómo ha crecido Fandango' : 'Building Fandango';
+const building = es ? 'El desarrollo de Fandango' : 'Building Fandango';
 const essay = getPost('maintaining-fandango',locale);
 const sections = [
   ['building-fandango',building],
@@ -23,9 +24,14 @@ const sections = [
 ---
 <div class="about wrap">
   <PageIntro {locale} {sections} title={es?'Sobre mí':'About me'}>
-    <p>{es
-      ? <>Soy José Antonio Zamudio Amaya, aunque casi todos me llaman <a href="/es/blog/why-people-call-me-pepe/">Pepe</a>. Estudié Ingeniería del Software en Sevilla y en 2023 me mudé a Saarbrücken para hacer el doctorado en seguridad de sistemas con Andreas Zeller en <a href="https://cispa.de/">CISPA</a>. Allí usamos <a href="/es/projects/#fandango">Fandango</a> para probar sistemas empotrados en proyectos de investigación con Bosch y Volkswagen.</>
-      : <>I’m José Antonio Zamudio Amaya, though most people call me <a href="/blog/why-people-call-me-pepe/">Pepe</a>. I studied software engineering in Seville and moved to Saarbrücken in 2023 to pursue a PhD in systems security with Andreas Zeller at <a href="https://cispa.de/">CISPA</a>. We use <a href="/projects/#fandango">Fandango</a> to test embedded systems in research collaborations with Bosch and Volkswagen.</>}</p>
+    <div>
+      <p>{es
+        ? <>Soy José Antonio Zamudio Amaya, aunque casi todos me llaman <a href="/es/blog/why-people-call-me-pepe/">Pepe</a>. Estudié Ingeniería del Software en Sevilla. En 2023 me mudé a Saarbrücken para hacer el doctorado en <a href="https://cispa.de/">CISPA</a> con Andreas Zeller.</>
+        : <>I’m José Antonio Zamudio Amaya. Most people call me <a href="/blog/why-people-call-me-pepe/">Pepe</a>. I studied software engineering in Seville and moved to Saarbrücken in 2023 to do my PhD at <a href="https://cispa.de/">CISPA</a> with Andreas Zeller.</>}</p>
+      <p>{es
+        ? <>Espero terminar el doctorado en enero de 2028. Me interesa trabajar en la industria, tanto en investigación como en desarrollo de herramientas para programadores, pruebas de software y seguridad.</>
+        : <>I expect to finish my PhD in January 2028. I’m interested in industrial research, research engineering and software engineering roles in developer tools, testing and security.</>}</p>
+    </div>
     <aside class="cv-links" slot="aside" aria-label={es ? 'Currículum' : 'Curriculum vitae'}>
       <CVLinks {locale} />
     </aside>
@@ -34,15 +40,13 @@ const sections = [
     <h2 id="building-title">{building}</h2>
     <div class="building-copy">
       {es ? <>
-        <p>En 2024 escribí el algoritmo que decide qué datos de prueba conservar, cuáles modificar y cuáles combinar. Hoy dirijo el desarrollo de Fandango y trabajo con Andreas Zeller y otros siete doctorandos.</p>
-        <p>Además de seguir mejorando los algoritmos, reviso el código que nos envían, investigo los fallos que nos comunican los usuarios y preparo las nuevas versiones.</p>
-        <p>Para usar Fandango desde la terminal, al principio tenías que escribir las reglas del formato que querías probar. Si diez personas queríamos probar el mismo formato, podíamos acabar haciendo diez veces el mismo trabajo.</p>
-        <p>Creé <a href={localizedHref('/projects/#fanbase',locale)}>Fanbase</a> para compartir esas reglas. Ahora basta con indicar el nombre del formato y cambiar lo que te interese. Y si dentro de seis meses quieres repetir mi experimento, puedes usar la versión exacta de las reglas que usé yo.</p>
+        <p>Diseñé <a href={project('fandango')}>Fandango</a>, un <em>fuzzer</em> de código abierto escrito en Python. Dirijo su desarrollo y trabajo con Andreas Zeller y otros siete doctorandos. Reviso las contribuciones, investigo los fallos que nos comunican y preparo las nuevas versiones.</p>
+        <p>Creé <a href={project('compas')}>Compás</a> para elegir qué característica probar a fondo y <a href={project('tablao')}>Tablao</a> para probar por turnos las combinaciones posibles. Desarrollé <a href={project('fanbase')}>Fanbase</a> para que cualquiera pueda compartir una especificación y repetir un experimento con la misma versión.</p>
+        <p>En proyectos de investigación con Bosch y Volkswagen usamos Fandango para probar sistemas empotrados.</p>
       </> : <>
-        <p>In 2024 I wrote the algorithm that decides which test inputs to keep, which to change and which to combine. Today I lead Fandango’s development, working with Andreas Zeller and seven other PhD students.</p>
-        <p>I still work on the algorithms. I also review other people’s code, investigate bug reports and put together new releases.</p>
-        <p>When I wrote Fandango’s first command-line interface, you had to describe the format you wanted to test. If ten of us wanted to test the same format, we could all end up writing the same rules.</p>
-        <p>I built <a href={localizedHref('/projects/#fanbase',locale)}>Fanbase</a> so we could share those rules. Now you can start with the name of a format and change just the parts you care about. And if you want to repeat my experiment six months from now, you can use the exact version of the rules I used.</p>
+        <p>I designed <a href={project('fandango')}>Fandango</a>, an open-source Python fuzzer, and lead its development. I work with Andreas Zeller and seven other PhD researchers. I review contributions, investigate bug reports and prepare releases.</p>
+        <p>I created <a href={project('compas')}>Compás</a> to target individual features and <a href={project('tablao')}>Tablao</a> to test combinations of features in turn. I built <a href={project('fanbase')}>Fanbase</a> so developers can share specifications and repeat an experiment with the exact version someone else used.</p>
+        <p>In research collaborations with Bosch and Volkswagen, we use Fandango to test embedded systems.</p>
       </>}
       <a class="essay-link" href={postUrl(essay,locale)}>{essay.title} <span aria-hidden="true">→</span></a>
     </div>

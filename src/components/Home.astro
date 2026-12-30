@@ -15,12 +15,12 @@ const local = path => localizedHref(path, locale);
   <img src="/media/jose-antonio-zamudio-amaya.jpg" width="591" height="387" alt="José Antonio Zamudio Amaya" fetchpriority="high" />
   <div class="intro">
     <p>{es
-      ? <>Investigo cómo detectar fallos de seguridad en el software. Hago el doctorado en <a href="https://cispa.de/">CISPA</a> con una <a href="/es/impact/#funding">Google PhD Fellowship</a>.</>
-      : <>I research software testing and security at <a href="https://cispa.de/">CISPA</a>. In 2026 I received a <a href="/impact/#funding">Google PhD Fellowship</a>.</>}
+      ? <>Hago el doctorado en <a href="https://cispa.de/">CISPA</a>. Desarrollo herramientas que convierten las especificaciones del software en pruebas.</>
+      : <>I’m a PhD researcher at <a href="https://cispa.de/">CISPA</a>. I build tools that turn software specifications into tests.</>}
     </p>
     <p>{es
-      ? <>Creé <a href="/es/projects/#fandango">Fandango</a> y dirijo su desarrollo. Genera pruebas a partir de las reglas que le das. He enviado informes y parches sobre <a href={local('/impact/#fixes')}>{issues > 100 ? 'más de 100' : issues} incidencias en {issueProjectCount} proyectos de software libre</a>.</>
-      : <>I created <a href="/projects/#fandango">Fandango</a> and lead its development. It generates software tests from the rules you give it. I’ve submitted bug reports and patches for <a href={local('/impact/#fixes')}>{issues > 100 ? 'over 100' : issues} issues across {issueProjectCount} open-source projects</a>.</>}
+      ? <>He notificado o ayudado a corregir <a href={local('/impact/#fixes')}>{issues > 100 ? 'más de 100' : issues} incidencias en {issueProjectCount} proyectos de software libre</a>. En 2026 recibí una <a href="/es/impact/#funding">Google PhD Fellowship</a>.</>
+      : <>I’ve reported or helped fix <a href={local('/impact/#fixes')}>{issues > 100 ? 'over 100' : issues} issues across {issueProjectCount} open-source projects</a>. I received a <a href="/impact/#funding">2026 Google PhD Fellowship</a>.</>}
     </p>
   </div>
 </section>

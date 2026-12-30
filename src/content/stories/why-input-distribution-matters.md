@@ -1,6 +1,6 @@
 ---
 title: "A hundred shopping lists and still no tenth item"
-description: "My generator can make a list of any length. So why is there an 82% chance that none of the first hundred lists will reach ten items?"
+description: "My generator can make lists of any length. Yet there’s an 82% chance that none of the first hundred lists will reach ten items."
 date: "2026-11-04"
 share: "A hundred lists and still no tenth item"
 story: "UniFuzz"

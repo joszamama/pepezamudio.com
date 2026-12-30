@@ -5,16 +5,15 @@ const preprintDate = id => publications.find(p => p.id === id).versionDate;
 export const newsFor = (es) => [
   {
     date: '2026-12-22',
-    before: es ? 'Con' : 'With',
-    between: es ? ' encontramos 93 fallos y 14 vulnerabilidades en lectores de archivos. ICST 2027 aceptó este trabajo y el de ' : ' we found 93 bugs and 14 vulnerabilities in file readers. ICST 2027 accepted this work and our paper on ',
+    before: es ? 'ICST 2027 aceptó nuestros artículos sobre' : 'ICST 2027 accepted our papers on',
     label: 'Tablao',
     href: '/research/#tablao',
     second: { label: 'FanCert', href: '/research/#fancert' },
   },
   {
     date: '2026-11',
-    before: es ? 'Recibí una' : 'Google named me a',
-    label: es ? 'Google PhD Fellowship' : 'PhD Fellow',
+    before: es ? 'Recibí una' : 'Google awarded me a',
+    label: es ? 'Google PhD Fellowship' : 'PhD Fellowship',
     href: 'https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/',
     after: es ? 'en ingeniería del software y lenguajes de programación' : 'in Software Engineering and Programming Languages',
   },

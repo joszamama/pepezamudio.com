@@ -25,8 +25,8 @@ def xml_testing(d):
 def impact(d,data):
     n=data['counts']
     return d.t(
-        f"I submitted reports and patches for <b>{n['issues']} issues across {n['projects']} open-source projects</b>. Of the {n['resolved']} issues resolved in {n['resolvedProjects']} projects, I fixed {n['mine']} and maintainers fixed {n['reported']} after my reports. The other {n['pending']} remain under review.",
-        f"Envié informes y parches sobre <b>{n['issues']} incidencias en {n['projects']} proyectos de software libre</b>. De las {n['resolved']} resueltas en {n['resolvedProjects']} proyectos, corregí {n['mine']} y los equipos corrigieron {n['reported']} tras mis avisos. Quedan {n['pending']} en revisión.")
+        f"I reported or helped fix <b>{n['issues']} issues across {n['projects']} open-source projects</b>. Of the {n['resolved']} issues resolved in {n['resolvedProjects']} projects, I fixed {n['mine']} and maintainers fixed {n['reported']} after my reports. The other {n['pending']} remain under review.",
+        f"Notifiqué o ayudé a corregir <b>{n['issues']} incidencias en {n['projects']} proyectos de software libre</b>. De las {n['resolved']} resueltas en {n['resolvedProjects']} proyectos, corregí {n['mine']} y los equipos corrigieron {n['reported']} tras mis avisos. Quedan {n['pending']} en revisión.")
 
 
 def agent_specs(d, left=111):
@@ -41,7 +41,7 @@ def agent_tests(d, left=111):
     t=d.t
     d.row(t('Test agent','Agente de pruebas'),t(
         'I coauthored a study with Marius Smytzek on generating and ranking regression tests from bug reports. The team’s agent scored <b>83.7%</b> on SWT-bench Lite.',
-        'Soy coautor de un estudio con Marius Smytzek sobre cómo generar pruebas a partir de informes de fallos. El agente del equipo obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
+        'Soy coautor de un estudio con Marius Smytzek sobre cómo generar y ordenar pruebas de regresión a partir de informes de fallos. El agente del equipo obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
         url=d.site('/#ai'),left=left)
 
 
@@ -64,8 +64,8 @@ def reach(d, data):
 
 def integration(d):
     return d.t(
-        'I proposed making Tablao an option in Fandango without changing the default algorithm. In my tests, Tablao generated valid files with <b>all 159 Fanbase specifications</b>.',
-        'Probé mi propuesta de integrar Tablao en Fandango como opción. Generó entradas válidas con <b>las 159 especificaciones de Fanbase</b> y conservó el algoritmo anterior por defecto.')
+        'I built Tablao to try each valid feature combination before repeating any. I proposed integrating it into Fandango as an option. In my tests, Tablao generated valid files with <b>all 159 Fanbase specifications</b>.',
+        'Creé Tablao para probar cada combinación válida antes de repetir una. Propuse integrarlo en Fandango como opción. En mis pruebas generó entradas válidas con <b>las 159 especificaciones de Fanbase</b>.')
 
 
 def latency(d):

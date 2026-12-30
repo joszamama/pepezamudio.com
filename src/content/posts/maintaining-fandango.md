@@ -1,6 +1,6 @@
 ---
 title: "What happens when you maintain your own research software?"
-description: "The code I replaced in 2024 printed “Hello, World!” and stopped. A year later, a colleague gave Fandango the option to keep going."
+description: "What changed between Fandango’s first command-line interface and a release that could keep testing indefinitely."
 date: "2026-12-30"
 group: "blog"
 ---

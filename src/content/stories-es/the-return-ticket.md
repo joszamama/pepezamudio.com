@@ -1,11 +1,11 @@
 ---
 title: "Sé comprobar si un archivo es válido. ¿Cómo genero uno?"
-description: "Una función de Python puede decirme qué falla en un archivo. Con Fandango puedo aprovechar esa respuesta para decidir qué probar a continuación."
+description: "Usé una función de Python que comprueba si un archivo es válido para buscar otros que pasaran la misma comprobación."
 share: "De comprobar un archivo a generar uno válido"
 story: "Fandango"
 project: "fandango"
 thesis: true
-home: "usa reglas escritas en Python para generar desde un archivo hasta una conversación completa entre programas."
+home: "genera archivos y conversaciones entre programas. Lo diseñé y dirijo su desarrollo."
 order: 1
 example: "ticket"
 ---

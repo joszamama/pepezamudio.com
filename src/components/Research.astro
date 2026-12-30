@@ -18,8 +18,8 @@ const home = localizedHref('/',locale);
     ['collaborations',es?'Colaboradores':'Collaborators'],
   ]}>
     <p id="areas">{es
-      ? <>Estudio cómo <a href={home+'#generation'}>generar pruebas</a> a partir de las reglas que debe cumplir un programa. Investigo cómo <a href={home+'#ai'}>extraer esas reglas de la documentación con ayuda de la IA</a>. En mis <a href={home+'#security'}>pruebas de seguridad</a> estudio qué ocurre cuando un servicio web o un receptor de navegación por satélite recibe datos inesperados.</>
-      : <>I study how to <a href={home+'#generation'}>generate tests</a> from the rules software should follow. My work on <a href={home+'#ai'}>AI for testing</a> explores how to extract rules from documentation. In <a href={home+'#security'}>security testing</a>, I check how systems from web services to satellite receivers handle unexpected inputs.</>}</p>
+      ? <>Investigo sobre <a href={home+'#generation'}>generación de pruebas</a>, <a href={home+'#security'}>seguridad del software</a> e <a href={home+'#ai'}>IA para la ingeniería del software</a>. Aquí reúno los resultados, el código y los materiales de los tutoriales.</>
+      : <>I study <a href={home+'#generation'}>test generation</a>, <a href={home+'#security'}>software security</a> and <a href={home+'#ai'}>AI for software engineering</a>. Here you’ll find results, code and tutorial materials.</>}</p>
   </PageIntro>
   {publicationGroups.map(group =>
     <section class="page-section research-results-section" id={group.id} aria-label={group[locale]}>
@@ -32,8 +32,8 @@ const home = localizedHref('/',locale);
   <section class="page-section" id="collaborations">
     <h2>{es ? 'Colaboradores' : 'Collaborators'}</h2>
     <p class="reach">{es
-      ? <>He colaborado con {coauthors.size} investigadores en los trabajos de esta página.</>
-      : <>I’ve worked with {coauthors.size} other researchers on the papers listed here.</>}</p>
+      ? <>He publicado con {coauthors.size} investigadores. También he incluido a quienes han colaborado conmigo en otros proyectos.</>
+      : <>I’ve published with {coauthors.size} researchers. The list below also includes people I’ve worked with on other projects.</>}</p>
     {partners.map(item =>
       <article class="collaboration">
         <div><h3>{item.institution.replaceAll(' · ', ', ')}</h3><span>{item.place}</span></div>

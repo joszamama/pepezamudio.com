@@ -1,6 +1,6 @@
 ---
 title: "Misma herramienta, mismo programa. ¿Por qué pasamos del 11 % al 27 % de cobertura?"
-description: "Probé seis formas de describir el mismo formato de archivo. Si quisieras repetir mi experimento, ¿qué versión usarías?"
+description: "Probé seis especificaciones del mismo formato. Para repetir el experimento hay que saber cuál usé en cada caso."
 share: "Mismo programa, misma herramienta. ¿Un 11 % o un 27 %?"
 story: "Fanbase"
 project: "fanbase"

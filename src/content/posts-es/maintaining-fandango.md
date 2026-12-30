@@ -1,6 +1,6 @@
 ---
 title: "¿Qué pasa cuando te toca mantener el código de tu tesis?"
-description: "El programa que sustituí en 2024 escribía «Hello, World!» y se paraba. Un año después, un compañero añadió a Fandango la opción de no pararse nunca."
+description: "Qué cambió desde la primera versión de Fandango para la terminal hasta que pudimos ejecutar pruebas sin límite de tiempo."
 date: "2026-12-30"
 group: "blog"
 ---

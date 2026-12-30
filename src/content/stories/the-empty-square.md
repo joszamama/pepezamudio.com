@@ -1,11 +1,11 @@
 ---
 title: "Why the first 30 tests matter"
-description: "We stopped taking turns and still found 90 of the 93 bugs. To see what changed, look at the first 30 files we generated."
+description: "Without taking turns we still found 90 of the 93 bugs. The first 30 files show why the order mattered."
 share: "Why the first 30 tests matter"
 story: "Tablao"
 project: "tablao"
 thesis: true
-home: "works out which combinations of features a format allows and tries each one in turn. That way, even rare combinations get tested."
+home: "identifies the combinations of features a format allows. It tries each one before repeating any, so even rare combinations get tested early."
 order: 3
 example: "png"
 ---

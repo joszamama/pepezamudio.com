@@ -2,7 +2,7 @@
 import PageIntro from './PageIntro.astro';
 import ImpactRecords from './ImpactRecords.astro';
 import { localizedHref, recordUrl } from '../lib/locale.js';
-import { issues, issueProjectCount, resolved, mine, reported, advisoryCount, projectCount } from '../lib/impact.js';
+import { issues, issueProjectCount, resolved, pendingCount, mine, reported, advisoryCount, projectCount } from '../lib/impact.js';
 const {locale} = Astro.props;
 const es = locale === 'es';
 const title = es ? 'Contribuciones a software libre' : 'Open-source contributions';
@@ -17,8 +17,11 @@ const title = es ? 'Contribuciones a software libre' : 'Open-source contribution
 <section class="wrap page-section contributions" id="fixes" aria-labelledby="contributions">
   <h2 id="contributions">{title}</h2>
   <p>{es
-    ? <>He enviado informes y parches sobre <strong>{issues} incidencias en {issueProjectCount} proyectos de software libre</strong>. Ya se han <a href={recordUrl(locale,'merged')}>resuelto {resolved}</a> en {projectCount} proyectos. Escribí <a href={recordUrl(locale,'mine')}>{mine} de los parches</a>. Los equipos de los proyectos corrigieron las otras {reported} tras mis avisos. Mi trabajo figura en <a href={recordUrl(locale,'advisory')}>{advisoryCount} avisos de seguridad</a>.</>
-    : <>I’ve submitted bug reports and patches for <strong>{issues} issues across {issueProjectCount} open-source projects</strong>. So far, <a href={recordUrl(locale,'merged')}>{resolved} have been resolved</a> in {projectCount} projects. I wrote <a href={recordUrl(locale,'mine')}>{mine} of the fixes</a>. Maintainers fixed the other {reported} after my reports. I’m credited in <a href={recordUrl(locale,'advisory')}>{advisoryCount} security advisories</a>.</>}</p>
+    ? <>He comunicado o ayudado a corregir <strong>{issues} incidencias en {issueProjectCount} proyectos de software libre</strong>. Ya se han <a href={recordUrl(locale,'merged')}>resuelto {resolved}</a> en {projectCount} proyectos y <a href={recordUrl(locale,'review')}>{pendingCount} siguen en revisión</a>.</>
+    : <>I’ve reported or helped fix <strong>{issues} issues across {issueProjectCount} open-source projects</strong>. So far, <a href={recordUrl(locale,'merged')}>{resolved} have been resolved</a> in {projectCount} projects and <a href={recordUrl(locale,'review')}>{pendingCount} are under review</a>.</>}</p>
+  <p>{es
+    ? <>Escribí <a href={recordUrl(locale,'mine')}>{mine} de los parches</a>, entre ellos los de TensorFlow y OpenCV. Los equipos de los proyectos <a href={recordUrl(locale,'maintainers')}>corrigieron otras {reported} incidencias</a> tras mis avisos. Mis informes figuran en <a href={recordUrl(locale,'advisory')}>{advisoryCount} avisos de seguridad</a>.</>
+    : <>I wrote <a href={recordUrl(locale,'mine')}>{mine} of the fixes</a>, including patches for TensorFlow and OpenCV. Maintainers <a href={recordUrl(locale,'maintainers')}>fixed another {reported}</a> after my reports. I’m credited in <a href={recordUrl(locale,'advisory')}>{advisoryCount} security advisories</a>.</>}</p>
   <ImpactRecords {locale} />
   <span id="projects"><a href={localizedHref('/projects/',locale)} data-projects>{es ? 'Mis proyectos de investigación' : 'My research projects'}</a></span>
 </section>

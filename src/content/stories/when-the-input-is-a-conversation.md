@@ -1,6 +1,6 @@
 ---
 title: "Eight minutes or three hours for the same coverage"
-description: "Two ways of choosing the next message covered the same FTP interactions. The faster one remembered what the client and server had already said."
+description: "Two strategies covered the same FTP interactions. The faster one remembered what the client and server had already said."
 date: "2026-11-04"
 share: "Eight minutes or three hours for the same coverage"
 story: "Protocols"

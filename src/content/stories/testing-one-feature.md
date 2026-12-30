@@ -1,11 +1,11 @@
 ---
 title: "Two test suites, identical coverage, different results"
-description: "Both ran 39.9% of the code. You’ve just fixed a bug in one feature. Which tests would you run again?"
+description: "Two test suites each ran 39.9% of the code. Only one reliably reached the feature I wanted to test."
 share: "Same coverage. Which tests would you run again?"
 story: "Compás"
 project: "compas"
 thesis: true
-home: "lets me choose a feature to test in depth. I can then generate thousands of different files, knowing that every one will use that feature."
+home: "lets me choose a feature to test in depth. I can generate a thousand different files that all use it while other features vary."
 order: 2
 ---
 

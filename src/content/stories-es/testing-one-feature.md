@@ -1,11 +1,11 @@
 ---
 title: "Dos conjuntos de pruebas, la misma cobertura y resultados distintos"
-description: "Con ambos ejecutamos el 39,9 % del código. Acabas de corregir un fallo que afecta a una característica concreta. ¿Qué pruebas repetirías?"
+description: "Dos conjuntos de pruebas ejecutaron el 39,9 % del código. Solo uno llegaba de forma sistemática a la característica que quería probar."
 share: "La misma cobertura. ¿Qué pruebas repetirías?"
 story: "Compás"
 project: "compas"
 thesis: true
-home: "me permite elegir qué característica quiero probar a fondo y generar miles de archivos que la incluyan, mientras varío las demás."
+home: "me permite probar una característica a fondo. Puedo generar mil archivos que la incluyan y dejar que varíen las demás características."
 order: 2
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: "I can check whether a file is valid. How do I generate one?"
-description: "A Python function can tell me what’s wrong with a file. With Fandango, I can use that answer to decide what to try next."
+description: "I used a Python function that checks a file to guide the search for new files that pass the same check."
 share: "Can a check help me generate a valid file?"
 story: "Fandango"
 project: "fandango"
 thesis: true
-home: "uses rules written in Python to generate anything from a single file to a whole conversation between programs."
+home: "generates files and conversations between programs. I designed it and lead its development."
 order: 1
 example: "ticket"
 ---

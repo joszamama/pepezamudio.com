@@ -89,6 +89,14 @@ def check_text(lang,pages,data):
     labels=['Software engineering','Security Vulnerability discovery','AI4SE'] if en else ['Ingeniería del software','Seguridad Vulnerabilidades','AI4SE']
     order=[research.index(words(label)) if words(label) in research else -1 for label in labels]
     assert min(order)>=0 and order==sorted(order),labels
+    # All three tools belong to the same research program. Keep the roles and
+    # goals together before presenting evidence for each research area.
+    lead=research[:order[0]]
+    for term in (('I designed Fandango','lead its development','software specifications','I created Compás','Tablao','interact')
+                 if en else ('Diseñé Fandango','dirijo su desarrollo','especificaciones','Creé Compás','Tablao','interactúan')):
+        need(term,lead)
+    for term in ('unpublished','aún sin publicar','I built an agent','desarrollé un agente'):
+        assert words(term) not in compact
     for i,keys in enumerate([('Compás','26','100'),('Tablao','93','14'),('182','51','27','OSS-Fuzz')]):
         for key in keys:
             need(key, research[order[i]:(order+[len(research)])[i+1]])
@@ -103,7 +111,12 @@ def check_text(lang,pages,data):
         need(org,end[0])
     for key in ('issues','projects','mine'):
         need(str(data['counts'][key]),first)
-    need('GnuTLS',words(pages[1]))
+    for term in (('Feb Oct 2023','Jan 2022 Oct 2023') if en else ('Feb oct 2023','Ene 2022 oct 2023')):
+        need(term,end[0])
+    need('Oct 2023 Feb 2024',words(pages[5]))
+    for term in ('GnuTLS','41 feature choices' if en else '41 opciones',
+                 'On TAR archives ISLa' if en else 'En TAR ISLa'):
+        need(term,words(pages[1]))
     need('I coauthored a study with Marius Smytzek' if en else 'Soy coautor de un estudio con Marius Smytzek',words(pages[3]))
     need('The team’s agent scored' if en else 'El agente del equipo obtuvo',words(pages[3]))
     for k in ('XatkitSPL','WebSPL','TensorFlow','FlamaPy','OpenCV','parse5','Z3','C++','Python','Java','Rust','GitHub','SWT-bench Lite'):

@@ -1,6 +1,6 @@
 ---
 title: "Same tool, same program. Why did coverage jump from 11% to 27%?"
-description: "I tried six ways of describing the same file format. If you wanted to repeat my experiment, which version would you use?"
+description: "I tried six specifications for the same format. To reproduce the result, you need to know exactly which one I used."
 share: "Same tool, same program. 11% or 27% coverage?"
 story: "Fanbase"
 project: "fanbase"

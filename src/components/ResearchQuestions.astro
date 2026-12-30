@@ -12,8 +12,8 @@ const stories = storiesFor(locale).filter(story => story.thesis);
     <h2 id="research-title">{es ? 'Mi investigación' : 'My research'}</h2>
     <div class="research-intro">
       <p>{es
-        ? <>Estudio cómo convertir en pruebas las reglas que debe cumplir un programa. Las de los certificados digitales, por ejemplo, me permiten generar miles de variantes y saber cuáles debería aceptar el programa.</>
-        : <>I study how to turn the rules software is supposed to follow into tests. Take digital certificates. The same rules can help me generate thousands of different certificates and tell me which ones a program should accept.</>}</p>
+        ? <>Una especificación describe cómo debe comportarse un programa. En mi tesis estudio cómo usar las especificaciones para hacer pruebas más exhaustivas. Me sirven para elegir qué comportamientos probar, generar los datos y comprobar los resultados.</>
+        : <>A specification describes how a program should behave. My PhD explores how specifications can drive more thorough testing. I use them to choose which behaviors to test, generate inputs and check the results.</>}</p>
       <nav aria-label={es ? 'Líneas de investigación' : 'Research areas'}>
         <a href="#generation" data-astro-reload>{es ? 'Generación de pruebas' : 'Test generation'}</a>
         <a href="#ai" data-astro-reload>{es ? 'IA' : 'AI'}</a>
@@ -28,8 +28,8 @@ const stories = storiesFor(locale).filter(story => story.thesis);
         <h3 id="generation-title">{es ? 'Generación de pruebas' : 'Test generation'}</h3>
       </div>
       <p>{es
-        ? <>Trabajo en <em>fuzzing semántico</em>. ¿Cómo puedo usar el código que comprueba si un archivo cumple una regla para generar miles de archivos que la cumplan?</>
-        : <>I work on <em>semantic fuzzing</em>. It’s often easier to check a rule than to build a file that follows it. I use those checks to guide the search for new test cases.</>}</p>
+        ? <>Trabajo en <em>fuzzing semántico</em>. Una función que comprueba si un archivo es válido también puede guiar la búsqueda de otros que lo sean.</>
+        : <>I work on <em>semantic fuzzing</em>. A check that tells me whether a file is valid can also guide the search for new files that pass it.</>}</p>
       {stories.map(story => (
         <p><a href={local('/projects/#'+story.project)}>{story.story}</a> {story.home}</p>
       ))}
@@ -41,17 +41,17 @@ const stories = storiesFor(locale).filter(story => story.thesis);
         <h3 id="security-title">{es ? 'Seguridad del software' : 'Software security'}</h3>
       </div>
       <p>{es
-        ? <>A veces, la única pista de que hay un fallo de seguridad es que un programa acepta un mensaje que debería rechazar. Estudio dónde está ese límite.</>
-        : <>Sometimes the only sign of a security flaw is that a program accepts a message it should have rejected. I test where programs draw that line.</>}</p>
+        ? <>Comparo la respuesta de un programa con lo que exige la especificación para detectar cuándo acepta datos que debería rechazar.</>
+        : <>I use specifications to detect when software accepts something it should reject. I also compare how different programs handle the same input.</>}</p>
       <p>{es
-        ? <><a href={local('/research/#fancert')}>FanCert</a> compara cómo validan los certificados tres bibliotecas. El equipo detectó una vulnerabilidad en GnuTLS.</>
-        : <><a href={local('/research/#fancert')}>FanCert</a> compares how three libraries validate the same certificates. The team found a vulnerability in GnuTLS.</>}</p>
+        ? <><a href={local('/research/#fancert')}>FanCert</a> compara cómo validan un mismo certificado tres bibliotecas. El equipo detectó una vulnerabilidad en GnuTLS.</>
+        : <><a href={local('/research/#fancert')}>FanCert</a> compares how three libraries validate the same certificate. The team found a vulnerability in GnuTLS.</>}</p>
       <p>{es
-        ? <><a href={local('/research/#xavier')}>XAVIER</a> prueba si un servicio web es vulnerable a la inyección de XML. ¿Puede confundir lo que escribes en un formulario con parte de la estructura del mensaje?</>
-        : <><a href={local('/research/#xavier')}>XAVIER</a> tests web services for XML injection. Can a service mistake something you typed into a form for part of the structure of the message?</>}</p>
+        ? <><a href={local('/research/#xavier')}>XAVIER</a> prueba si un servicio web es vulnerable a la inyección de XML al confundir datos del usuario con la estructura del mensaje.</>
+        : <><a href={local('/research/#xavier')}>XAVIER</a> tests for XML injection. It checks whether a web service can mistake user input for part of a message’s structure.</>}</p>
       <p>{es
-        ? <>Con Fandango enviamos 100 mensajes a un <a href={local('/research/#gnss')}>receptor de navegación por satélite (GNSS)</a>. Aceptó todos los mensajes válidos y rechazó los inválidos.</>
-        : <>We used Fandango to test a <a href={local('/research/#gnss')}>satellite navigation receiver (GNSS)</a> with 100 messages. It accepted every valid message and rejected every invalid one.</>}</p>
+        ? <>Enviamos 100 mensajes generados con Fandango a un <a href={local('/research/#gnss')}>receptor de navegación por satélite</a>. Aceptó todos los válidos y rechazó todos los inválidos.</>
+        : <>We used Fandango to send 100 messages to a <a href={local('/research/#gnss')}>satellite navigation receiver</a>. It accepted every valid message and rejected every invalid one.</>}</p>
     </section>
   </div>
 </section>
@@ -73,7 +73,6 @@ const stories = storiesFor(locale).filter(story => story.thesis);
     .research-intro { grid-column:span 2 }
     .areas { row-gap:0 }
     .areas > :global(section) { display:grid; grid-row:span 5; grid-template-rows:subgrid; align-items:start }
-    .areas :global(p:last-child) { align-self:end }
   }
   @media(max-width:930px) {
     header { grid-template-columns:1fr; gap:.9rem; margin-bottom:1rem }

@@ -1,6 +1,6 @@
 ---
 title: "Cien listas de la compra y ni rastro del décimo producto"
-description: "Mi generador puede crear listas de cualquier tamaño. ¿Por qué hay un 82 % de probabilidades de que ninguna de las cien primeras llegue a diez productos?"
+description: "Mi generador puede crear listas de cualquier tamaño. Aun así, hay un 82 % de probabilidades de que ninguna de las cien primeras llegue a diez productos."
 date: "2026-11-04"
 share: "Cien listas y ni rastro del décimo producto"
 story: "UniFuzz"

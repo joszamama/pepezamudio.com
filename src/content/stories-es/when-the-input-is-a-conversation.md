@@ -1,6 +1,6 @@
 ---
 title: "Ocho minutos o tres horas para alcanzar la misma cobertura"
-description: "Probamos dos formas de elegir el siguiente mensaje en una conversación por FTP. La más rápida tenía en cuenta lo que ya se habían dicho el cliente y el servidor."
+description: "Dos estrategias cubrieron los mismos intercambios por FTP. La más rápida recordaba lo que ya se habían dicho el cliente y el servidor."
 date: "2026-11-04"
 share: "Ocho minutos o tres horas para alcanzar la misma cobertura"
 story: "Protocolos"

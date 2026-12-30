@@ -1,19 +1,19 @@
 {
   "lead": [
-    "I lead development of <b>Fandango</b>, an open-source tool that uses the same rules to generate tests and check how software responds.",
-    "Dirijo el desarrollo de <b>Fandango</b>, una herramienta de código abierto que usa las mismas reglas para generar pruebas y comprobar cómo responde el software."
+    "I designed <b>Fandango</b>, a tool that turns software specifications into tests, and lead its development. I created <b>Compás</b> to target individual features and <b>Tablao</b> to test how they interact.",
+    "Diseñé <b>Fandango</b>, que convierte especificaciones en pruebas, y dirijo su desarrollo. Creé <b>Compás</b> para probar una característica y <b>Tablao</b> para estudiar cómo interactúan varias."
   ],
   "se": [
-    "I developed <b>Compás</b> to target individual features. Across ten formats, the share of inputs reaching the selected code rose from <b>26% to 100%</b> on average.",
-    "Desarrollé <b>Compás</b> para probar funciones concretas. En diez formatos, la tasa de entradas que las alcanzaron pasó de media del <b>26 % al 100 %</b>."
+    "With Compás, the share of inputs that reached the target code rose from <b>26% to 100%</b> on average across ten file formats.",
+    "Con Compás, la proporción de entradas que ejecutaron el código elegido pasó del <b>26 % al 100 %</b> de media en diez formatos."
   ],
   "security": [
-    "With <b>Tablao</b>, we tested combinations of features and found <b>93 bugs and 14 vulnerabilities</b> in file readers.",
-    "Con <b>Tablao</b> probamos combinaciones de características y encontramos <b>93 fallos y 14 vulnerabilidades</b> en lectores de archivos."
+    "Testing feature combinations with Tablao revealed <b>93 bugs and 14 vulnerabilities</b> in file readers.",
+    "Al probar combinaciones de características con Tablao encontramos <b>93 fallos y 14 vulnerabilidades</b> en lectores de archivos."
   ],
   "ai": [
-    "We used LLMs to write test specifications. Across 182 formats, all methods combined found <b>51 bugs in 27 OSS-Fuzz projects</b>.",
-    "Usamos modelos de lenguaje para generar reglas de prueba. En 182 formatos, los métodos evaluados revelaron <b>51 fallos en 27 proyectos de OSS-Fuzz</b>."
+    "We generated specifications from format names with LLMs. Across 182 formats, all methods combined found <b>51 bugs in 27 OSS-Fuzz projects</b>.",
+    "Generamos reglas con IA a partir del nombre del formato. En 182 formatos, todos los métodos juntos revelaron <b>51 fallos en 27 proyectos de OSS-Fuzz</b>."
   ],
   "papers": [
     "I am first author of Fandango (ISSTA 2025), Compás (ASE 2026), Tablao (accepted at ICST 2027) and a MATCOM 2025 paper on graph algorithms.",

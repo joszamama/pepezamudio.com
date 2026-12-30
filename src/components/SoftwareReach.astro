@@ -15,9 +15,9 @@ const org = 'https://github.com/orgs/fandango-fuzzer/repositories';
     ? <>He colaborado con investigadores de <a href={collaborators}>{institutionCount} instituciones de {countryCount} países</a>.</>
     : <>I’ve worked with researchers at <a href={collaborators}>{institutionCount} institutions across {countryCount} countries</a>.</>}</p>
   <p>{es
-    ? <>Fundé la organización Fandango, que hoy cuenta con <a href={org}>{softwareReach.fandangoRepositoryCount} repositorios públicos</a>. En total, PyPI y GitHub han registrado <strong>{fmt.format(softwareDownloads)} descargas</strong> de mis proyectos, de las que <a href={fandango.url}>{fmt.format(fandango.count)} corresponden a Fandango en PyPI</a>.</>
-    : <>I founded the Fandango organization, which now hosts <a href={org}>{softwareReach.fandangoRepositoryCount} public repositories</a>. PyPI and GitHub have recorded <strong>{fmt.format(softwareDownloads)} downloads</strong> across my projects, including <a href={fandango.url}>{fmt.format(fandango.count)} for Fandango on PyPI</a>.</>}</p>
-  <p class="note">{es ? `Cifras del ${softwareReach.checkedEs}. Incluyen descargas repetidas y automáticas.` : `As of ${softwareReach.checked}. Includes repeat and automated downloads.`}</p>
+    ? <>Fundé la organización de Fandango en GitHub. Hoy reúne <a href={org}>{softwareReach.fandangoRepositoryCount} repositorios públicos</a>. Mis proyectos suman en PyPI y GitHub <strong>{fmt.format(softwareDownloads)} descargas</strong>, de las que <a href={fandango.url}>{fmt.format(fandango.count)} corresponden a Fandango en PyPI</a>.</>
+    : <>I founded the Fandango organization on GitHub. It now hosts <a href={org}>{softwareReach.fandangoRepositoryCount} public repositories</a>. PyPI and GitHub have recorded <strong>{fmt.format(softwareDownloads)} downloads</strong> across my projects, including <a href={fandango.url}>{fmt.format(fandango.count)} for Fandango on PyPI</a>.</>}</p>
+  <p class="note">{es ? `Cifras del ${softwareReach.checkedEs}. Incluyen descargas repetidas y automáticas.` : `Counts as of ${softwareReach.checked} include repeat and automated downloads.`}</p>
 </section>
 <style>
   p { max-width:67ch; font-size:clamp(1.13rem, 1.7vw, 1.4rem); line-height:1.4; margin-top:1rem; letter-spacing:-.03em; text-wrap:pretty }

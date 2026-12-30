@@ -85,7 +85,11 @@ const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
       name: 'José Antonio Zamudio Amaya',
       alternateName: 'Pepe Zamudio',
       url: 'https://pepezamudio.com',
-      jobTitle: isSpanish ? 'Doctorando en pruebas y seguridad del software' : 'PhD researcher in software testing and security',
+      jobTitle: isSpanish ? 'Investigador predoctoral' : 'PhD researcher',
+      knowsAbout: isSpanish
+        ? ['Pruebas basadas en especificaciones', 'Fuzzing semántico', 'Seguridad del software', 'IA para la ingeniería del software']
+        : ['Specification-based testing', 'Semantic fuzzing', 'Software security', 'AI for software engineering'],
+      award: '2026 Google PhD Fellowship',
       affiliation: { '@type': 'Organization', name: 'CISPA Helmholtz Center for Information Security' },
       sameAs: profiles.map(([, href]) => href).filter(href => href.startsWith('https://')),
     })} />
