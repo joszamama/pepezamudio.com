@@ -6,7 +6,7 @@ export function GET(context) {
     title: 'Pepe Zamudio — Blog',
     description: 'Research notes, project stories, and field notes from Pepe Zamudio.',
     site: context.site,
-    items: posts.map((post) => ({
+    items: posts.filter(post => post.date).map((post) => ({
       title: post.title,
       description: post.description,
       pubDate: new Date(`${post.date}T12:00:00Z`),

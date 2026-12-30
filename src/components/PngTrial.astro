@@ -1,0 +1,114 @@
+---
+import pairs from '../lib/png-classes.json';
+const es = Astro.props.locale === 'es';
+// Figure 1a in the paper. Each colored half-cell is one optional interlace mode.
+const colors = es
+  ? { G: 'Escala de grises', RGB:'RGB', P:'Color indexado', GA:'Escala de grises con canal alfa', RGBA:'RGBA' }
+  : { G:'Grayscale', RGB:'RGB', P:'Indexed color', GA:'Grayscale with alpha', RGBA:'RGBA' };
+const cases = pairs.flatMap(pair => pair.counts.map((count, i) => ({
+  count, label: [colors[pair.color], pair.depth + (pair.depth === 1 ? ' bit' : ' bits'),
+    es ? (i ? 'con entrelazado' : 'sin entrelazado') : (i ? 'interlaced' : 'non-interlaced')].join(', '),
+})));
+const budget = cases.reduce((total, item) => total + item.count, 0);
+const missing = cases.findIndex(item => !item.count);
+const reached = cases.filter(item => item.count).length;
+const files = (count) => es ? count + (count === 1 ? ' archivo' : ' archivos') : count + (count === 1 ? ' file' : ' files');
+---
+<figure id="png" class="trial" data-locale={es ? 'es' : 'en'}>
+  <figcaption>
+    <h3>{es ? '¿Qué probamos con 90 imágenes PNG?' : 'What do 90 PNGs cover?'}</h3>
+    <p>{es ? 'Cada casilla combina un tipo de color, una profundidad de bits y una forma de cargar la imagen. Cada punto representa un archivo. Elige una casilla para ver qué tienen en común sus archivos.' : 'Each square is a valid combination of color type, bit depth and interlacing. Each dot is one file. Select a square to see its properties.'}</p>
+    <div role="group" aria-label={es ? 'Reparto de archivos' : 'Allocation method'}>
+      <button data-allocation="random" aria-pressed="true">{es ? 'Al azar' : 'Random draw'}</button>
+      <button data-allocation="turns" aria-pressed="false">{es ? 'Por turnos' : 'In turns'}</button>
+    </div>
+    <p class="result" aria-live="polite">
+      <span data-result="random">{es ? `La simulación cubre ${reached} de ${cases.length} combinaciones. Las cruces señalan las cuatro que faltan.` : `This simulated draw covers ${reached} of ${cases.length} combinations. Crosses mark the four gaps.`}</span>
+      <span data-result="turns" hidden>{es ? 'Al repartir las pruebas por turnos, tenemos tres archivos en cada una de las 30 casillas.' : 'Taking turns covers all 30 combinations, with three files in each.'}</span>
+    </p>
+    <small>{es ? 'Simulación de la' : 'Simulation from'} <a href="/papers/language-based-partition-testing.pdf#page=2">{es ? 'figura 1 del artículo' : 'Figure 1 of the paper'}</a>.</small>
+  </figcaption>
+  <div class="experiment">
+    <div class="cases" role="group" aria-label={es ? 'Combinaciones de PNG' : 'PNG combinations'}>
+      {cases.map(({label,count},i) =>
+        <button data-case data-label={label} data-random={files(count)} data-turns={files(budget/cases.length)}
+          aria-pressed={i===missing} aria-label={label + ', ' + files(count)} tabindex={i===missing ? 0 : -1}>
+          {[count,budget/cases.length].map((n, idx) =>
+            <span class:list={['sample', !n && 'empty']} hidden={idx===1} aria-hidden="true">
+              {n ? Array.from({length:n}, () => <i></i>) : '×'}
+            </span>
+          )}
+        </button>
+      )}
+    </div>
+    <output>{cases[missing].label}, {files(0)}</output>
+  </div>
+</figure>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const trial=document.querySelector<HTMLElement>('.trial');
+    if (!trial) return;
+    const cases=Array.from(trial.querySelectorAll<HTMLButtonElement>('[data-case]'));
+    const controls=trial.querySelectorAll<HTMLButtonElement>('[data-allocation]');
+    const output=trial.querySelector('output')!;
+    let active=cases.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+    const select=(index:number)=>{
+      active=index;
+      cases.forEach((el,i)=>{
+        el.tabIndex=i===active?0:-1;
+        el.setAttribute('aria-pressed',String(i===active));
+      });
+      output.value=cases[active].getAttribute('aria-label')!;
+    };
+    cases.forEach((el,i)=>{
+      el.onclick=()=>select(i);
+      el.onkeydown=(e)=>{
+        const offset={ArrowDown:6,ArrowUp:-6,ArrowLeft:-1,ArrowRight:1}[e.key];
+        if(!offset)return;
+        e.preventDefault();
+        const index=(i+offset+cases.length)%cases.length;
+        select(index);
+        cases[index].focus();
+      };
+    });
+    controls.forEach(button=>button.onclick=()=>{
+      const mode=button.dataset.allocation!;
+      controls.forEach(other=>other.setAttribute('aria-pressed',String(button===other)));
+      trial.querySelectorAll<HTMLElement>('[data-result]').forEach(p=>p.hidden=p.dataset.result!==mode);
+      for(const square of cases) {
+        square.querySelectorAll<HTMLElement>('.sample').forEach((el,i)=>el.hidden=(i===0)!==(mode==='random'));
+        square.setAttribute('aria-label',square.dataset.label+', '+square.dataset[mode]);
+      }
+      select(active);
+    });
+  });
+</script>
+<style>
+  .trial { display:grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap:5%; padding:clamp(20px,2.4vw,28px); background:#e5e3db; align-items:center; margin-top:1.75rem }
+  .trial h3 { font-size:clamp(1.6rem,2.7vw,2.2rem); letter-spacing:-.05em }
+  .trial p { margin-top:1rem; max-width:42ch }
+  figcaption div { display:flex; gap:1rem; margin-top:.8rem }
+  figcaption button { min-height:44px; padding-block:6px; border-bottom:2px solid transparent; font-size:.96rem; font-weight:550; color:#4d4c47 }
+  figcaption button[aria-pressed=true] { border-color:var(--ink); color:var(--ink) }
+  figcaption button:hover { color:var(--red) }
+  .trial .result { font-weight:570; min-height:3em }
+  small { display:block; font-size:.875rem; margin-top:1.3rem }
+  .cases { display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(5px,.6vw,8px) }
+  [data-case] { aspect-ratio:1; container-type:inline-size }
+  [data-case][aria-pressed=true], [data-case]:hover { outline:2px solid var(--ink); outline-offset:2px }
+  .sample { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); align-items:center; justify-items:center; padding:10%; height:100%; background:var(--paper) }
+  .empty { display:grid; place-content:center; grid-template-columns:1fr; grid-template-rows:1fr; background:#d2300d; color:white; font-size:68cqw; line-height:1 }
+  i { width:73%; aspect-ratio:1; border-radius:50%; background:var(--ink) }
+  i:nth-child(1){grid-area:2/2} i:nth-child(2){grid-area:1/1} i:nth-child(3){grid-area:3/3}
+  i:nth-child(4){grid-area:3/1} i:nth-child(5){grid-area:1/3} i:nth-child(6){grid-area:1/2} i:nth-child(7){grid-area:3/2}
+  output { display:block; font-size:.94rem; min-height:3rem; padding-top:.9rem; font-variant-numeric:tabular-nums }
+  @media(max-width:820px) {
+    .trial { grid-template-columns:1fr; gap:1.25rem; padding:20px }
+    .experiment { width:min(440px,100%); margin:auto }
+    .trial p { font-size:.96rem; margin-top:.65rem; max-width:none }
+    .trial small { margin-top:.6rem }
+    .trial .result { min-height:4.5em }
+    .trial button { min-width:0 }
+  }
+  @media(max-width:420px) { .trial { margin-inline:calc(-1 * var(--gutter)); padding:var(--gutter) } }
+</style>

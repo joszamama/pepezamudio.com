@@ -1,16 +1,18 @@
 ---
 title: "Por qué me llaman Pepe"
-description: "En mis artículos aparezco como José Antonio Zamudio Amaya. Casi todo el mundo me conoce como Pepe. Esta es la historia del nombre."
+description: "Fuera de España me toca explicar de dónde salen las dos pes de Pepe si José no lleva ninguna."
 date: "2026-11-04"
 group: "blog"
 ---
 
-Me llamo José Antonio Zamudio Amaya. Ese es el nombre que aparece en mis artículos y en mi CV. Pero, si nos hemos conocido, seguramente me llames Pepe Zamudio.
+Me llamo José Antonio Zamudio Amaya. Así firmo los artículos. Ahora bien, si nos hemos conocido en un congreso y me he presentado como Pepe, te lo he puesto bastante complicado para encontrarlos.
 
-Fuera de España a veces tengo que explicarlo. José no lleva ninguna *p*, y mucho menos dos. En español, *Pepe* es una forma familiar de *José*. Los lingüistas la llaman [*hipocorístico*](https://www.fundeu.es/recomendacion/diminutivo-hipocoristico-acortamiento/): un nombre que usamos con cariño o confianza. Paco por Francisco es otro ejemplo.
+En España, si digo que me llamo José y en casa me llaman Pepe, lo raro sería que alguien me pidiera una explicación. Fuera de España sí que me la piden. Y, pensándolo bien, ¿de dónde salen las dos pes si José no lleva ninguna?
 
-Una explicación popular pasa por la historia católica de España. A San José se le describía en latín como *pater putativus*, el hombre considerado padre de Jesús. Las iniciales **P. P.**, leídas en voz alta en español, suenan como *Pepe*. Es una historia bonita y fácil de recordar.
+Pepe es a José lo que Paco a Francisco. A estas formas familiares y cariñosas de los nombres se las llama [*hipocorísticos*](https://www.fundeu.es/recomendacion/diminutivo-hipocoristico-acortamiento/).
 
-Quizá no sea toda la historia lingüística. Un [artículo del Instituto Cervantes](https://cvc.cervantes.es/el_rinconete/anteriores/diciembre_99/29121999_03.htm) recoge esa explicación, pero también menciona una posible vía a través del italiano *Giuseppe*. El origen es menos claro que el uso cotidiano del apodo. Me gusta contar la historia de las dos pes, sin darla por una certeza.
+La explicación que más me gusta contar tiene que ver con san José. En latín se usaba la expresión *pater putativus* para referirse a él como padre de Jesús. Si te quedas con las iniciales, **P. P.**, y las lees en voz alta, ya tienes las dos pes.
 
-Elegí **pepezamudio.com** porque Pepe es como me llama la gente. José Antonio sigue siendo el nombre que figura en los artículos. Si buscas cualquiera de los dos, espero que acabes encontrándome aquí.
+A mí me encantaría poder dejar aquí la historia. El problema es que el [Instituto Cervantes](https://cvc.cervantes.es/el_rinconete/anteriores/diciembre_99/29121999_03.htm) recoge también otra posible explicación, esta vez a través de *Giuseppe*, el equivalente de José en italiano. Sé cuál de las dos me hace más gracia contar. No sabría asegurarte cuál es la buena.
+
+En fin, si has llegado hasta aquí buscando un artículo de José Antonio Zamudio Amaya, [son estos](/es/research/). Y si lo que querías saber era cómo dirigirte a mí al escribirme un correo, con un «Hola, Pepe» me vale.

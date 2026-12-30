@@ -1,16 +1,18 @@
 ---
 title: "Why people call me Pepe"
-description: "My papers say José Antonio Zamudio Amaya. Most people know me as Pepe. Here is the story behind the name—and why I use it here."
+description: "My papers say José Antonio Zamudio Amaya. The address of this website starts with Pepe. Where did the two p’s come from?"
 date: "2026-11-04"
 group: "blog"
 ---
 
-My full name is José Antonio Zamudio Amaya. That is what you will see on my papers and my CV. If we have met, though, you probably know me as Pepe Zamudio.
+My name is José Antonio Zamudio Amaya. If you met me at a conference and I introduced myself as Pepe, I’ve made it unnecessarily difficult for you to find my papers.
 
-Outside Spain, this sometimes needs explaining. There is no *p* in José, let alone two. In Spanish, though, *Pepe* is a familiar name for *José*. It is what linguists call a [*hipocorístico*](https://www.fundeu.es/recomendacion/diminutivo-hipocoristico-acortamiento/): a name people use with affection or familiarity. Paco for Francisco is another one.
+It works the other way round, too. If you know me from a paper, how would you know that you can call me Pepe? There isn’t a single *p* in José.
 
-One popular explanation takes a detour through Spain's Catholic history. Saint Joseph—*San José*—was described in Latin as *pater putativus*, the man regarded as Jesus's father. The initials **P. P.**, read aloud in Spanish, sound like *Pepe*. It is a neat story, and it is easy to remember.
+In Spain, Pepe is a familiar form of José, much as Paco is a familiar form of Francisco. There’s even a word for names like these, [*hipocorístico*](https://www.fundeu.es/recomendacion/diminutivo-hipocoristico-acortamiento/).
 
-It may not be the whole linguistic story. An [Instituto Cervantes article](https://cvc.cervantes.es/el_rinconete/anteriores/diciembre_99/29121999_03.htm) recounts the *P. P.* explanation but also mentions a possible route through the Italian *Giuseppe*. The article calls the origin less clear than the nickname's everyday use. I like the story, but I would rather tell it as one explanation than pretend the question is settled.
+My favourite explanation for the two p’s involves Saint Joseph, *San José* in Spanish. The Latin expression *pater putativus* described Joseph as the man regarded as the father of Jesus. Take the initials, **P. P.**, and read them aloud in Spanish. Pe, pe.
 
-I chose **pepezamudio.com** because Pepe is what people call me. José Antonio is still the name on the papers. If you search for either, I hope you find the same person here.
+I wish I could end the story there. The [Instituto Cervantes](https://cvc.cervantes.es/el_rinconete/anteriores/diciembre_99/29121999_03.htm) also mentions a possible connection with *Giuseppe*, the Italian form of José. I can tell you which explanation I like telling people. I can’t tell you for sure which one gave me my name.
+
+Anyway, if you came here looking for a paper, [these are mine](/research/). If you’re wondering how to start an email to me, “Hi Pepe” is fine.

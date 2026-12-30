@@ -1,38 +1,51 @@
 // Public records only. Do not add private disclosure details here.
 export const publications = [
-  { year: '2027', venue: 'ICST · research paper', title: 'Language-Based Partition Testing', authors: 'José Antonio Zamudio Amaya, Lukas Krodinger, Gordon Fraser, Andreas Zeller', url: 'https://conf.researchr.org/details/icst-2027/icst-2027-research-papers/3/Language-Based-Partition-Testing', pdf: '/papers/language-based-partition-testing.pdf', pdfNote: 'Author manuscript · © 2027 IEEE', code: 'https://github.com/fandango-fuzzer/tablao', accepted: '2026-12-22', methods: ['grammars', 'partition'], kind: 'paper' },
-  { year: '2027', venue: 'ICST · research paper', title: 'FanCert: Fuzzing with Customized X.509 SSL Certificates', authors: 'Tim Scheckenbach, Valentin Huber, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://conf.researchr.org/details/icst-2027/icst-2027-research-papers/4/FanCert-Fuzzing-with-Customized-X-509-SSL-Certificates', accepted: '2026-12-22', methods: ['grammars'], kind: 'paper' },
-  { year: '2027', venue: 'ICSE · tutorial', title: 'From Prompts to Bugs: Hands-On Fuzzing with LLM-Generated Input Specifications', authors: 'José Antonio Zamudio Amaya, Norman Becker, Valentin Huber, Andreas Zeller', url: 'https://conf.researchr.org/track/icse-2027/icse-2027-tutorials-and-technical-briefings#from-prompts-to-bugs-hands-on-fuzzing-with-llm-generated-input-specifications', scheduled: true, methods: ['grammars'], kind: 'tutorial', format: 'tutorial' },
-  { year: '2026', venue: 'ASE · research paper', title: 'Feature-Focused Test Generation', authors: 'José Antonio Zamudio Amaya, Gaetano Sapia, Alexi Turcotte, David Benavides, Marcel Böhme, Andreas Zeller', url: 'https://doi.org/10.1145/3832783.3837479', pdf: '/papers/feature-focused-test-generation.pdf', pdfNote: 'Author copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars', 'variability'], kind: 'paper' },
-  { year: '2026', venue: 'FSE · tutorial', title: 'Generating Test Inputs and Interactions with the Fandango Fuzzer: How to Test Complex Systems Automatically and Exhaustively', authors: 'José Antonio Zamudio Amaya, Alexander Liggesmeyer, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1145/3803437.3804899', pdf: '/papers/fse-2026-fandango-tutorial.pdf', pdfNote: 'Author copy · CC BY 4.0; subtitle differs from the publication record', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['search', 'grammars'], kind: 'paper', format: 'tutorial' },
-  { year: '2026', venue: 'SSBSE · Hot off the Press', title: 'Search-Based Generation of Complex Inputs with Fandango', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1007/978-3-032-30699-9_15', pdf: '/papers/ssbse-2026-search-based-generation.pdf', pdfNote: 'Author manuscript', methods: ['search', 'grammars'], kind: 'paper' },
-  { year: '2026', venue: 'ICST · testing tools and data showcase', title: 'Constraint-Driven Fuzzing at Scale with Fandango', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Alexander Liggesmeyer, Valentin Huber, Andreas Zeller', url: 'https://doi.org/10.1109/ICST69053.2026.00033', pdf: '/papers/constraint-driven-fuzzing-at-scale.pdf', pdfNote: 'Author preprint · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://figshare.com/articles/preprint/Constraint-Driven_Fuzzing_at_Scale_with_FANDANGO/32315430', methods: ['search', 'grammars'], kind: 'paper' },
-  { year: '2025', venue: 'ISSTA · research paper', title: 'Fandango: Evolving Language-Based Testing', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1145/3728915', pdf: '/papers/fandango-evolving-language-based-testing.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['search', 'grammars'], kind: 'paper' },
-  { year: '2025', venue: 'ISSTA · tool demonstration', title: 'XAVIER: Grammar-Based Testing for XML Injection Attacks', authors: 'Paul Kalbitzer, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://doi.org/10.1145/3713081.3731736', pdf: '/papers/xavier-xml-injection-early-author-draft.pdf', pdfNote: 'Early author draft · earlier title; see DOI for published paper', methods: ['grammars'], kind: 'paper' },
-  { year: '2025', venue: 'FUZZING · workshop short paper', title: 'Personalized Fuzzing: A Case Study with the Fandango Fuzzer on a GNSS Module', authors: 'Stephan Neuhaus, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://doi.org/10.1145/3713081.3731722', pdf: '/papers/personalized-fuzzing-gnss.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars'], kind: 'paper' },
-  { year: '2025', venue: 'Mathematics and Computers in Simulation · journal article', title: 'Finding the Minimum k-Weighted Dominating Sets Using Heuristic Algorithms', authors: 'Eva Barrena, Sergio Bermudo, A. G. Hernández-Díaz, A. D. López-Sánchez, José A. Zamudio', url: 'https://doi.org/10.1016/j.matcom.2024.09.010', pdf: '/papers/minimum-k-weighted-dominating-sets.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['optimization'], kind: 'paper' },
-  { year: '2024', venue: 'ISSTA · doctoral symposium paper', title: 'Shaping Test Inputs in Grammar-Based Fuzzing', authors: 'José Antonio Zamudio Amaya', url: 'https://doi.org/10.1145/3650212.3685553', pdf: '/papers/shaping-test-inputs-grammar-based-fuzzing.pdf', pdfNote: 'Author-supplied copy', methods: ['grammars'], kind: 'paper' },
-  { year: '2023', venue: 'SPLC · conference paper', title: 'Analysis Operations on the Run: Feature Model Analysis in Constraint-Based Recommender Systems', authors: 'Sebastian Lubos, Alexander Felfernig, Viet-Man Le, Thi Ngoc Trang Tran, David Benavides, José Antonio Zamudio Amaya, Damian Garber', url: 'https://doi.org/10.1145/3579027.3608982', pdf: '/papers/feature-model-analysis-constraint-based-recommenders.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['variability'], kind: 'paper' },
-  { year: '2026', venue: 'arXiv · preprint', title: 'Leveraging API Documentation for Constraint-Aware Fuzzing', authors: 'Facundo Molina, José Antonio Zamudio Amaya, Alessandra Gorla, Andreas Zeller', url: 'https://arxiv.org/abs/2612.11345', pdf: '/papers/leveraging-api-documentation-constraint-aware-fuzzing.pdf', pdfNote: 'arXiv v1 · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars'], kind: 'preprint' },
-  { year: '2026', venue: 'arXiv · preprint', title: 'Language-Based Protocol Testing', authors: 'Alexander Liggesmeyer, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://arxiv.org/abs/2509.20308', pdf: '/papers/language-based-protocol-testing.pdf', pdfNote: 'arXiv v2 · CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', methods: ['grammars'], kind: 'preprint' },
-  { year: '2025', venue: 'arXiv · preprint', title: 'High-Performance Generation of Constrained Inputs', authors: 'Addison Crump, Alexi Turcotte, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://arxiv.org/abs/2511.05987', pdf: '/papers/high-performance-constrained-inputs.pdf', pdfNote: 'arXiv v3 · CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', methods: ['search', 'grammars'], kind: 'preprint' },
-  { year: '2026', venue: 'Project documentation · tutorial and reference', title: 'Fuzzing with Fandango', authors: 'José Antonio Zamudio Amaya, Valentin Huber, Alexander Liggesmeyer, Marius Smytzek, Andreas Zeller', url: 'https://fandango-fuzzer.github.io/', methods: ['search', 'grammars'], kind: 'guide' },
+  { year: '2027', venue: 'ICST', track: 'research paper', id: 'tablao', title: 'Language-Based Partition Testing', authors: 'José Antonio Zamudio Amaya, Lukas Krodinger, Gordon Fraser, Andreas Zeller', url: 'https://conf.researchr.org/details/icst-2027/icst-2027-research-papers/3/Language-Based-Partition-Testing', pdf: '/papers/language-based-partition-testing.pdf', pdfNote: 'Author manuscript · © 2027 IEEE', accepted: '2026-12-22', methods: ['grammars', 'partition'], kind: 'paper' },
+  { year: '2027', venue: 'ICST', track: 'research paper', id: 'fancert', title: 'FanCert: Fuzzing with Customized X.509 SSL Certificates', authors: 'Tim Scheckenbach, Valentin Huber, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://conf.researchr.org/details/icst-2027/icst-2027-research-papers/4/FanCert-Fuzzing-with-Customized-X-509-SSL-Certificates', accepted: '2026-12-22', methods: ['grammars'], kind: 'paper' },
+  { year: '2027', venue: 'ICSE', track: 'tutorial', title: 'From Prompts to Bugs: Hands-On Fuzzing with LLM-Generated Input Specifications', authors: 'José Antonio Zamudio Amaya, Norman Becker, Valentin Huber, Andreas Zeller', url: 'https://conf.researchr.org/track/icse-2027/icse-2027-tutorials-and-technical-briefings#from-prompts-to-bugs-hands-on-fuzzing-with-llm-generated-input-specifications', scheduled: true, methods: ['grammars'], kind: 'tutorial', format: 'tutorial' },
+  { year: '2026', venue: 'ASE', track: 'research paper', id: 'compas', title: 'Feature-Focused Test Generation', authors: 'José Antonio Zamudio Amaya, Gaetano Sapia, Alexi Turcotte, David Benavides, Marcel Böhme, Andreas Zeller', url: 'https://doi.org/10.1145/3832783.3837479', pdf: '/papers/feature-focused-test-generation.pdf', pdfNote: 'Author copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars', 'variability'], kind: 'paper' },
+  { year: '2026', venue: 'FSE', track: 'tutorial', id: 'fse-tutorial', title: 'Generating Test Inputs and Interactions with the Fandango Fuzzer: How to Test Complex Systems Automatically and Exhaustively', authors: 'José Antonio Zamudio Amaya, Alexander Liggesmeyer, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1145/3803437.3804899', pdf: '/papers/fse-2026-fandango-tutorial.pdf', pdfNote: 'Author copy · CC BY 4.0; subtitle differs from the publication record', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['search', 'grammars'], kind: 'paper', format: 'tutorial' },
+  { year: '2026', venue: 'SSBSE', track: 'Hot off the Press', title: 'Search-Based Generation of Complex Inputs with Fandango', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1007/978-3-032-30699-9_15', pdf: '/papers/ssbse-2026-search-based-generation.pdf', pdfNote: 'Author manuscript', methods: ['search', 'grammars'], kind: 'paper' },
+  { year: '2026', venue: 'ICST', track: 'testing tools and data showcase', title: 'Constraint-Driven Fuzzing at Scale with Fandango', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Alexander Liggesmeyer, Valentin Huber, Andreas Zeller', url: 'https://doi.org/10.1109/ICST69053.2026.00033', pdf: '/papers/constraint-driven-fuzzing-at-scale.pdf', pdfNote: 'Author preprint · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://figshare.com/articles/preprint/Constraint-Driven_Fuzzing_at_Scale_with_FANDANGO/32315430', methods: ['search', 'grammars'], kind: 'paper' },
+  { year: '2025', venue: 'ISSTA', track: 'research paper', id: 'fandango', title: 'Fandango: Evolving Language-Based Testing', authors: 'José Antonio Zamudio Amaya, Marius Smytzek, Andreas Zeller', url: 'https://doi.org/10.1145/3728915', pdf: '/papers/fandango-evolving-language-based-testing.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['search', 'grammars'], kind: 'paper' },
+  { year: '2025', venue: 'ISSTA', track: 'tool demonstration', id: 'xavier', title: 'XAVIER: Grammar-Based Testing for XML Injection Attacks', authors: 'Paul Kalbitzer, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://doi.org/10.1145/3713081.3731736', pdf: '/papers/xavier-xml-injection.pdf', pdfNote: 'Author copy', methods: ['grammars'], kind: 'paper' },
+  { year: '2025', venue: 'FUZZING', track: 'workshop short paper', title: 'Personalized Fuzzing: A Case Study with the Fandango Fuzzer on a GNSS Module', authors: 'Stephan Neuhaus, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://doi.org/10.1145/3713081.3731722', pdf: '/papers/personalized-fuzzing-gnss.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars'], kind: 'paper' },
+  { year: '2025', venue: 'Mathematics and Computers in Simulation', track: 'journal article', id: 'matcom',
+    authorship: {
+      en: 'Authors listed alphabetically. As lead author, I designed and implemented the algorithm.',
+      es: 'Autores por orden alfabético. Como autor principal, diseñé e implementé el algoritmo.',
+    },
+    title: 'Finding the Minimum k-Weighted Dominating Sets Using Heuristic Algorithms', authors: 'Eva Barrena, Sergio Bermudo, A. G. Hernández-Díaz, A. D. López-Sánchez, José A. Zamudio', url: 'https://doi.org/10.1016/j.matcom.2024.09.010', pdf: '/papers/minimum-k-weighted-dominating-sets.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['optimization'], kind: 'paper' },
+  { year: '2024', venue: 'ISSTA', track: 'doctoral symposium paper', id: 'unifuzz', title: 'Shaping Test Inputs in Grammar-Based Fuzzing', authors: 'José Antonio Zamudio Amaya', url: 'https://doi.org/10.1145/3650212.3685553', pdf: '/papers/shaping-test-inputs-grammar-based-fuzzing.pdf', pdfNote: 'Author-supplied copy', methods: ['grammars'], kind: 'paper' },
+  { year: '2023', venue: 'SPLC', track: 'short research paper', title: 'Analysis Operations on the Run: Feature Model Analysis in Constraint-Based Recommender Systems', authors: 'Sebastian Lubos, Alexander Felfernig, Viet-Man Le, Thi Ngoc Trang Tran, David Benavides, José Antonio Zamudio Amaya, Damian Garber', url: 'https://doi.org/10.1145/3579027.3608982', pdf: '/papers/feature-model-analysis-constraint-based-recommenders.pdf', pdfNote: 'Published copy · CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['variability'], kind: 'paper' },
+  { year: '2026', venue: 'arXiv', track: 'preprint', id: 'dogfuzz', version: 1, versionDate: '2026-12-07', title: 'Leveraging API Documentation for Constraint-Aware Fuzzing', authors: 'Facundo Molina, José Antonio Zamudio Amaya, Alessandra Gorla, Andreas Zeller', url: 'https://arxiv.org/abs/2612.11345', pdf: '/papers/leveraging-api-documentation-constraint-aware-fuzzing.pdf', pdfNote: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', methods: ['grammars'], kind: 'preprint' },
+  { year: '2026', venue: 'arXiv', track: 'preprint', id: 'protocols', version: 2, versionDate: '2026-02-26', title: 'Language-Based Protocol Testing', authors: 'Alexander Liggesmeyer, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://arxiv.org/abs/2509.20308', pdf: '/papers/language-based-protocol-testing.pdf', pdfNote: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', methods: ['grammars'], kind: 'preprint' },
+  { year: '2025', venue: 'arXiv', track: 'preprint', id: 'fandango-rs', version: 3, versionDate: '2026-07-23', title: 'High-Performance Generation of Constrained Inputs', authors: 'Addison Crump, Alexi Turcotte, José Antonio Zamudio Amaya, Andreas Zeller', url: 'https://arxiv.org/abs/2511.05987', pdf: '/papers/high-performance-constrained-inputs.pdf', pdfNote: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', methods: ['search', 'grammars'], kind: 'preprint' },
+  { year: '2026', venue: 'Project documentation', track: 'tutorial and reference', title: 'Fuzzing with Fandango', authors: 'José Antonio Zamudio Amaya, Valentin Huber, Alexander Liggesmeyer, Marius Smytzek, Andreas Zeller', url: 'https://fandango-fuzzer.github.io/', methods: ['search', 'grammars'], kind: 'guide' },
 ];
 
 export const projects = [
-  { number: '01', title: 'Fandango', kind: 'Language-based fuzzing', description: 'A test generator that combines grammars with Python constraints and evolutionary search.', url: 'https://github.com/fandango-fuzzer/fandango', story: 'https://doi.org/10.1145/3728915', label: 'Open-source tool' },
-  { number: '02', title: 'Compás', kind: 'Feature-focused testing', description: 'A prototype for narrowing a grammar to the features a tester wants to exercise.', url: 'https://github.com/fandango-fuzzer/compas', story: 'https://doi.org/10.1145/3832783.3837479', label: 'Open-source tool' },
-  { number: '03', title: 'Fanbase', kind: 'Reusable input specifications', description: 'A public collection of Fandango specifications for file formats, with a CLI for finding and installing them.', url: 'https://github.com/fandango-fuzzer/fanbase', label: 'Open-source tool' },
-  { number: '04', title: 'Tablao', kind: 'Language-based partition testing', description: 'Tablao reads a Fandango specification, identifies different classes of valid inputs and generates tests from each class in turn. Across eight formats it covered 59.8% more parser branches on average than the stronger baseline at the same valid-input budget.', url: 'https://github.com/fandango-fuzzer/tablao', story: '/papers/language-based-partition-testing.pdf', label: 'Open-source tool' },
-  { number: '05', title: 'Parsarium', kind: 'Parser testbed', description: 'A testbed of 1,163 parser packages across 16 formats and eight languages, each with a pinned Docker harness ready to run, compare, and fuzz.', url: 'https://pypi.org/project/parsarium/', package: true, label: 'Testbed · work in progress' },
+  { id: 'fandango', title: 'Fandango', what: 'I created Fandango to generate complex files and messages from a description of their structure and the constraints they have to satisfy.', whatEs: 'Creé Fandango para generar archivos y mensajes complejos a partir de una descripción de su estructura y de las condiciones que deben cumplir.', kind: 'Language-based fuzzing', description: 'Describe a file format or a conversation in a grammar and add constraints in Python. Fandango uses evolutionary search to generate examples that follow those rules.', url: 'https://github.com/fandango-fuzzer/fandango', paperId: 'fandango', label: 'Open-source tool' },
+  { id: 'compas', title: 'Compás', what: 'Compás lets you choose which feature to test. If you choose transparency, for instance, the generator can produce thousands of different images that all have transparent backgrounds.', whatEs: 'Con Compás puedes elegir qué quieres probar. Si eliges la transparencia, por ejemplo, el generador seguirá creando imágenes distintas, todas con fondo transparente.', kind: 'Feature-focused testing', description: 'If you change the code that plays animated PNGs, you need files with animation. Compás narrows the grammar so each generated file contains the feature you choose.', url: 'https://github.com/fandango-fuzzer/compas', paperId: 'compas', label: 'Open-source tool' },
+  { id: 'fanbase', title: 'Fanbase', what: 'I built Fanbase so that people can share the exact rules they tested with. Each specification has a version that another team can reuse and cite.', whatEs: 'Creé Fanbase para que otros equipos puedan repetir nuestras pruebas. Permite publicar, citar y recuperar la versión exacta de cada especificación.', kind: 'Reusable input specifications', description: 'A public collection of Fandango specifications for file formats, with a CLI for finding and installing them.', url: 'https://github.com/fandango-fuzzer/fanbase', label: 'Open-source tool' },
+  { id: 'tablao', title: 'Tablao', what: 'A large test suite can miss an entire category of inputs. Tablao identifies categories in a specification and generates examples from each in turn.', whatEs: 'Tablao averigua qué combinaciones de opciones admite un formato y genera un ejemplo de cada tipo antes de repetir.', kind: 'Language-based partition testing', description: 'Tablao reads a Fandango specification, identifies different classes of valid inputs and generates tests from each class in turn. Across eight formats it covered 59.8% more parser branches on average than the stronger baseline at the same valid-input budget.', url: 'https://github.com/fandango-fuzzer/tablao', paperId: 'tablao', label: 'Open-source tool' },
+  { id: 'parsarium', hidden:true, title: 'Parsarium', kind: 'Parser testbed', description: 'A testbed of 1,163 parser packages across 16 formats and eight languages, each with a pinned Docker harness ready to run, compare, and fuzz.', url: 'https://pypi.org/project/parsarium/', package: true, label: 'Testbed · work in progress' },
 ];
+
+// Cross-link the corresponding paper and repository without duplicating either URL.
+export const paperForProject = id => {
+  const paperId = projects.find(project => project.id === id)?.paperId;
+  return paperId && publications.find(paper => paper.id === paperId);
+};
+export const projectForPaper = id => id && projects.find(project => !project.hidden && project.paperId === id);
+
 
 export const contributions = [
   { date: '2026', repo: 'mmalecot/file-format', category: 'bug', title: 'Distinguish plain text from pcapng', detail: 'Merged PR #97 · text starting with LF CR CR LF is no longer misidentified', url: 'https://github.com/mmalecot/file-format/pull/97', issueUrl: 'https://github.com/mmalecot/file-format/issues/96' },
   { date: '2026', repo: 'mmalecot/file-format', category: 'bug', title: 'Recognise UTF-16 XML files', detail: 'Merged PR #99 · identifies XML instead of reporting generic binary data', url: 'https://github.com/mmalecot/file-format/pull/99', issueUrl: 'https://github.com/mmalecot/file-format/issues/98' },
   { date: '2026', repo: 'flamapy/flamapy_fw', category: 'bug', title: 'Keep the SAT dependency out of the core framework', detail: 'Maintainers confirmed the fix on 23 December. Only the SAT extension requires python-sat.', url: 'https://github.com/flamapy/flamapy_fw/issues/105#issuecomment-7973175391', issueUrl: 'https://github.com/flamapy/flamapy_fw/issues/105', maintainerFix: true },
   { date: '2026', repo: 'Universal-Variability-Language/java-fm-metamodel', category: 'bug', title: 'Parse floor, ceil and len over attributes in constraints', detail: 'Fixed by the maintainers after my report (PR #43, not released yet) · such constraints parse and evaluate instead of throwing EmptyStackException', url: 'https://github.com/Universal-Variability-Language/java-fm-metamodel/pull/43', issueUrl: 'https://github.com/Universal-Variability-Language/java-fm-metamodel/issues/37', maintainerFix: true },
-  { date: '2026', repo: 'opencv/opencv', category: 'bug', title: 'Decode 16-bit BI_BITFIELDS BMPs with V4 or V5 headers', detail: 'Merged PR #31108 (4.x) and PR #31670 (5.x) · such images decode instead of returning an empty image', url: 'https://github.com/opencv/opencv/pull/31108', issueUrl: 'https://github.com/opencv/opencv/issues/31107' },
+  { date: '2026', repo: 'opencv/opencv', category: 'bug', title: 'Decode 16-bit BI_BITFIELDS BMPs with V4 or V5 headers', detail: 'Both patches were merged. The images now decode instead of returning an empty result', url: 'https://github.com/opencv/opencv/pull/31108', branch:'4.x', otherBranches:[{branch:'5.x',url:'https://github.com/opencv/opencv/pull/31670'}], issueUrl: 'https://github.com/opencv/opencv/issues/31107' },
   { date: '2026', repo: 'buger/jsonparser', category: 'bug', title: 'Report numbers outside the float64 range as out of range, not malformed', detail: 'Merged PR #297, released in v1.7.0 · the new ParseFloatWithRangeError and GetFloatWithRangeError tell such numbers apart from malformed ones', url: 'https://github.com/buger/jsonparser/pull/297', issueUrl: 'https://github.com/buger/jsonparser/issues/296' },
   { date: '2026', repo: 'youpy/go-wav', category: 'bug', title: 'Stop reading the pad byte after an odd-sized data chunk as a sample', detail: 'Merged PR #19 (not released yet) · with the go-riff fix, the pad byte is no longer decoded as an extra sample, and the writer adds it', url: 'https://github.com/youpy/go-wav/pull/19', issueUrl: 'https://github.com/youpy/go-wav/issues/16' },
   { date: '2026', repo: 'golang/go', category: 'bug', title: 'Decode 24- and 32-bit BMPs that carry a colour table in x/image/bmp', detail: 'Fixed after my report (CL 865945), released in x/image v0.49.0 · such images decode instead of being rejected as unsupported', url: 'https://go.dev/cl/865945', issueUrl: 'https://github.com/golang/go/issues/83312', maintainerFix: true },
@@ -77,7 +90,7 @@ export const contributions = [
   { date: '2026', repo: 'Universal-Variability-Language/uvl-parser', category: 'bug', title: 'Accept trailing spaces at the end of UVL files', detail: 'Merged PR #82 · aligns Java and JavaScript with Python at EOF', url: 'https://github.com/Universal-Variability-Language/uvl-parser/pull/82', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/78' },
   { date: '2026', repo: 'Universal-Variability-Language/uvl-parser', category: 'bug', title: 'Parse features after inline block comments', detail: 'Merged PR #83 · preserves Python indentation when code follows a block comment', url: 'https://github.com/Universal-Variability-Language/uvl-parser/pull/83', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/79' },
   { date: '2026', repo: 'Universal-Variability-Language/uvl-parser', category: 'bug', title: 'Parse group children after comment-only lines', detail: 'Merged PR #84 · fixes JavaScript indentation after a full-line comment', url: 'https://github.com/Universal-Variability-Language/uvl-parser/pull/84', issueUrl: 'https://github.com/Universal-Variability-Language/uvl-parser/issues/80' },
-  { date: '2026', repo: 'tensorflow/tensorflow', category: 'bug', title: 'Fix int16 overflow in GatherNd', detail: 'Merged PR #129560 · rejects index counts that overflow the kernel type', url: 'https://github.com/tensorflow/tensorflow/pull/129560' },
+  { date: '2026', repo: 'tensorflow/tensorflow', category: 'bug', title: 'Fixed a 16-bit integer overflow in GatherNd.', detail: 'Merged PR #129560 · rejects index counts that overflow the kernel type', url: 'https://github.com/tensorflow/tensorflow/pull/129560' },
   { date: '2026', repo: 'EsotericSoftware/kryo', category: 'security', title: 'Guard deserialization against unbounded allocation', detail: 'Merged PR #1284 · validates declared sizes before allocating', url: 'https://github.com/EsotericSoftware/kryo/pull/1284' },
   { date: '2026', repo: 'J-F-Liu/lopdf', category: 'security', title: 'Bound PDF array and dictionary nesting', detail: 'Merged PR #503 · fixes the parser stack overflow in RUSTSEC-2026-0187', url: 'https://github.com/J-F-Liu/lopdf/pull/503' },
   { date: '2026', repo: 'py-pdf/pypdf', category: 'bug', title: 'Fix xref recovery on malformed PDFs', detail: 'Merged PR #3841 · prevents an UnboundLocalError during recovery', url: 'https://github.com/py-pdf/pypdf/pull/3841' },
@@ -170,7 +183,9 @@ export const impactProjects = {
   'EsotericSoftware/kryo': { name: 'Kryo', url: 'https://github.com/EsotericSoftware/kryo', languages: ['Java'], repos: ['EsotericSoftware/kryo'] },
   'J-F-Liu/lopdf': { name: 'lopdf', url: 'https://github.com/J-F-Liu/lopdf', languages: ['Rust'], repos: ['J-F-Liu/lopdf'] },
   'py-pdf/pypdf': { name: 'pypdf', url: 'https://github.com/py-pdf/pypdf', languages: ['Python'], repos: ['py-pdf/pypdf'] },
-  'flamapy': { name: 'FlamaPy', url: 'https://github.com/flamapy', languages: ['Python'], repos: ['flamapy/flamapy_fw', 'flamapy/z3_metamodel', 'flamapy/flamapy', 'flamapy/fm_metamodel', 'flamapy/bdd_metamodel'] },
+  'flamapy': { name: 'FlamaPy', url: 'https://github.com/flamapy',
+    related: [{ en: 'Fandango in FlamaPy', es: 'Fandango en FlamaPy', href: 'https://github.com/flamapy/flamapy/pull/6' }],
+    languages: ['Python'], repos: ['flamapy/flamapy_fw', 'flamapy/z3_metamodel', 'flamapy/flamapy', 'flamapy/fm_metamodel', 'flamapy/bdd_metamodel'] },
   'Universal-Variability-Language/uvl-parser': { name: 'UVL parser', url: 'https://github.com/Universal-Variability-Language/uvl-parser', languages: ['Java', 'JavaScript', 'Python'], repos: ['Universal-Variability-Language/uvl-parser'] },
   'Universal-Variability-Language/uvl-lsp': { name: 'UVLS (UVL language server)', url: 'https://github.com/Universal-Variability-Language/uvl-lsp', languages: ['Rust'], repos: ['Universal-Variability-Language/uvl-lsp'] },
   'Universal-Variability-Language/java-fm-metamodel': { name: 'de.vill (UVL Java library)', url: 'https://github.com/Universal-Variability-Language/java-fm-metamodel', languages: ['Java'], repos: ['Universal-Variability-Language/java-fm-metamodel'] },
@@ -384,22 +399,11 @@ export const externalRepositoryReach = {
   },
 };
 
-export const honors = [
-  { year: '2026', title: 'Google PhD Fellowship', distinction: 'Software Engineering and Programming Languages', institution: 'Google Research', detail: 'Awarded for my research on testing complex software.', source: 'https://research.google/programs-and-events/phd-fellowship/recipients/' },
-  { year: '2023', title: 'Master’s Thesis Honors Distinction', distinction: 'Best', institution: 'University of Seville', detail: 'Read the XatkitSPL paper in the SISTEDES library.', source: 'https://hdl.handle.net/11705/JISBD/2023/9205' },
-  { year: '2022', title: 'Bachelor’s Thesis Honors Distinction', distinction: 'Top 5%', institution: 'University of Seville', detail: 'Read the WebSPL paper in the SISTEDES library.', source: 'https://hdl.handle.net/11705/JISBD/2022/2185' },
-];
-
-// Press, clustered by story. Each group is one event; `items` are the outlets that covered it,
-// rendered as chips that link to the article. `kicker`/`title` (English) and `kickerEs`/`titleEs`
-// (Spanish) label the group per language. Per item, `title`/`titleEs` is the article's own
-// headline in each language (used as the link tooltip): the original is kept verbatim and the
-// other language is an idiomatic translation. `lang` is the piece's original language.
+// Group press by story. Keep outlets in editorial order. All outlets are visible.
+// Each article keeps its original language and its headline in both languages.
 export const pressGroups = [
   {
-    date: '2026', kicker: 'Google PhD Fellowship', kickerEs: 'Beca de Google',
-    title: 'My Google PhD Fellowship across the Seville and Andalusia press',
-    titleEs: 'Mi Google PhD Fellowship en la prensa de Sevilla y Andalucía',
+    date: '2026', title: 'Google PhD Fellowship', titleEs: 'Google PhD Fellowship',
     items: [
       { outlet: 'Diario de Sevilla', lang: 'es',
         title: "José Antonio Zamudio, the Sevillian who wins one of Google's most prestigious PhD fellowships in computer science",
@@ -452,9 +456,7 @@ export const pressGroups = [
     ],
   },
   {
-    date: '2025', kicker: 'Fandango release', kickerEs: 'Lanzamiento de Fandango',
-    title: 'Coverage of the open-source release of Fandango',
-    titleEs: 'Cobertura del lanzamiento de código abierto de Fandango',
+    date: '2025', title: 'Open-source release of Fandango', titleEs: 'Lanzamiento de Fandango como software libre',
     items: [
       { outlet: 'CISPA', lang: 'en',
         title: 'Survival of the fuzziest: Open-source fuzzer uses evolutionary algorithm to produce customized test inputs',
@@ -468,7 +470,29 @@ export const pressGroups = [
   },
 ];
 
-export const researchFunding = { amount: '$70k', currency: 'USD' };
+// One entry per distinction or grant. Only funded entries need an amount and period.
+export const honorsAndFunding = [
+  {
+    year:'2023', funder:'University of Seville', funderEs:'Universidad de Sevilla',
+    name:'Master’s thesis honors', nameEs:'Matrícula de honor en el trabajo de fin de máster',
+    en:'My thesis on generating chatbots with XatkitSPL was the only one in my graduating class to receive this distinction.',
+    es:'Mi trabajo sobre la generación de chatbots con XatkitSPL fue el único de mi promoción que recibió esta distinción.',
+  },
+  {
+    year:'2022', funder:'University of Seville', funderEs:'Universidad de Sevilla',
+    name:'Bachelor’s thesis honors', nameEs:'Matrícula de honor en el trabajo de fin de grado',
+    en:'My thesis on generating websites with WebSPL received the highest distinction and ranked in the top 5% in the department.',
+    es:'Mi trabajo sobre la generación de sitios web con WebSPL recibió matrícula de honor y quedó entre el 5 % de los trabajos mejor valorados del departamento.',
+  },
+  {
+    year: '2026', funder: 'Google Research', name: 'Google PhD Fellowship',
+    link: { en:'Google announcement', es:'Anuncio de Google' },
+    url: 'https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/',
+    amount: 70000, currency: 'USD', period: 'per year for two years.', periodEs: 'al año durante dos años.',
+    en: 'Google supports my work on specification-based software testing through its fellowship in Software Engineering and Programming Languages.',
+    es: 'La beca de Google en ingeniería del software y lenguajes de programación financia mi investigación sobre generación de pruebas a partir de especificaciones.',
+  },
+];
 
 // Dated public snapshots. Stars cover all public non-fork repositories in both accounts.
 // Downloads count PyPI, GitHub Packages, and release-asset events, not unique users.
@@ -476,6 +500,7 @@ export const softwareReach = {
   checked: '29 December 2026',
   checkedEs: '29 de diciembre de 2026',
   repositoryCount: 40,
+  fandangoRepositoryCount: 13,
   citations: 82,
   citations2026: 61,
   mergedPRs: 595,
@@ -483,15 +508,15 @@ export const softwareReach = {
   externalPRs2026: 38,
   stars: [
     { name: 'My GitHub account', nameEs: 'Mi cuenta de GitHub', count: 6, url: 'https://github.com/joszamama?tab=repositories' },
-    { name: 'My Fandango project repositories', nameEs: 'Mis repositorios del proyecto Fandango', count: 185, url: 'https://github.com/orgs/fandango-fuzzer/repositories' },
+    { name: 'Fandango organization', nameEs: 'Organización de Fandango', count: 185, url: 'https://github.com/orgs/fandango-fuzzer/repositories' },
   ],
   downloads: [
-    { name: 'Fandango · PyPI', count: 231681, url: 'https://pepy.tech/projects/fandango-fuzzer' },
-    { name: 'Fanbase · PyPI', count: 15517, url: 'https://pepy.tech/projects/fanbase' },
-    { name: 'Parsarium · PyPI', count: 1749, url: 'https://pepy.tech/projects/parsarium' },
-    { name: 'Fanbase · GitHub release assets', nameEs: 'Fanbase · archivos de publicación en GitHub', count: 53, url: 'https://github.com/fandango-fuzzer/fanbase/releases' },
-    { name: 'Fanbase CLI · GitHub release assets', nameEs: 'Fanbase CLI · archivos de publicación en GitHub', count: 10, url: 'https://github.com/fandango-fuzzer/fanbase-cli/releases' },
-    { name: 'Fanbase coverage image · GitHub Packages', nameEs: 'Imagen de cobertura de Fanbase · GitHub Packages', count: 71, url: 'https://github.com/orgs/fandango-fuzzer/packages/container/package/fanbase-coverage' },
+    { project: 'fandango', name: 'Fandango · PyPI', count: 231681, url: 'https://pepy.tech/projects/fandango-fuzzer' },
+    { project: 'fanbase', name: 'Fanbase · PyPI', count: 15517, url: 'https://pepy.tech/projects/fanbase' },
+    { project: 'parsarium', name: 'Parsarium · PyPI', count: 1749, url: 'https://pepy.tech/projects/parsarium' },
+    { project: 'fanbase', name: 'Fanbase · GitHub releases', nameEs: 'Fanbase · versiones en GitHub', count: 53, url: 'https://github.com/fandango-fuzzer/fanbase/releases' },
+    { project: 'fanbase', name: 'Fanbase CLI · GitHub releases', nameEs: 'Fanbase CLI · versiones en GitHub', count: 10, url: 'https://github.com/fandango-fuzzer/fanbase-cli/releases' },
+    { project: 'fanbase', name: 'Fanbase coverage image · GitHub Packages', nameEs: 'Imagen de cobertura de Fanbase · GitHub Packages', count: 71, url: 'https://github.com/orgs/fandango-fuzzer/packages/container/package/fanbase-coverage' },
   ],
 };
 

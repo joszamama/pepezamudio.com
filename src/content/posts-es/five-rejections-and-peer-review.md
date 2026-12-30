@@ -1,24 +1,26 @@
 ---
-title: "Cinco rechazos y lo que espero de la revisión por pares"
-description: "Una continuación de mi publicación sobre ICSE: revisiones contradictorias, réplicas y lo que un autor puede saber de la decisión de un comité de programa."
+title: "Cinco rechazos y una pregunta para el comité"
+description: "Si dos revisores discrepan sobre un experimento, me gustaría saber si tengo que explicarlo mejor o volver a hacerlo."
 date: "2026-11-04"
 group: "blog"
 ---
 
-En octubre [escribí en LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7518538952447008769/) después de recibir el rechazo de cinco artículos enviados a ICSE. Estaban en distintas fases: algunos eran nuevos; otro ya se había utilizado fuera de la universidad. Me decepcionó el resultado, claro, pero el número de rechazos no era toda la historia. Lo que más me inquietó fue lo difícil que resultaba entender las decisiones a partir de las revisiones recibidas.
+En octubre me rechazaron los cinco artículos que había enviado a ICSE. Cuando se me pasó el disgusto inicial, me senté a ver qué teníamos que cambiar mis coautores y yo antes de mandarlos a otro congreso.
 
-En varios artículos, los revisores tiraban en direcciones opuestas. Algún rechazo leve parecía pedir solo pequeñas aclaraciones. Alguna aceptación firme apenas explicaba su entusiasmo. Otras revisiones señalaban problemas serios que sí podíamos abordar. En conjunto, no siempre quedaba claro qué había considerado decisivo el comité.
+En varios de los artículos te habría podido decir perfectamente en qué discrepaban los revisores. Lo que no te habría sabido decir es quién había convencido a quién.
 
-Tengo que ser prudente. No estuve en esas deliberaciones. No puedo deducir la calidad de una discusión privada a partir de las revisiones, y cinco rechazos no demuestran que el proceso estuviera roto. Parte de las críticas mejorará los artículos. Lo que sí puedo decir es que, desde el lado del autor, algunos comentarios hacían difícil aprender del resultado.
+Imagínate que dos revisores no se ponen de acuerdo sobre un experimento. Uno considera que nos hemos equivocado al elegir la herramienta con la que comparamos la nuestra. Al otro le parece una elección perfectamente razonable. En la réplica explicamos por qué la elegimos. Unas semanas después nos rechazan el artículo.
 
-## ¿Para qué sirve una réplica?
+¿Qué hago yo el lunes?
 
-La conversación pública me ayudó a afinar esa pregunta. Una persona señaló que un rechazo leve puede ser una postura verdaderamente abierta: el revisor puede cambiar de opinión tras leer la réplica o las demás revisiones. Estoy de acuerdo. Una recomendación no es un voto final y no cabe esperar que una réplica borre todas las dudas.
+Si el comité le ha dado la razón al primero, me toca poner en marcha otra herramienta y repetir el experimento. Si con nuestra respuesta ha quedado resuelta la duda, igual me basta con añadir un párrafo al artículo. Sin saberlo, puedo perder un mes repitiendo un experimento que el propio comité ya había dado por bueno.
 
-Aun así, los autores dedicamos tiempo a responder preguntas concretas en ese periodo. Ayuda que la decisión posterior explique si esas respuestas cambiaron algo y qué preocupación pesó más al final. «Los revisores no estaban de acuerdo» da contexto; «esta es la razón por la que el comité resolvió el desacuerdo así» es información con la que un autor puede trabajar.
+Me quedé pensando en un comentario que me hicieron en [la publicación original](https://www.linkedin.com/feed/update/urn:li:activity:7518538952447008769/). Un revisor que en principio se inclina por rechazar el artículo puede estar esperando a ver qué le contestan los autores. También puede cambiar de opinión al leer las otras revisiones. A mí me gustaría enterarme cuando eso ocurre. De lo contrario, al rehacer el artículo sigo intentando resolverle al revisor una duda que igual ya no tiene.
 
-En la publicación inicial también me pregunté si una avalancha de artículos de baja calidad generados con IA podría estar sobrecargando a los revisores. Es una preocupación, no una explicación que pueda demostrar para estas decisiones. La capacidad de revisión y el volumen de envíos merecen atención, pero no sé qué pasó con la carga de trabajo de ningún revisor concreto.
+En octubre también me preguntaba si la cantidad de artículos de poca calidad generados con IA estaría desbordando a los revisores. No tengo ni idea de cuántos artículos les tocó leer a los nuestros. Lo que sí sé es la cantidad de información que se pierde entre la discusión y el correo que recibimos los autores.
 
-Ahora toca revisar los artículos. Tomaré en serio las críticas sólidas y volveré a enviar el trabajo donde se pueda evaluar de nuevo. También espero que sigamos preguntándonos cómo hacer las revisiones más comprensibles para quienes hacemos ese trabajo. Un rechazo puede ser útil; debería permitir al autor saber qué hacer después.
+A mí me habría venido estupendamente leer un par de frases como estas.
 
-Este artículo amplía mi [publicación de LinkedIn y la conversación pública posterior](https://www.linkedin.com/feed/update/urn:li:activity:7518538952447008769/), de octubre de 2026.
+*Vuestra respuesta nos ha convencido de que la comparación era justa. Lo que seguimos sin tener claro es si obtendríais el mismo resultado con programas de otra familia.*
+
+Me habrían rechazado los cinco artículos igualmente. Pero al menos sabría qué experimento tengo que hacer el lunes.

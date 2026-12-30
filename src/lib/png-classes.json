@@ -1,0 +1,17 @@
+[
+  { "color":"G", "depth":16, "counts":[5,2] },
+  { "color":"G", "depth":8,  "counts":[6,3] },
+  { "color":"G", "depth":4,  "counts":[6,1] },
+  { "color":"G", "depth":2,  "counts":[3,0] },
+  { "color":"G", "depth":1,  "counts":[1,1] },
+  { "color":"RGB", "depth":16, "counts":[4,2] },
+  { "color":"RGB", "depth":8, "counts":[7,5] },
+  { "color":"P", "depth":8, "counts":[4,1] },
+  { "color":"P", "depth":4, "counts":[2,0] },
+  { "color":"P", "depth":2, "counts":[2,0] },
+  { "color":"P", "depth":1, "counts":[1,0] },
+  { "color":"GA", "depth":16, "counts":[7,3] },
+  { "color":"GA", "depth":8, "counts":[5,6] },
+  { "color":"RGBA", "depth":16, "counts":[2,1] },
+  { "color":"RGBA", "depth":8, "counts":[7,3] }
+]

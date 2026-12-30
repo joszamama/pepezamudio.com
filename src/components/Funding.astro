@@ -1,0 +1,28 @@
+---
+import ResourceLinks from './ResourceLinks.astro';
+import { honorsAndFunding } from '../lib/data.js';
+const {locale} = Astro.props;
+const es=locale==='es';
+const amount = grant => new Intl.NumberFormat(es?'es-ES':'en-US', {style:'currency',currency:grant.currency,currencyDisplay:'code',maximumFractionDigits:0}).format(grant.amount);
+const entries = [...honorsAndFunding].sort((a,b)=>Number(b.year)-Number(a.year));
+---
+<section class="wrap page-section funding" id="funding" aria-labelledby="awards">
+  <h2 id="awards">{es?'Distinciones y financiación':'Honors and funding'}</h2>
+  {entries.map(grant=>
+    <article class="record entry-grid">
+      <div class="record-side">{grant.year}<br/>{es && grant.funderEs || grant.funder}</div>
+      <div>
+        <h3>{es && grant.nameEs || grant.name}</h3>
+        <p>{grant[locale]}</p>
+        {grant.amount && <p><strong>{amount(grant)}</strong> {es?grant.periodEs:grant.period}</p>}
+        <ResourceLinks context={es && grant.nameEs || grant.name} items={[
+          grant.url && {label:grant.link[locale],url:grant.url},
+          grant.source && {label:grant.sourceLabel[locale],url:grant.source,class:'source'},
+        ]} />
+      </div>
+    </article>
+  )}
+</section>
+<style>
+  strong { color:var(--ink) }
+</style>

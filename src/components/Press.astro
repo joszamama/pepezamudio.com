@@ -1,0 +1,28 @@
+---
+import { pressGroups } from '../lib/data.js';
+import ResourceLinks from './ResourceLinks.astro';
+const {locale} = Astro.props;
+const es = locale === 'es';
+const languages = {es:es?'En español':'In Spanish', en:es?'En inglés':'In English'};
+const groups = pressGroups.map(group => ({
+  ...group,
+  language:group.items.every(item=>item.lang===group.items[0].lang) && languages[group.items[0].lang],
+  title: es ? group.titleEs : group.title,
+  links: group.items.map(item => ({
+    label: item.outlet, url: item.url, lang: item.lang,
+    title: es ? item.titleEs : item.title,
+  })),
+}));
+---
+<section class="wrap page-section media" id="media" aria-labelledby="media-title">
+  <h2 id="media-title">{es ? 'En los medios' : 'In the media'}</h2>
+  {groups.map(group =>
+    <article class="entry-grid media-group">
+      <div class="media-side">{group.date}{group.language && <><br />{group.language}</>}</div>
+      <div>
+        <h3>{group.title}</h3>
+        <ResourceLinks items={group.links} context={group.title} />
+      </div>
+    </article>
+  )}
+</section>

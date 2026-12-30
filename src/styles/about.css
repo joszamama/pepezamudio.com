@@ -1,0 +1,89 @@
+.about { --inset:23%; --rail:clamp(23px,3vw,44px) }
+.cv-links { flex:none; display:flex; flex-direction:column; align-items:end; text-align:right }
+.cv-links a { display:inline-flex; align-items:center; min-height:44px; font-weight:540 }
+.cv-links time { font-size:.9rem; color:var(--muted) }
+.about ul,.about ol { padding:0; list-style:none }
+.about .page-section h2 { margin-bottom:var(--section-pad) }
+.timeline-list .entry { display:grid; grid-template-columns:var(--inset) minmax(0,1fr); align-items:baseline }
+.timeline-list .position { position:relative; --dot-y:.96rem }
+.timeline-list [data-period="phd"] { --period-color:var(--red) }
+.timeline-list [data-period="msc"] { --period-color:var(--ink) }
+.timeline-list [data-period="bsc"] { --period-color:#888981 }
+.timeline-list .position + .position { margin-top:clamp(2rem,3vw,2.7rem) }
+.timeline-list .position::before, .timeline-list .position::after {
+  content:''; position:absolute; left:var(--inset); top:var(--dot-y);
+}
+.timeline-list .position::before { width:3px; bottom:.28rem; transform:translateX(-50%); background:var(--period-color) }
+.timeline-list .position::after {
+  width:.68rem; height:.68rem; border-radius:50%; transform:translate(-50%,-50%);
+  background:var(--ink); outline:4px solid var(--paper)
+}
+.timeline-list .stamp { padding-right:1rem; font-size:.97rem; font-weight:540; letter-spacing:-.027em }
+.timeline-list .stamp time { white-space:nowrap }
+.timeline-list .city { color:var(--muted); font-weight:450; display:block; margin-top:.22rem }
+.timeline-list .moment { margin-left:var(--rail) }
+.timeline-list h3 { font-size:clamp(1.48rem,2.25vw,1.92rem); line-height:1.12; letter-spacing:-.047em }
+.timeline-list .institution { margin:.3rem 0 .72rem; color:var(--muted); font-size:1.06rem; font-weight:490 }
+.timeline-list p { max-width:70ch; font-size:clamp(1rem,1.31vw,1.1rem); line-height:1.5; text-wrap:pretty }
+.timeline-list p+p { margin-top:.62rem }
+.timeline-list .period-events { grid-column:1/-1; margin-top:1.25rem }
+.timeline-list .milestone .moment { border-top:var(--line); padding-block:.92rem }
+.timeline-list .milestone:last-child .moment { padding-bottom:0 }
+.timeline-list .milestone .stamp { color:var(--muted); font-weight:480 }
+/* The visit stays inside the doctoral period. Only its stretch of the line changes. */
+.timeline-list .visit { position:relative }
+.timeline-list .visit::before {
+  content:''; position:absolute; top:0; bottom:0; left:var(--inset);
+  transform:translateX(-50%); border-left:3px dashed var(--period-color);
+  background:var(--paper); box-shadow:0 0 0 1px var(--paper)
+}
+.timeline-list .visit h4 { font-size:1.12rem; line-height:1.3; letter-spacing:-.026em; margin-bottom:.42rem }
+.teaching-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.7rem,4vw,4rem) }
+.teaching-list h3 { font-size:clamp(1.08rem,1.6vw,1.34rem); letter-spacing:-.04em }
+.teaching-list h3 span { display:block; font-size:clamp(3.2rem,5.25vw,4.35rem); line-height:1; margin:0 0 .45rem -.04em; font-weight:620; letter-spacing:-.075em }
+.teaching-date { font-size:.92rem; margin:.25rem 0 .7rem; color:var(--muted) }
+.teaching-list p { line-height:1.5; text-wrap:pretty }
+.about .cv-row { display:grid; grid-template-columns:var(--inset) minmax(0,1fr); align-items:baseline; padding:1.25rem 0 }
+.about .cv-row + .cv-row { border-top:var(--line) }
+.about .when { font-size:1.04rem; font-weight:590; letter-spacing:-.025em; padding-right:1rem }
+.about .roles li { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:2.5rem; line-height:1.4 }
+.about .roles li + li { margin-top:1.1rem }
+.about .roles span { color:var(--muted) }
+.about .roles strong { font-weight:550 }
+.about :is(#service,#training) h2 { margin-bottom:.38rem }
+@media (max-width:970px) {
+  .about { --inset:26% }
+  .about .roles li { grid-template-columns:1fr; gap:.3rem }
+  .about .roles span { font-size:.94rem }
+  .timeline-list .stamp { font-size:.92rem }
+}
+@media (max-width:760px) {
+  .about { --inset:5px; --rail:24px }
+  .cv-links {
+    flex-direction:row; flex-wrap:wrap; gap:0 clamp(.625rem,4vw,1rem); justify-content:flex-end;
+    font-size:clamp(.875rem,4.1vw,.94rem); margin-top:.85rem
+  }
+  .cv-links time { flex-basis:100% }
+  .timeline-list .entry { display:block }
+  .timeline-list .position { --dot-y:.68rem; padding-left:var(--rail) }
+  .timeline-list .stamp { display:flex; flex-wrap:wrap; gap:.24rem .75rem; justify-content:space-between; padding-right:0; font-size:.92rem }
+  .timeline-list .city { margin:0 }
+  .timeline-list .entry .moment { margin:.48rem 0 0; padding:0; border-top:0 }
+  .timeline-list .period-events { margin-top:1rem }
+  .timeline-list .milestone + .milestone { margin-top:1.08rem }
+  .timeline-list .milestone .moment { margin-top:.3rem }
+  .timeline-list .milestone .stamp { border-top:var(--line); padding-top:.78rem }
+  .timeline-list .visit::before { left:calc(var(--inset) - var(--rail)); bottom:-1.08rem }
+  .timeline-list .visit h4 { font-size:1.04rem }
+  .timeline-list .institution { font-size:1rem; line-height:1.34; margin-bottom:.58rem }
+  .teaching-list { grid-template-columns:1fr; gap:0 }
+  .teaching-list article + article { border-top:var(--line); margin-top:1.15rem; padding-top:1.15rem }
+  .teaching-list h3 { display:flex; align-items:baseline; gap:.68rem; font-size:1.17rem }
+  .teaching-list h3 span { font-size:2.88rem; margin:0 }
+  .teaching-date { margin:.25rem 0 .5rem }
+  .about .cv-row { grid-template-columns:3.6rem minmax(0,1fr); padding-block:1.1rem }
+}
+
+.about .role { display:block }
+.about .role + .role { margin-top:.45rem }
+.teaching-list p + p { margin-top:.68rem }

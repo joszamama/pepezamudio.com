@@ -1,0 +1,161 @@
+rules,seed,trial,row,expected_columns,split_columns
+v1,1,1,"Ana,Madrid",2,2
+v1,1,2,"Ana,Seville",2,2
+v1,1,3,"José,Seville",2,2
+v1,1,4,"José,Madrid",2,2
+v2,1,1,"Ana,Madrid",2,2
+v2,1,2,"Ana,Seville",2,2
+v2,1,3,"José,Seville",2,2
+v2,1,4,"""Zamudio, José"",Seville",2,3
+v1,2,1,"Ana,Madrid",2,2
+v1,2,2,"José,Seville",2,2
+v1,2,3,"José,Madrid",2,2
+v1,2,4,"Ana,Seville",2,2
+v2,2,1,"Ana,Madrid",2,2
+v2,2,2,"""José Zamudio"",Seville",2,2
+v2,2,3,"José,Madrid",2,2
+v2,2,4,"""Zamudio, José"",Madrid",2,3
+v1,3,1,"Ana,Seville",2,2
+v1,3,2,"José,Madrid",2,2
+v1,3,3,"Ana,Madrid",2,2
+v1,3,4,"José,Seville",2,2
+v2,3,1,"José,Seville",2,2
+v2,3,2,"""Zamudio, José"",Madrid",2,3
+v2,3,3,"Ana,Seville",2,2
+v2,3,4,"""José Zamudio"",Madrid",2,2
+v1,4,1,"Ana,Seville",2,2
+v1,4,2,"José,Seville",2,2
+v1,4,3,"Ana,Madrid",2,2
+v1,4,4,"José,Madrid",2,2
+v2,4,1,"Ana,Seville",2,2
+v2,4,2,"""José Zamudio"",Seville",2,2
+v2,4,3,"Ana,Madrid",2,2
+v2,4,4,"""José Zamudio"",Madrid",2,2
+v1,5,1,"José,Seville",2,2
+v1,5,2,"Ana,Madrid",2,2
+v1,5,3,"José,Madrid",2,2
+v1,5,4,"Ana,Seville",2,2
+v2,5,1,"""José Zamudio"",Seville",2,2
+v2,5,2,"José,Madrid",2,2
+v2,5,3,"Ana,Madrid",2,2
+v2,5,4,"""Zamudio, José"",Madrid",2,3
+v1,6,1,"Ana,Madrid",2,2
+v1,6,2,"José,Madrid",2,2
+v1,6,3,"Ana,Seville",2,2
+v1,6,4,"José,Seville",2,2
+v2,6,1,"Ana,Madrid",2,2
+v2,6,2,"""José Zamudio"",Madrid",2,2
+v2,6,3,"Ana,Seville",2,2
+v2,6,4,"José,Seville",2,2
+v1,7,1,"Ana,Seville",2,2
+v1,7,2,"Ana,Madrid",2,2
+v1,7,3,"José,Seville",2,2
+v1,7,4,"José,Madrid",2,2
+v2,7,1,"José,Seville",2,2
+v2,7,2,"Ana,Seville",2,2
+v2,7,3,"Ana,Madrid",2,2
+v2,7,4,"""José Zamudio"",Seville",2,2
+v1,8,1,"José,Seville",2,2
+v1,8,2,"José,Madrid",2,2
+v1,8,3,"Ana,Madrid",2,2
+v1,8,4,"Ana,Seville",2,2
+v2,8,1,"""Zamudio, José"",Seville",2,3
+v2,8,2,"""Zamudio, José"",Madrid",2,3
+v2,8,3,"Ana,Madrid",2,2
+v2,8,4,"José,Seville",2,2
+v1,9,1,"José,Madrid",2,2
+v1,9,2,"Ana,Madrid",2,2
+v1,9,3,"José,Seville",2,2
+v1,9,4,"Ana,Seville",2,2
+v2,9,1,"""José Zamudio"",Madrid",2,2
+v2,9,2,"Ana,Madrid",2,2
+v2,9,3,"""Zamudio, José"",Seville",2,3
+v2,9,4,"José,Seville",2,2
+v1,10,1,"José,Madrid",2,2
+v1,10,2,"Ana,Madrid",2,2
+v1,10,3,"José,Seville",2,2
+v1,10,4,"Ana,Seville",2,2
+v2,10,1,"""Zamudio, José"",Madrid",2,3
+v2,10,2,"José,Madrid",2,2
+v2,10,3,"""José Zamudio"",Madrid",2,2
+v2,10,4,"Ana,Madrid",2,2
+v1,11,1,"José,Madrid",2,2
+v1,11,2,"Ana,Seville",2,2
+v1,11,3,"José,Seville",2,2
+v1,11,4,"Ana,Madrid",2,2
+v2,11,1,"""Zamudio, José"",Madrid",2,3
+v2,11,2,"Ana,Seville",2,2
+v2,11,3,"""Zamudio, José"",Seville",2,3
+v2,11,4,"Ana,Madrid",2,2
+v1,12,1,"José,Madrid",2,2
+v1,12,2,"Ana,Madrid",2,2
+v1,12,3,"Ana,Seville",2,2
+v1,12,4,"José,Seville",2,2
+v2,12,1,"""José Zamudio"",Madrid",2,2
+v2,12,2,"José,Madrid",2,2
+v2,12,3,"Ana,Seville",2,2
+v2,12,4,"""Zamudio, José"",Madrid",2,3
+v1,13,1,"Ana,Seville",2,2
+v1,13,2,"Ana,Madrid",2,2
+v1,13,3,"José,Madrid",2,2
+v1,13,4,"José,Seville",2,2
+v2,13,1,"José,Seville",2,2
+v2,13,2,"Ana,Madrid",2,2
+v2,13,3,"""José Zamudio"",Madrid",2,2
+v2,13,4,"José,Madrid",2,2
+v1,14,1,"Ana,Madrid",2,2
+v1,14,2,"José,Madrid",2,2
+v1,14,3,"Ana,Seville",2,2
+v1,14,4,"José,Seville",2,2
+v2,14,1,"José,Madrid",2,2
+v2,14,2,"""Zamudio, José"",Madrid",2,3
+v2,14,3,"José,Seville",2,2
+v2,14,4,"""José Zamudio"",Madrid",2,2
+v1,15,1,"Ana,Seville",2,2
+v1,15,2,"Ana,Madrid",2,2
+v1,15,3,"José,Madrid",2,2
+v1,15,4,"José,Seville",2,2
+v2,15,1,"Ana,Seville",2,2
+v2,15,2,"José,Madrid",2,2
+v2,15,3,"""Zamudio, José"",Madrid",2,3
+v2,15,4,"""Zamudio, José"",Seville",2,3
+v1,16,1,"José,Madrid",2,2
+v1,16,2,"José,Seville",2,2
+v1,16,3,"Ana,Madrid",2,2
+v1,16,4,"Ana,Seville",2,2
+v2,16,1,"""Zamudio, José"",Madrid",2,3
+v2,16,2,"""José Zamudio"",Madrid",2,2
+v2,16,3,"""José Zamudio"",Seville",2,2
+v2,16,4,"""Zamudio, José"",Seville",2,3
+v1,17,1,"José,Madrid",2,2
+v1,17,2,"José,Seville",2,2
+v1,17,3,"Ana,Seville",2,2
+v1,17,4,"Ana,Madrid",2,2
+v2,17,1,"""José Zamudio"",Madrid",2,2
+v2,17,2,"""Zamudio, José"",Madrid",2,3
+v2,17,3,"""Zamudio, José"",Seville",2,3
+v2,17,4,"José,Seville",2,2
+v1,18,1,"José,Madrid",2,2
+v1,18,2,"José,Seville",2,2
+v1,18,3,"Ana,Seville",2,2
+v1,18,4,"Ana,Madrid",2,2
+v2,18,1,"""Zamudio, José"",Madrid",2,3
+v2,18,2,"""José Zamudio"",Seville",2,2
+v2,18,3,"José,Seville",2,2
+v2,18,4,"""José Zamudio"",Madrid",2,2
+v1,19,1,"Ana,Madrid",2,2
+v1,19,2,"Ana,Seville",2,2
+v1,19,3,"José,Madrid",2,2
+v1,19,4,"José,Seville",2,2
+v2,19,1,"Ana,Madrid",2,2
+v2,19,2,"Ana,Seville",2,2
+v2,19,3,"""José Zamudio"",Madrid",2,2
+v2,19,4,"""Zamudio, José"",Seville",2,3
+v1,20,1,"Ana,Madrid",2,2
+v1,20,2,"José,Madrid",2,2
+v1,20,3,"José,Seville",2,2
+v1,20,4,"Ana,Seville",2,2
+v2,20,1,"José,Madrid",2,2
+v2,20,2,"""Zamudio, José"",Madrid",2,3
+v2,20,3,"""Zamudio, José"",Seville",2,3
+v2,20,4,"""José Zamudio"",Seville",2,2

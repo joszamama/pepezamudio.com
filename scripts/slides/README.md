@@ -30,6 +30,7 @@ committed.
    node -e 'const fs=require("fs");
    const src=process.argv[1], dst=process.argv[2];
    let h=fs.readFileSync(src,"utf8").replace(/\sdata-speaker-notes="[^"]*"/g,"");
+   h=h.replaceAll("jose.zamudio"+"@"+"cispa.de","jose.zamudio [at] cispa.de");
    fs.writeFileSync(dst,h);
    console.log("wrote",dst,(h.length/1048576).toFixed(2)+"MB");' \
      "/path/to/Exported Deck.html" \

@@ -13,15 +13,19 @@ if (basePath === '/') {
 const outputDirectory = new URL('../dist/', import.meta.url);
 let updated = 0;
 
-async function rewriteHtml(directory) {
+async function rewriteAssets(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
     if (entry.isDirectory()) {
-      await rewriteHtml(file);
-    } else if (path.extname(entry.name) === '.html') {
-      const html = await readFile(file, 'utf8');
-      const rewritten = html.replace(/(\b(?:href|src|action|poster|srcset)=["'])\/(?!\/)/g, `$1${basePath}/`);
-      if (rewritten !== html) {
+      await rewriteAssets(file);
+    } else if (['.html', '.css'].includes(path.extname(entry.name))) {
+      const source = await readFile(file, 'utf8');
+      // Both inline styles and extracted stylesheets can reference local fonts.
+      let rewritten = source.replace(/(url\(["']?)\/(?!\/)/g, `$1${basePath}/`);
+      if (path.extname(entry.name) === '.html') {
+        rewritten = rewritten.replace(/(\b(?:href|src|action|poster|srcset)=["'])\/(?!\/)/g, `$1${basePath}/`);
+      }
+      if (rewritten !== source) {
         await writeFile(file, rewritten);
         updated += 1;
       }
@@ -29,5 +33,5 @@ async function rewriteHtml(directory) {
   }
 }
 
-await rewriteHtml(outputDirectory);
-console.log(`Prepared ${updated} HTML pages for GitHub Pages at ${basePath}/`);
+await rewriteAssets(outputDirectory);
+console.log(`Prepared ${updated} files for GitHub Pages at ${basePath}/`);

@@ -1,0 +1,47 @@
+---
+import PageIntro from './PageIntro.astro';
+import PublicationRow from './PublicationRow.astro';
+import { publicationGroups } from '../lib/publication-groups.js';
+import { collaborations } from '../lib/data.js';
+import { spanishCollaborations } from '../lib/es-data.js';
+const { locale } = Astro.props;
+const es = locale === 'es';
+const partners = es ? spanishCollaborations(collaborations) : collaborations;
+
+---
+<div class="wrap research">
+  <PageIntro {locale} title={es ? 'Publicaciones' : 'Papers'} sections={[
+    ...publicationGroups.map(group=>[group.id,group[locale]]),
+    ['collaborations',es?'Colaboradores':'Collaborators'],
+  ]}>
+    <p id="areas">{es
+      ? 'Investigo cómo generar pruebas a partir de especificaciones de software. A veces me interesa probar una función concreta y otras, averiguar qué ocurre al combinar varias. En seguridad, por ejemplo, estudio por qué dos bibliotecas pueden discrepar al validar el mismo certificado digital.'
+      : 'I use specifications to generate tests that target one feature or explore how several features interact. In my security research, for example, I look for digital certificates that one library accepts and another rejects.'}</p>
+  </PageIntro>
+  {publicationGroups.map(group =>
+    <section class="page-section research-results-section" id={group.id} aria-label={group[locale]}>
+      <h2>{group[locale]}</h2>
+      <div>
+        {group.entries.map(paper => <PublicationRow paper={paper} locale={locale} anchor={group.id==='papers' && paper === group.entries.find(p=>p.track!=='research paper') ? 'publications' : undefined} />)}
+      </div>
+    </section>
+  )}
+  <section class="page-section" id="collaborations">
+    <h2>{es ? 'Colaboradores' : 'Collaborators'}</h2>
+    {partners.map(item =>
+      <article class="collaboration">
+        <div><h3>{item.institution.replaceAll(' · ', ', ')}</h3><span>{item.place}</span></div>
+        <div><p>{item.people.replaceAll(' · ', ', ')}</p><span>{item.work.replaceAll(' · ', ', ')}</span></div>
+      </article>
+    )}
+  </section>
+</div>
+<style>
+  .collaboration { display: grid; grid-template-columns: 38% 1fr; gap: 2rem; padding-block: 1.25rem; border-top: var(--line) }
+  .collaboration h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -.03em }
+  .collaboration span { display: block; margin-top: .3rem; color: var(--muted); font-size: .9rem }
+  .collaboration:first-of-type { border-top:0 }
+  @media (max-width:760px) {
+    .collaboration { grid-template-columns:1fr; gap:.75rem }
+  }
+</style>

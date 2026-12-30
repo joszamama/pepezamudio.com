@@ -1,0 +1,68 @@
+---
+import TimelineEntry from './TimelineEntry.astro';
+import { localizedHref } from '../lib/locale.js';
+import { publications } from '../lib/data.js';
+const {locale} = Astro.props;
+const es=locale==='es';
+const local=path=>localizedHref(path,locale);
+const seville=es?'Sevilla':'Seville';
+const university=es?'Universidad de Sevilla':'University of Seville';
+const paper=id=>publications.find(p=>p.id===id).url;
+const preprint=id=>{
+  const {url,version}=publications.find(p=>p.id===id && p.track==='preprint');
+  return url+'v'+version;
+};
+---
+<section class="page-section career" aria-labelledby="path-title">
+  <h2 id="path-title">{es?'Investigación y formación':'Research and education'}</h2>
+  <ol class="timeline-list">
+    <TimelineEntry {locale} period="phd" from="2023-10" to="now" city="Saarbrücken"
+      title={es?'Doctorado en Informática':'PhD in Computer Science'}
+      place={es?'CISPA y Universidad del Sarre':'CISPA and Saarland University'}>
+      {es ? <><p>Mi tesis doctoral se centra en la seguridad de los sistemas informáticos. Investigo cómo generar pruebas a partir de una descripción de los datos que admite un programa. Por ejemplo, para probar cómo valida un navegador un certificado, primero tengo que generar un certificado que pueda leer. Después quiero elegir qué parte del certificado cambia de una prueba a otra.</p><p>Creé <a href={local('/projects/#fandango')}>Fandango</a>, una herramienta de código abierto que genera pruebas a partir de esas descripciones. Lo desarrollo con otros investigadores y colaboro con empresas que lo utilizan para probar sus sistemas.</p></> : <><p>My PhD is in systems security. I study how to generate tests from a description of the data a program accepts. If I’m testing how a browser checks a certificate, for example, I need a certificate the browser can read. I also need to control which part of the certificate changes from one test to the next.</p><p>I created <a href={local('/projects/#fandango')}>Fandango</a>, an open-source tool that generates tests from these descriptions. I develop it with other researchers and work with industry partners to test their systems.</p></>}
+      <ol slot="events" class="period-events" aria-label={es?'Durante el doctorado':'During my PhD'}>
+        <TimelineEntry {locale} from="2026-12" id="phd-results">
+          <p>{es ? <>ICST 2027 aceptó dos de nuestros artículos. Con <a href="/papers/language-based-partition-testing.pdf">Tablao</a> encontramos 93 fallos y 14 vulnerabilidades en programas que leen distintos formatos de archivo. Con <a href={paper('fancert')}>FanCert</a> descubrimos una vulnerabilidad en GnuTLS al probar cómo valida los certificados.</> : <>ICST 2027 accepted two of our papers. With <a href="/papers/language-based-partition-testing.pdf">Tablao</a> we found 93 bugs and 14 vulnerabilities in file readers. With <a href={paper('fancert')}>FanCert</a> we discovered a vulnerability in how GnuTLS checks certificates.</>}</p>
+          <p>{es ? <>En el <a href={preprint('dogfuzz')}>preprint sobre DoGFuzz</a> mostramos cómo generar pruebas a partir de la documentación de una API. Una de esas pruebas reveló un fallo en TensorFlow que ayudamos a corregir.</> : <>Our <a href={preprint('dogfuzz')}>arXiv preprint on DoGFuzz</a> shows how to turn API documentation into tests. One test exposed a TensorFlow bug that we helped fix.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2026-11">
+          <p>{es ? <>Recibí la <a href={local('/impact/#funding')}>Google PhD Fellowship</a> en ingeniería del software y lenguajes de programación.</> : <>I received the <a href={local('/impact/#funding')}>Google PhD Fellowship</a> in Software Engineering and Programming Languages.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2026-10">
+          <p>{es ? <>En el congreso ASE de Múnich presenté <a href={paper('compas')}>Compás</a>. Permite elegir una característica de un formato y generar archivos distintos que la incluyan.</> : <>I presented <a href={paper('compas')}>Compás</a> at ASE in Munich. It lets developers pick a feature and generate a variety of files that all use it.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2026-07">
+          <p>{es ? <>En nuestro <a href={preprint('fandango-rs')}>preprint sobre Fandango-RS</a> explicamos cómo generar programas para probar compiladores. Con un subconjunto de C, generamos una media de 877 programas válidos en poco más de un minuto.</> : <>Our <a href={preprint('fandango-rs')}>arXiv preprint on Fandango-RS</a> describes how we generate programs to test compilers. Working with a subset of C, we generated an average of 877 valid programs in just over a minute.</>}</p>
+          <p>{es ? <>En Montreal, mis coautores y yo impartimos un <a href={paper('fse-tutorial')}>tutorial de Fandango en FSE</a>.</> : <>My coauthors and I taught a <a href={paper('fse-tutorial')}>Fandango tutorial at FSE</a> in Montréal.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2026-02">
+          <p>{es ? <>En nuestro <a href={preprint('protocols')}>preprint sobre pruebas de protocolos</a> mostramos cómo generar conversaciones completas entre un cliente y un servidor. En el servidor FTP LightFTP, nuestras pruebas ejecutaron el 80,3 % de las instrucciones en unos 13,5 minutos.</> : <>Our <a href={preprint('protocols')}>arXiv preprint on protocol testing</a> shows how to generate entire conversations between a client and a server. On the LightFTP server, our tests covered 80.3% of statements in about 13.5 minutes.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2025-09" to="2025-12" visit city="Bochum"
+          title={es?'Estancia en el Instituto Max Planck de Seguridad y Privacidad':'Visiting researcher at the Max Planck Institute for Security and Privacy'}>
+          <p>{es ? <>Con Marcel Böhme estudié por qué, a partir de cierto punto, generar más pruebas apenas permite ejecutar código nuevo. Analizamos qué características aparecían con frecuencia en los archivos generados y cuáles casi nunca aparecían. De ahí surgió Compás.</> : <>With Marcel Böhme, I studied why new tests often run the same parts of a program over and over. We looked at which features appeared often in generated files and which hardly ever appeared. That work led to Compás.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2025-06" city="Saarbrücken">
+          <p>{es ? <>En nuestro <a href={paper('fandango')}>primer artículo sobre Fandango</a>, publicado en ISSTA, Marius Smytzek, Andreas Zeller y yo explicamos cómo usar funciones de Python para guiar la generación de datos de prueba. Así podemos expresar tanto las reglas de un formato como las condiciones de la prueba que nos interesa hacer.</> : <>In our <a href={paper('fandango')}>first Fandango paper</a> at ISSTA, Marius Smytzek, Andreas Zeller and I showed how to use Python functions to guide the search for test inputs. This lets us express both the rules of a format and the conditions we want to test.</>}</p>
+          <p>{es ? <>También presentamos <a href={paper('xavier')}>XAVIER</a>, una herramienta para probar servicios web, y publicamos un <a href="https://doi.org/10.1145/3713081.3731722">estudio de un módulo de navegación por satélite</a> en el taller FUZZING.</> : <>We also demonstrated <a href={paper('xavier')}>XAVIER</a> for testing web services and published a <a href="https://doi.org/10.1145/3713081.3731722">satellite navigation case study</a> at the FUZZING workshop.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2025-02">
+          <p>{es ? <>Lideré el <a href={local('/research/#matcom')}>estudio que publicamos en MATCOM</a> sobre una nueva variante del problema del conjunto dominante. En grafos de 4000 vértices, nuestro algoritmo tardó una media de 38,5 segundos y encontró conjuntos más pequeños que Gurobi en 30 minutos.</> : <>I was the lead author of a <a href={local('/research/#matcom')}>MATCOM paper</a> introducing a new variant of the minimum dominating set problem. On 4,000-vertex graphs, our algorithm averaged 38.5 seconds per graph and found smaller sets than Gurobi did in 30 minutes.</>}</p>
+        </TimelineEntry>
+        <TimelineEntry {locale} from="2024-09">
+          <p>{es ? <>En el <a href="https://doi.org/10.1145/3650212.3685553">simposio doctoral de ISSTA</a> presenté cómo controlar la frecuencia con la que ciertos valores aparecen en los datos de prueba.</> : <>At the <a href="https://doi.org/10.1145/3650212.3685553">ISSTA doctoral symposium</a>, I presented a way to control how often particular values appear in generated test data.</>}</p>
+        </TimelineEntry>
+      </ol>
+    </TimelineEntry>
+    <TimelineEntry {locale} period="msc" from="2022-09" to="2023-07" city={seville} title={es?'Máster en Ingeniería del Software':'MSc in Software Engineering'} place={university}>
+      <p>{es ? <>Me especialicé en aprendizaje automático e ingeniería de datos en un programa de veinte plazas. Aprendí a entrenar modelos, a comparar sus resultados con métodos estadísticos y a repartir el procesamiento de grandes volúmenes de datos entre varios equipos.</> : <>I specialized in machine learning and data engineering in a program with 20 places. I learned to train models, compare their results statistically and process large datasets across several machines.</>}</p>
+      <p>{es ? <>En mi trabajo de fin de máster estudié cómo generar distintos asistentes conversacionales a partir de las funciones que elige cada usuario. Con el grupo de David Benavides y Jordi Cabot desarrollé <a href="https://hdl.handle.net/11705/JISBD/2023/9205">XatkitSPL</a>. Mi trabajo fue el único de la promoción que obtuvo matrícula de honor.</> : <>For my thesis, I studied how to generate different chatbots from a user’s choice of features. I developed <a href="https://hdl.handle.net/11705/JISBD/2023/9205">XatkitSPL</a> with David Benavides’s group and Jordi Cabot. My thesis was the only one in my class to receive the highest distinction.</>}</p>
+      <p>{es ? <>En febrero de 2023 empecé a investigar con Alfredo García Hernández-Díaz en la Universidad Pablo de Olavide. Diseñé e implementé un algoritmo <em>Iterated Greedy</em> para hallar conjuntos <em>k</em>-dominantes ponderados de tamaño mínimo. Este trabajo dio lugar a nuestro <a href={local('/research/#matcom')}>artículo en MATCOM</a>.</> : <>In February 2023, I joined Alfredo García Hernández-Díaz at Universidad Pablo de Olavide. I designed and implemented an iterated greedy algorithm for the minimum <em>k</em>-weighted dominating set problem. That work led to our <a href={local('/research/#matcom')}>MATCOM paper</a>.</>}</p>
+    </TimelineEntry>
+    <TimelineEntry {locale} period="bsc" from="2018-09" to="2022-07" city={seville} title={es?'Grado en Ingeniería del Software':'BSc in Software Engineering'} place={university}>
+      <p>{es ? <>Estudié algoritmos y complejidad, matemática discreta, lenguajes formales y autómatas. Cursé el grado íntegramente en inglés y obtuve matrícula de honor en tres asignaturas.</> : <>I studied algorithms and their computational cost, discrete mathematics, formal languages and automata. I took all my classes and exams in English and earned honors in three courses.</>}</p>
+      <p>{es ? <>En mi trabajo de fin de grado desarrollé <a href="https://hdl.handle.net/11705/JISBD/2022/2185">WebSPL</a>. El usuario elige qué funciones necesita y la herramienta genera una web a medida. El trabajo obtuvo matrícula de honor y quedó entre el 5 % de los mejor valorados del departamento.</> : <>For my thesis, I built <a href="https://hdl.handle.net/11705/JISBD/2022/2185">WebSPL</a>. Users choose the features they want and the tool generates a website from their selection. The thesis received the highest distinction and ranked in the department’s top 5%.</>}</p>
+      <p>{es ? <>En enero de 2022 me incorporé a Diverso Lab, el grupo de David Benavides, donde seguí durante el máster. Estudiamos cómo determinar en tiempo real qué opciones podía ofrecer un <a href="https://doi.org/10.1145/3579027.3608982">sistema de recomendación</a> tras cada elección del usuario.</> : <>I joined David Benavides at Diverso Lab in January 2022 and stayed through my master’s. We studied how a <a href="https://doi.org/10.1145/3579027.3608982">recommender system</a> can update the available options as a user makes each choice.</>}</p>
+    </TimelineEntry>
+  </ol>
+</section>

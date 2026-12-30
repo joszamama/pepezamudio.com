@@ -1,41 +1,109 @@
 ---
-const { paper, index, locale = 'en' } = Astro.props;
+import { rankingFor } from '../lib/venues.js';
+import { storiesFor, postUrl } from '../lib/posts.js';
+import { projectForPaper } from '../lib/data.js';
+import ResourceLinks from './ResourceLinks.astro';
+const { paper, locale = 'en' } = Astro.props;
+const ranking = rankingFor(paper);
+const project = projectForPaper(paper.id);
+const code = paper.code || project?.url;
+const story = storiesFor(locale).find(post => (project && post.project === project.id) || (paper.id && post.paper === paper.id));
 const isSpanish = locale === 'es';
-const acceptanceDate = paper.accepted && new Date(paper.accepted).toLocaleDateString(isSpanish ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (date) => new Date(date).toLocaleDateString(isSpanish ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const recordLabel = paper.accepted || paper.scheduled
-  ? isSpanish ? 'Programa del congreso' : 'Conference programme'
+  ? isSpanish ? 'Programa del congreso' : 'Conference program'
   : isSpanish
   ? paper.kind === 'preprint' ? 'Ficha en arXiv' : paper.kind === 'guide' ? 'Guía del proyecto' : 'Ficha de la publicación'
   : paper.kind === 'preprint' ? 'arXiv record' : paper.kind === 'guide' ? 'Project guide' : 'Publication record';
-const translatedTerms = {
-  'research paper': 'artículo de investigación', 'conference paper': 'artículo de conferencia',
-  'journal article': 'artículo de revista', 'workshop short paper': 'artículo breve de taller', 'short paper': 'artículo breve',
-  'tool demonstration': 'demostración de herramienta',
-  'doctoral symposium paper': 'artículo del simposio doctoral',
-  'testing tools and data showcase': 'demostración de herramientas y datos',
-  'Project documentation': 'Documentación del proyecto', 'tutorial and reference': 'tutorial y referencia',
-  'Author copy': 'Copia de autor', 'Author manuscript': 'Manuscrito de autor',
-  'Author preprint': 'Preprint de autor', 'Published copy': 'Versión publicada',
-  'Early author draft': 'Borrador inicial de autor', 'Author-supplied copy': 'Copia facilitada por el autor',
-  'earlier title; see DOI for published paper': 'título anterior; consulta el DOI para la versión publicada',
-  'subtitle differs from the publication record': 'el subtítulo difiere del registro de publicación',
+// Keys are publication metadata. Render each complete label in its own language.
+const tracks = {
+  'research paper':['Research track','Sección de investigación'],
+  'tutorial':['Tutorial','Tutorial'],
+  'Hot off the Press':['Hot off the Press','Hot off the Press'],
+  'testing tools and data showcase':['Testing Tools and Data Showcase','Demostración de herramientas y datos para pruebas'],
+  'tool demonstration':['Tool demonstration','Demostración de una herramienta'],
+  'workshop short paper':['Short workshop paper','Artículo breve de un taller'],
+  'journal article':['Journal article','Artículo de revista'],
+  'conference paper':['Conference paper','Artículo de congreso'],
+  'doctoral symposium paper':['Doctoral symposium paper','Artículo del simposio doctoral'],
+  'short research paper':['Short research paper','Artículo breve de investigación'],
+  'preprint':['Preprint','Preprint'],
+  'tutorial and reference':['Tutorial and reference','Tutorial y manual de consulta'],
 };
-const translate = (value) => isSpanish ? Object.entries(translatedTerms).reduce((text, [en, es]) => text.replace(en, es), value) : value;
+const track = tracks[paper.track]?.[isSpanish ? 1 : 0];
+if (!track) throw new Error('Missing publication type for '+paper.title);
+const spanishNotes = {
+  'CC BY 4.0':'CC BY 4.0',
+  'CC BY-SA 4.0':'CC BY-SA 4.0',
+  'Author manuscript · © 2027 IEEE':'Manuscrito de autor, © 2027 IEEE',
+  'Author copy · CC BY 4.0':'Copia de autor, CC BY 4.0',
+  'Author copy · CC BY 4.0; subtitle differs from the publication record':'Copia de autor, CC BY 4.0. El subtítulo cambió en la versión publicada.',
+  'Author manuscript':'Manuscrito de autor',
+  'Author preprint · CC BY 4.0':'Versión previa a la publicación, CC BY 4.0',
+  'Published copy · CC BY 4.0':'Versión publicada, CC BY 4.0',
+  'Author copy':'Copia de autor',
+  'Author-supplied copy':'Copia facilitada por el autor',
+};
+const venue = paper.venue === 'Mathematics and Computers in Simulation' ? 'MATCOM' : isSpanish && paper.kind === 'guide' ? 'Documentación del proyecto' : paper.venue;
+const label = paper.kind === 'guide' ? (isSpanish ? 'Guía' : 'Guide')
+  : paper.url.includes('doi.org/') ? 'DOI'
+  : paper.kind === 'preprint' ? 'arXiv'
+  : paper.pdf ? (isSpanish ? 'Programa' : 'Program')
+  : isSpanish ? 'Programa de '+paper.venue : paper.venue+' program';
+const name = 'José Antonio Zamudio Amaya';
+const names = paper.authors.split(', ');
+const note = paper.pdfNote && (isSpanish ? spanishNotes[paper.pdfNote] : paper.pdfNote.replace(' · ', ', ').replace('; subtitle differs from the publication record','. The published subtitle differs.'));
+if (paper.pdfNote && !note) throw new Error('Untranslated publication note for '+paper.title);
+const license = paper.licenseUrl && note?.match(/CC BY(?:-SA)? [0-9.]+/)?.[0];
+const [before, after] = license ? note.split(license) : [note, ''];
+const resources = [
+  paper.pdf && {label:'PDF', url:paper.pdf},
+  {label, url:paper.url, title:recordLabel},
+  story && {label:isSpanish ? 'Cómo funciona' : 'Project story', url:postUrl(story,locale), title:story.title},
+  code && {label:isSpanish ? 'Código' : 'Code', url:code},
+];
+const Title = Astro.props.heading ?? 'h3';
 ---
-<article class="paper" data-methods={paper.methods?.join(' ')} data-year={paper.year}>
-  <div class="paper-number" data-paper-number>{String(index + 1).padStart(2, '0')} / {paper.year}</div>
-  <div>
-    <div class="paper-venue">{translate(paper.venue)}{paper.accepted && <> · <time datetime={paper.accepted}>{isSpanish ? 'Aceptado el' : 'Accepted'} {acceptanceDate}</time></>}{paper.scheduled && (isSpanish ? ' · Programado' : ' · Scheduled')}</div>
-    <h3>{paper.title}</h3>
-    <p class="paper-authors">{paper.authors}</p>
-    <div class="paper-links">
-      {paper.pdf && <a class="paper-pdf" href={paper.pdf} target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label={isSpanish ? `Leer PDF de ${paper.title}` : `Read local PDF of ${paper.title}`}>{isSpanish ? 'Leer PDF' : 'Read PDF'} ↗</a>}
-      {paper.code && <a href={paper.code} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Código y datos' : 'Code and data'} ↗</a>}
-      <a href={paper.url} target="_blank" rel="noopener noreferrer">{recordLabel} ↗</a>
-    </div>
-    {paper.pdfNote && <p class="paper-note">{translate(paper.pdfNote)}{paper.licenseUrl && <> · <a href={paper.licenseUrl} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Licencia' : 'License'} ↗</a></>}{paper.sourceUrl && <> · <a href={paper.sourceUrl} target="_blank" rel="noopener noreferrer">{isSpanish ? 'Fuente del preprint' : 'Preprint source'} ↗</a></>}</p>}
+<article class="paper entry-grid" id={paper.id || Astro.props.anchor} data-track={paper.track} data-year={paper.year}>
+  <div class="venue" id={paper.id && Astro.props.anchor}>
+    <strong title={paper.kind==='guide' ? venue : paper.venue}>{venue} {paper.version ? 'v'+paper.version : paper.year}{ranking && <a class="rank" href={ranking.url} title={`${ranking.system} · ${paper.venue}`} aria-label={`${paper.venue}, ${ranking.system}, ${ranking.rank}`}>{ranking.rank}</a>}</strong>
+    {paper.versionDate && <time datetime={paper.versionDate}>{formatDate(paper.versionDate)}</time>}
+    {paper.track === 'research paper' && <span>{track}</span>}
+    {paper.accepted
+      ? <time datetime={paper.accepted}>{isSpanish ? 'Aceptado el' : 'Accepted'} {formatDate(paper.accepted)}</time>
+      : paper.scheduled
+        ? <span>{track} {isSpanish ? 'programado' : 'scheduled'}</span>
+        : !['research paper', 'preprint'].includes(paper.track) && <span>{track}</span>}
+  </div>
+  <div class="citation">
+    <Title>{paper.title}</Title>
+    <p>{names.map((author, i) => <>{i > 0 && ', '}{author === name || author === 'José A. Zamudio' ? <strong>{author}</strong> : author}</>)}</p>
+    {paper.authorship && <p class="authorship">{paper.authorship[locale]}</p>}
+    {note && <small>
+      {before}{license && <a href={paper.licenseUrl}>{license}</a>}{after}
+      {paper.licenseUrl && !license && <> <a href={paper.licenseUrl}>{isSpanish ? 'Licencia' : 'License'}</a></>}
+      {paper.sourceUrl && <> <a href={paper.sourceUrl}>{isSpanish ? 'Fuente del preprint' : 'Preprint source'}</a></>}
+    </small>}
+    <ResourceLinks class="resources" context={paper.title} items={resources} />
   </div>
 </article>
 <style>
-  .paper{display:grid;grid-template-columns:145px 1fr;gap:30px;padding:34px 0;border-bottom:1px solid #d7ded8}.paper-number{color:#73847e;font:500 11px 'DM Mono',monospace;padding-top:5px}.paper-venue{color:#74984f;text-transform:uppercase;letter-spacing:.12em;font:500 11px 'DM Mono',monospace}.paper h3{font:800 clamp(20px,2.4vw,29px)/1.25 'Manrope',sans-serif;letter-spacing:-.04em;margin:10px 0}.paper p{font-size:14px;line-height:1.6;color:#687774;margin:0}.paper-links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:17px;font:700 13px 'Manrope',sans-serif}.paper-links a{color:#315b45;text-decoration:underline;text-decoration-color:#a4d552;text-underline-offset:4px}.paper-links .paper-pdf{display:inline-flex;align-items:center;padding:9px 13px;border-radius:100px;background:#dbe9c7;text-decoration:none}.paper-links a:hover,.paper-note a:hover{text-decoration:underline;text-underline-offset:4px}.paper .paper-note{margin-top:11px;font-size:11px;color:#73847e}.paper-note a{text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.paper{grid-template-columns:1fr;gap:13px}}
+  article { padding:1.32rem 0 .78rem; border-top:var(--line) }
+  article:first-child { border-top:0 }
+  .rank { font-size:.89em; padding-block:.3rem; margin-inline-start:.5em; text-decoration-color:var(--rule); text-underline-offset:.2em }
+  .venue { display: flex; flex-direction: column; gap: 3px; font-size: .8125rem; color: var(--muted) }
+  .venue strong { font-size: 1.0625rem; color: var(--ink); letter-spacing: -.025em }
+  article:target .venue strong { color: var(--red) }
+  .citation :is(h2,h3) { font-size: clamp(1.3rem, 2.3vw, 1.8125rem); line-height: 1.14; letter-spacing: -.045em; font-weight: 600 }
+  .citation { max-width: 51rem }
+  .citation p { margin-top: .5rem; font-size: .9375rem; color: var(--muted) }
+  .citation strong { color: var(--ink) }
+  .citation .authorship { font-size:.875rem; margin-top:.32rem; text-wrap:pretty }
+  small { display: block; font-size: .78rem; line-height: 1.45; color: var(--muted); margin-top: 6px }
+  small a { color: inherit; text-decoration-color: var(--rule) }
+  @media (max-width:880px) {
+    article { padding-block: 1.1rem .65rem }
+    .venue { flex-flow:row wrap; gap:.22rem .85rem; align-items:baseline }
+    .venue strong, .citation p { font-size:.9rem }
+  }
 </style>

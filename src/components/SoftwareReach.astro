@@ -1,0 +1,25 @@
+---
+import { softwareReach } from '../lib/data.js';
+import { coauthors, softwareDownloads } from '../lib/impact.js';
+import { localizedHref } from '../lib/locale.js';
+const {locale} = Astro.props;
+const es = locale === 'es';
+const fmt = new Intl.NumberFormat(es?'es-ES':'en-US');
+const collaborators = localizedHref('/research/#collaborations', locale);
+const org = 'https://github.com/orgs/fandango-fuzzer/repositories';
+---
+<section class="wrap page-section software-reach" id="software-reach" aria-labelledby="software-title">
+  <h2 id="software-title">{es?'Investigación y software':'Research and software'}</h2>
+  <p>{es
+    ? <>He publicado con <a href={collaborators}>{coauthors.size} investigadores de cuatro países</a>.</>
+    : <>I’ve written papers with <a href={collaborators}>{coauthors.size} coauthors</a> across four countries.</>}</p>
+  <p>{es
+    ? <>Fundé la organización Fandango, que hoy cuenta con <a href={org}>{softwareReach.fandangoRepositoryCount} repositorios públicos</a>. En total, PyPI y GitHub han registrado <strong>{fmt.format(softwareDownloads)} descargas</strong> de software de Fandango y de mis otros proyectos.</>
+    : <>I founded the Fandango organization, which now hosts <a href={org}>{softwareReach.fandangoRepositoryCount} public repositories</a>. PyPI and GitHub have recorded <strong>{fmt.format(softwareDownloads)} downloads</strong> across Fandango and my other projects.</>}</p>
+  <p class="note">{es ? `Cifras del ${softwareReach.checkedEs}. Incluyen descargas repetidas y automáticas.` : `As of ${softwareReach.checked}. Includes repeat and automated downloads.`}</p>
+</section>
+<style>
+  p { max-width:67ch; font-size:clamp(1.13rem, 1.7vw, 1.4rem); line-height:1.4; margin-top:1rem; letter-spacing:-.03em; text-wrap:pretty }
+  strong { white-space:nowrap }
+  .note { color:var(--muted); font-size:.94rem; letter-spacing:-.015em; margin-top:.68rem; max-width:86ch }
+</style>

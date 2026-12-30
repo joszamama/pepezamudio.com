@@ -1,0 +1,20 @@
+---
+const { locale, sections } = Astro.props;
+const es = locale === 'es';
+---
+<details class="link-menu contents" name="site-navigation">
+  <summary>
+    {es ? 'Secciones' : <><span class="wide">Jump to section</span><span class="compact">Sections</span></>}
+  </summary>
+  <nav class="menu-panel" aria-label={es ? 'Secciones' : 'Sections'}>
+    {sections.map(([key,label]) => <a href={'#'+key} data-astro-reload>{label}</a>)}
+  </nav>
+</details>
+<style>
+  .contents { margin-left:auto; font-size:.94rem; color:var(--red) }
+  .compact { display:none }
+  @media(max-width:520px) {
+    .wide { display:none }
+    .compact { display:inline }
+  }
+</style>

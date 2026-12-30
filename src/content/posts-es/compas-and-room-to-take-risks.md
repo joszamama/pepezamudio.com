@@ -1,28 +1,22 @@
 ---
-title: "Compás y el margen para arriesgar en investigación"
-description: "Aceptaron nuestro artículo sobre pruebas centradas en características en ASE 2026. El resultado también me hizo pensar en cómo la financiación condiciona las preguntas que puede hacerse un grupo."
+title: "¿Qué margen tienes para equivocarte?"
+description: "Cuando nos aceptaron el artículo de Compás, me quedé un buen rato mirando lo que ponía debajo de nuestros nombres."
 date: "2026-11-04"
-group: "research"
+group: "blog"
 ---
 
-Nuestro artículo [«Feature-Focused Test Generation»](https://doi.org/10.1145/3832783.3837479) fue aceptado en ASE 2026. Lo escribí con Gaetano Sapia, Alexi Turcotte, David Benavides, Marcel Böhme y Andreas Zeller. Del proyecto salió [Compás](https://github.com/fandango-fuzzer/compas), una herramienta para dirigir pruebas basadas en gramáticas hacia la característica que te interesa.
+Cuando estaba haciendo el grado en Sevilla, le pregunté a David Benavides por qué no colaborábamos más con los grandes centros de investigación del resto de Europa.
 
-Imagina que tienes una gramática para archivos PNG y que acaba de cambiar el decodificador de animaciones. Un generador puede producir PNG válidos, pero quizá dedique casi todo el tiempo a imágenes que nunca ejercitan la animación. Puedes añadir restricciones a mano para cada prueba, o generar un corpus enorme y esperar que algunas entradas lleguen al código adecuado. Yo quería que las opciones de la gramática fueran útiles para quien prueba el programa.
+Años después nos llegó el correo de ASE diciéndonos que nos habían aceptado [el artículo de Compás](https://doi.org/10.1145/3832783.3837479). Me quedé mirando lo que ponía debajo de los nombres de los autores. La Universidad de Sevilla, CISPA y el Instituto Max Planck de Seguridad y Privacidad. Y entre los autores estábamos David y yo.
 
-Compás extrae un modelo de características de una especificación de Fandango. Las alternativas, las partes opcionales y las restricciones se convierten en opciones que el investigador puede examinar. Elige un valor —PNG animados, por ejemplo— y Compás produce una especificación más pequeña para esa elección, una *porción*. Fandango genera las pruebas a partir de ella. Cada prueba conserva la etiqueta de su característica, lo que facilita relacionar la entrada con el código que ha ejercitado.
+Me hace bastante gracia pensar que me he tenido que ir a Alemania para acabar escribiendo un artículo con David sobre algo que aprendí trabajando con él en Sevilla.
 
-Esa relación importa más allá de una campaña de fuzzing. Si cambia un controlador de animaciones, quiero saber qué pruebas son relevantes sin pedirle a alguien que reconozca a simple vista el archivo binario correcto. El [artículo](https://doi.org/10.1145/3832783.3837479) contiene la evaluación; también está aquí la [copia de los autores](/papers/feature-focused-test-generation.pdf).
+Durante el grado había estudiado qué pasa cuando dejas que una persona elija las características de un programa. En Bochum, con Marcel Böhme, estaba estudiando las decisiones que toma un programa al generar una prueba. Tardé un tiempo en darme cuenta de lo mucho que se parecían los dos problemas.
 
-## Lo que me hizo pensar la aceptación
+Ahora me resulta facilísimo justificar los meses que pasé en Bochum. Te puedo pasar el enlace a un artículo que he escrito con Gaetano Sapia, Alexi Turcotte, David Benavides, Marcel Böhme y Andreas Zeller. ¿Qué te habría pasado el día antes de irme?
 
-Ver a la Universidad de Sevilla, CISPA y el Instituto Max Planck de Seguridad y Privacidad en un mismo artículo significó mucho para mí. Estudié en Sevilla y ahora hago el doctorado en CISPA. Esta colaboración reunió a personas que han influido en mi forma de pensar tanto sobre ingeniería del software como sobre pruebas de seguridad.
+Te habría podido contar qué quería aprender. Que íbamos a publicar un artículo juntos no te lo habría podido asegurar. Y una de las cosas que más agradezco es que nadie me pidiese que se lo asegurara.
 
-También me recordó una conversación que tuve con David Benavides durante el grado. Me preguntaba por qué las colaboraciones entre grupos españoles y grandes centros de investigación del resto de Europa parecían menos frecuentes de lo que podrían ser. Hay muchas razones, pero una se ha vuelto más concreta para mí desde que me fui: el margen que tiene un grupo para probar una idea incierta.
+Sigo sin saber hasta qué punto le he dado respuesta a la pregunta que le hice a David en Sevilla. Pero a veces pienso en lo que le estoy pidiendo a un estudiante cuando le propongo dedicar unos meses a una idea que igual no llega a ningún sitio. ¿Quién le paga esos meses? Y si al final no sale nada, ¿cuánto tiempo le queda para probar con otra cosa?
 
-Un grupo pequeño con financiación limitada quizá tenga que elegir proyectos capaces de producir pronto un artículo. Un grupo mayor y con más recursos puede dejar que alguien dedique tiempo a aprender un área nueva, apueste por cruzar disciplinas y, a veces, se equivoque. Esas decisiones se acumulan. Influyen en quién puede viajar, quién recibe comentarios tempranos y qué preguntas merece la pena intentar responder. La diferencia de financiación no solo ralentiza: cambia las preguntas que se pueden plantear.
-
-Estoy describiendo una ventaja de la que disfruto ahora. Mi trabajo con Marcel en MPI me dio tiempo para aprender, y la colaboración con David y mis compañeros dejó crecer una idea poco habitual. Agradezco esa libertad. Me gustaría que dependiera menos del lugar donde un investigador joven empieza su carrera. Me enorgullece que parte de este artículo venga de Sevilla.
-
-Si estás pensando en hacer un doctorado y tienes la posibilidad de trabajar fuera, te animaría a conocer otro entorno de investigación. Soy consciente de que «si puedes» encierra muchas dificultades. A mí la experiencia me cambió la idea de lo que un grupo de investigación debería poder ofrecer a sus estudiantes.
-
-Esta es una versión más breve y revisada de mi [publicación original en jzamudio.com](https://jzamudio.com/feature-focused-test-generation/), de julio de 2026.
+Me hace muchísima ilusión que parte de este artículo sea de Sevilla. Me gustaría que alguien que empiece a investigar allí tenga el mismo margen para equivocarse que he tenido yo en Alemania.

@@ -1,0 +1,25 @@
+---
+import CVLinks from './CVLinks.astro';
+import TeachingService from './TeachingService.astro';
+import ProfileTimeline from './ProfileTimeline.astro';
+import PageIntro from './PageIntro.astro';
+import '../styles/about.css';
+const { locale } = Astro.props;
+const es = locale === 'es';
+const sections = [
+  ['path-title',es?'Investigación y formación':'Research and education'],
+  ['teaching',es?'Docencia y dirección de trabajos':'Teaching and supervision'],
+  ['service',es?'Revisión científica y comités':'Reviewing and service'],
+  ['training',es?'Cursos y escuelas de verano':'Courses and summer schools'],
+];
+---
+<div class="about wrap">
+  <PageIntro {locale} {sections} title={es?'Sobre mí':'About me'}>
+    <p>{es ? <>Soy José Antonio Zamudio Amaya. En 2023 me mudé de Sevilla a Saarbrücken para hacer el doctorado con Andreas Zeller en <a href="https://cispa.de/">CISPA</a>. Estudio cómo encontrar fallos de seguridad en el software. Tengo previsto terminar el doctorado en noviembre de 2027.</> : <>I’m José Antonio Zamudio Amaya. In 2023 I moved from Seville to Saarbrücken to pursue a PhD with Andreas Zeller at <a href="https://cispa.de/">CISPA</a>. I study how to find security flaws through software testing. I expect to finish in November 2027.</>}</p>
+    <aside class="cv-links" slot="aside" aria-label={es ? 'Currículum' : 'Curriculum vitae'}>
+      <CVLinks {locale} showDate />
+    </aside>
+  </PageIntro>
+  <ProfileTimeline locale={locale}/>
+  <TeachingService locale={locale} />
+</div>

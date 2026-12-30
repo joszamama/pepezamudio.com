@@ -1,105 +1,69 @@
 ---
+import {publications} from '../lib/data.js';
 const isSpanish = Astro.props.locale === 'es';
-const teaching = [
-  {
-    number: '7', unit: 'theses', title: 'Supervision', date: '2024–2026',
-    detail: 'I advised Saarland University theses on TLS/X.509 fuzzing, injection testing, property-based testing, and program repair. One project led to an ISSTA 2025 paper; another graduate is now a founding engineer at a company applying methods from his MSc thesis.',
-  },
-  {
-    number: '207', unit: 'students', title: 'Security Testing', date: '2023–2024',
-    detail: 'As a teaching assistant for the advanced course, I helped design exercises, projects, and exams on fuzzing, static analysis, and vulnerability discovery.',
-  },
-  {
-    number: '100+', unit: 'participants', title: 'Fuzzing with Fandango', date: '2025–2026',
-    detail: 'At the RIO Summer School, I co-taught a three-hour hands-on tutorial on grammars, Python constraints, and testing stateful protocols. The open guide lets others use the material.',
-    url: 'https://fandango-fuzzer.github.io/_static/fandango.pdf',
-  },
-];
-
+const t = (en,es) => isSpanish ? es : en;
+const fse = publications.find(p=>p.id==='fse-tutorial');
+const icse = publications.find(p=>p.venue==='ICSE' && p.year==='2027' && p.track==='tutorial');
 const training = [
-  { year: '2024', name: 'TAROT Summer School', detail: 'Software testing, verification, and validation · University of Bergamo' },
-  { year: '2024', name: 'Fuzzing and Software Security Summer School', detail: 'National University of Singapore' },
-  { year: '2024', name: 'Scientific Writing I & II', detail: 'CISPA' },
-  { year: '2024', name: 'Cybersecurity Skills', detail: 'National Institute of Cybersecurity' },
-  { year: '2024', name: 'Project management and pitch coaching', detail: 'Impulsplus · Beth Susanne' },
+  {year:'2024', name:'TAROT Summer School', detail:t('University of Bergamo','Universidad de Bérgamo')},
+  {year:'2024', name:'Fuzzing and Software Security Summer School', detail:t('National University of Singapore','Universidad Nacional de Singapur')},
+  {year:'2024', name:t('Scientific Writing I & II','Redacción científica I y II'), detail:'CISPA'},
+  {year:'2024', name:t('Cybersecurity Skills','Competencias en ciberseguridad'), detail:t('National Institute of Cybersecurity','Instituto Nacional de Ciberseguridad')},
+  {year:'2024', name:t('Project management and pitch coaching','Gestión de proyectos y preparación de presentaciones'), detail:'Impulsplus, Beth Susanne'},
 ];
-
+const roles = {
+  posters:t('Program Committee for Posters','Comité de programa de pósteres'),
+  program:t('Program Committee','Comité de programa'),
+  reviewer:t('Reviewer','Revisor'),
+  artifacts:t('Artifact Evaluation Committee','Comité de evaluación de artefactos'),
+  tools:t('Program Committee for Tools and Datasets','Comité de programa de herramientas y conjuntos de datos'),
+  web:t('Website Chair','Responsable de la web'),
+};
 const service = [
-  { year: '2027', name: 'IEEE International Conference on Software Testing, Verification and Validation (ICST)', detail: 'Program committee · Posters Track' },
-  { year: '2027', name: 'International Workshop on Mutation Analysis (Mutation), co-located with ICST', detail: 'Program committee' },
-  { year: '2026', name: 'IEEE Transactions on Software Engineering (TSE)', detail: 'Reviewer' },
-  { year: '2026', name: 'ACM Transactions on Software Engineering and Methodology (TOSEM)', detail: 'Reviewer' },
-  { year: '2026', name: 'IEEE/ACM International Conference on Automated Software Engineering (ASE)', detail: 'Artifact Evaluation Committee · Tools and Datasets Programme Committee' },
-  { year: '2026', name: 'ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)', detail: 'Artifact evaluation' },
-  { year: '2025', name: 'International Workshop on Search-Based and Fuzz Testing (SBFT 2026)', detail: 'Website chair' },
-  { year: '2024', name: 'Journal of Systems and Software (JSS)', detail: 'Reviewer' },
+  {year:'2027',name:'IEEE International Conference on Software Testing, Verification and Validation (ICST)',roles:[roles.posters]},
+  {year:'2027',name:'International Workshop on Mutation Analysis (Mutation) '+t('at ICST','en ICST'),roles:[roles.program]},
+  {year:'2026',name:'IEEE Transactions on Software Engineering (TSE)',roles:[roles.reviewer]},
+  {year:'2026',name:'ACM Transactions on Software Engineering and Methodology (TOSEM)',roles:[roles.reviewer]},
+  {year:'2026',name:'IEEE/ACM International Conference on Automated Software Engineering (ASE)',roles:[roles.artifacts,roles.tools]},
+  {year:'2026',name:'ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)',roles:[roles.artifacts]},
+  {year:'2025',name:'International Workshop on Search-Based and Fuzz Testing (SBFT 2026)',roles:[roles.web]},
+  {year:'2024',name:'Journal of Systems and Software (JSS)',roles:[roles.reviewer]},
 ];
-const teachingEs = [
-  { unit: 'tesis', title: 'Dirección de trabajos', detail: 'He asesorado trabajos en la Universidad del Sarre sobre fuzzing de TLS/X.509, pruebas de inyección, pruebas basadas en propiedades y reparación de programas. Uno dio lugar a un artículo en ISSTA 2025; otro estudiante es ahora ingeniero del equipo fundador de una empresa que aplica técnicas de su trabajo fin de máster.' },
-  { unit: 'estudiantes', title: 'Security Testing', detail: 'Como asistente docente de esta asignatura avanzada, ayudé a preparar ejercicios, proyectos y exámenes sobre fuzzing, análisis estático y búsqueda de vulnerabilidades.' },
-  { unit: 'participantes', title: 'Fuzzing with Fandango', detail: 'En la escuela de verano RIO impartí con mis coautores un tutorial práctico de tres horas sobre gramáticas, restricciones en Python y pruebas de protocolos con estado. La guía abierta permite reutilizar el material.' },
-];
-const trainingEs = [
-  { detail: 'Pruebas, verificación y validación de software · Universidad de Bérgamo' },
-  { detail: 'Universidad Nacional de Singapur' },
-  { name: 'Escritura científica I y II' },
-  { name: 'Competencias en ciberseguridad', detail: 'Instituto Nacional de Ciberseguridad' },
-  { name: 'Gestión de proyectos y preparación de presentaciones', detail: 'Impulsplus · Beth Susanne' },
-];
-const serviceEs = [
-  { name: 'IEEE International Conference on Software Testing, Verification and Validation (ICST)', detail: 'Comité de programa · área de pósteres' },
-  { name: 'International Workshop on Mutation Analysis (Mutation), junto a ICST', detail: 'Comité de programa' },
-  { detail: 'Revisor' },
-  { detail: 'Revisor' },
-  { detail: 'Comité de evaluación de artefactos · Comité de programa de herramientas y conjuntos de datos' },
-  { detail: 'Evaluación de artefactos' },
-  { detail: 'Responsable de la web' },
-  { detail: 'Revisor' },
-];
-const localize = (items, translations) => items.map((item, index) => ({ ...item, ...translations[index] }));
-const visibleTeaching = isSpanish ? localize(teaching, teachingEs) : teaching;
-const visibleTraining = isSpanish ? localize(training, trainingEs) : training;
-const visibleService = isSpanish ? localize(service, serviceEs) : service;
-const byYear = (items) => [...new Set(items.map((item) => item.year))]
-  .map((year) => ({ year, items: items.filter((item) => item.year === year) }));
-const trainingByYear = byYear(visibleTraining);
-const serviceByYear = byYear(visibleService);
-
+const byYear = (items) => [...new Set(items.map(item=>item.year))]
+  .map(year=>({year,items:items.filter(item=>item.year===year)}));
 ---
-<section class="wrap career" id="teaching" aria-labelledby="teaching-title">
-  <div class="career-heading"><div><span class="section-kicker">{isSpanish ? "Docencia y dirección" : "Teaching & supervision"}</span><h2 class="section-title" id="teaching-title">{isSpanish ? "Lo que he enseñado." : "What I’ve taught."}</h2></div><p>{isSpanish ? "Mi investigación también llega a las aulas, a los trabajos de estudiantes y a tutoriales que cualquiera puede usar." : "My research also lives in courses, thesis projects, and tutorials that other people can use."}</p></div>
-  <div class="teach-grid">
-    {visibleTeaching.map((item) => <article class="teach-card"><div class="teach-top"><strong>{item.number}<span>{item.unit}</span></strong><time>{item.date}</time></div><h3>{item.title}</h3><p>{item.detail}</p>{item.url && <a href={item.url} target="_blank" rel="noopener noreferrer">{isSpanish ? "Leer la guía" : "Read the guide"} ↗</a>}</article>)}
-  </div>
-  <div class="professional-grid">
-    <section class="professional-section" id="service" aria-labelledby="service-title"><div class="professional-heading"><span class="section-kicker">{isSpanish ? "Comunidad científica" : "Research community"}</span><h3 id="service-title">{isSpanish ? "Servicio." : "Service."}</h3></div><div class="year-groups">{serviceByYear.map((group) => <div class="year-group"><span class="year-label">{group.year}</span><ul>{group.items.map((item) => <li><strong>{item.name}</strong><span class="professional-detail">{item.detail}</span></li>)}</ul></div>)}</div></section>
-    <section class="professional-section" id="training" aria-labelledby="training-title"><div class="professional-heading"><span class="section-kicker">{isSpanish ? "Aprendizaje" : "Learning"}</span><h3 id="training-title">{isSpanish ? "Formación." : "Training."}</h3></div><div class="year-groups">{trainingByYear.map((group) => <div class="year-group"><span class="year-label">{group.year}</span><ul>{group.items.map((item) => <li><strong>{item.name}</strong><span class="professional-detail">{item.detail}</span></li>)}</ul></div>)}</div></section>
+<section class="page-section" id="teaching" aria-labelledby="teaching-title">
+  <h2 id="teaching-title">{t('Teaching and supervision','Docencia y dirección de trabajos')}</h2>
+  <div class="teaching-list">
+    <article>
+      <h3><span>7</span> {t('theses supervised','trabajos dirigidos')}</h3>
+      <div class="teaching-date">2024–{t('present','actualidad')}</div>
+      <p>{t('At Saarland University, I supervise theses on certificate validation, injection testing, property-based testing and program repair. One thesis led to an ISSTA 2025 paper. One student started a PhD at CISPA and another became a founding engineer at a startup.','En la Universidad del Sarre dirijo trabajos sobre validación de certificados, detección de inyecciones, pruebas basadas en propiedades y reparación de programas. De uno de ellos salió un artículo en ISSTA 2025. Un estudiante empezó el doctorado en CISPA y otro se incorporó como ingeniero al equipo fundador de una startup.')}</p>
+    </article>
+    <article>
+      <h3><span>2</span> {t('conference tutorials','tutoriales en congresos')}</h3>
+      <div class="teaching-date">2025–{t('present','actualidad')}</div>
+      <p>{isSpanish ? <>Enseño a generar pruebas para formatos de archivo y protocolos de red. En <a href={fse.pdf}>FSE 2026</a> impartí un tutorial práctico con mis coautores. En <a href={icse.url}>ICSE 2027</a> enseñaremos a escribir especificaciones a mano y con modelos de lenguaje.</> : <>I teach developers how to generate tests for file formats and network protocols. I taught a hands-on tutorial with my coauthors at <a href={fse.pdf}>FSE 2026</a>. At <a href={icse.url}>ICSE 2027</a> we’ll teach participants to write specifications by hand and with language models.</>}</p>
+      <p>{t('Andreas Zeller taught our material to over 100 participants at the RIO Summer School in 2025.', 'En 2025, Andreas Zeller impartió nuestro tutorial a más de 100 asistentes a la escuela de verano RIO.')}</p>
+    </article>
+    <article>
+      <h3><span>207</span> {t('students','estudiantes')}</h3>
+      <div class="teaching-date">2023–2024</div>
+      <p>{t('I was a teaching assistant for Security Testing at Saarland University. I helped design the exercises, projects and exams for this advanced course.', 'En la Universidad del Sarre colaboré en la docencia de Security Testing, una asignatura avanzada sobre pruebas de seguridad. Participé en la preparación de los ejercicios, los proyectos y los exámenes.')}</p>
+    </article>
   </div>
 </section>
-<style>
-  .career{padding-top:115px}
-  .career-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:34px}
-  .career-heading p{max-width:340px;margin:0 0 5px;color:#61716a;font-size:16px;line-height:1.65}
-  .teach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .teach-card{min-height:325px;padding:27px 28px;background:#e9eee5;border-radius:20px;display:flex;flex-direction:column}
-  .teach-top{display:flex;align-items:start;justify-content:space-between;gap:10px}
-  .teach-top strong{font:800 clamp(50px,5vw,70px)/1 'Manrope',sans-serif;letter-spacing:-.07em;color:#253b3c}
-  .teach-top strong span{display:block;margin-top:9px;font:500 10px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:#6b8b64}
-  .teach-top time{font:500 10px 'DM Mono',monospace;color:#678260;white-space:nowrap;margin-top:7px}
-  .teach-card h3{font:800 21px/1.2 'Manrope',sans-serif;letter-spacing:-.04em;margin:30px 0 8px}
-  .teach-card p{color:#61716a;font-size:13px;line-height:1.65;margin:0 0 14px}
-  .teach-card a{align-self:start;margin-top:auto;font-size:12px;font-weight:800;border-bottom:1px solid #9fb39f;padding-bottom:4px}
-  .professional-grid{display:grid;gap:58px;margin-top:92px}
-  .professional-section{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.5fr);gap:70px}
-  .professional-grid h3{font:800 clamp(30px,3.3vw,42px)/1.15 'Manrope',sans-serif;letter-spacing:-.05em;margin:12px 0 0}
-  .year-groups{border-top:1px solid #d3ddd4}
-  .year-group{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid #d3ddd4}
-  .year-label{font:500 11px 'DM Mono',monospace;color:#779358;padding-top:2px}
-  .year-group ul{margin:0;padding:0;list-style:none}
-  .year-group li{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:11px;row-gap:2px;line-height:1.45}
-  .year-group li+li{margin-top:10px}
-  .year-group strong{font-size:13px;font-weight:800}
-  .professional-detail{font-size:12px;color:#687971}
-  @media(max-width:850px){.career-heading{align-items:start;flex-direction:column;gap:16px}.career-heading p{max-width:650px}.teach-grid{grid-template-columns:1fr 1fr}.professional-section{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:35px}}
-  @media(max-width:620px){.career{padding-top:80px}.teach-grid,.professional-section{grid-template-columns:1fr}.teach-card{min-height:0}.professional-grid{margin-top:75px;gap:55px}.professional-section{gap:22px}}
-</style>
+<section class="page-section" id="service" aria-labelledby="service-title">
+  <h2 id="service-title">{isSpanish ? 'Revisión científica y comités' : 'Reviewing and service'}</h2>
+  {byYear(service).map(group => <div class="cv-row service-row">
+    <span class="when">{group.year}</span>
+    <ul class="roles">{group.items.map(item => <li><strong>{item.name}</strong><div>{item.roles.map(role=><span class="role">{role}</span>)}</div></li>)}</ul>
+  </div>)}
+</section>
+<section class="page-section" id="training" aria-labelledby="training-title">
+  <h2 id="training-title">{isSpanish ? 'Cursos y escuelas de verano' : 'Courses and summer schools'}</h2>
+  {byYear(training).map(group => <div class="cv-row">
+    <span class="when">{group.year}</span>
+    <ul class="roles">{group.items.map(item => <li><strong>{item.name}</strong><span>{item.detail}</span></li>)}</ul>
+  </div>)}
+</section>

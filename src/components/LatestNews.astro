@@ -1,49 +1,51 @@
 ---
+import { newsFor } from '../lib/news.js';
 import { localizedHref } from '../lib/locale.js';
-
-const { locale = 'en' } = Astro.props;
-const news = [
-  {
-    month: '2026-12', href: '/research/#papers',
-    en: 'ICST 2027 accepted two of our research papers, on Tablao and FanCert.',
-    es: 'Nos aceptaron dos artículos de investigación en ICST 2027, sobre Tablao y FanCert.',
-  },
-  {
-    month: '2026-11', href: 'https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/',
-    en: 'Google named me a 2026 PhD Fellow in Software Engineering and Programming Languages.',
-    es: 'Google me concedió una Google PhD Fellowship en ingeniería del software y lenguajes de programación.',
-  },
-  {
-    month: '2026-10', href: '/slides/',
-    en: 'I presented Compás at ASE 2026 in Munich.',
-    es: 'Presenté Compás en ASE 2026 en Múnich.',
-  },
-];
-const date = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const { locale } = Astro.props;
+const es = locale === 'es';
+const month = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const news = newsFor(es);
+const limit = 5;
 ---
 <section class="wrap news" aria-labelledby="news-title">
-  <h2 id="news-title" class="section-kicker">{locale === 'es' ? 'Últimas noticias' : 'Latest news'}</h2>
-  <ul>
-    {news.map(item => (
-      <li>
-        <a href={localizedHref(item.href, locale)}>
-          <time datetime={item.month}>{date.format(new Date(item.month))}</time>
-          <span>{item[locale]}</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <h2 id="news-title">{es ? 'Últimas noticias' : 'Latest news'}</h2>
+  <div>
+    {[news.slice(0,limit),news.slice(limit)].map((items,i) => {
+      const List = i ? 'details' : 'div';
+      return items.length > 0 && <List>
+        {i === 1 && <summary>
+          <span>{es ? 'Ver noticias anteriores' : 'Show previous news'}</span>
+          <span>{es ? 'Ocultar noticias anteriores' : 'Hide previous news'}</span>
+        </summary>}
+        <ul>
+          {items.map(item => (
+            <li>
+              <time datetime={item.date}>{month.format(new Date(item.date))}</time>
+              <span>
+                {item.before} <a href={localizedHref(item.href, locale)}>{item.label}</a>{item.second &&
+                  <>{es ? ' y ' : ' and '}<a href={localizedHref(item.second.href, locale)}>{item.second.label}</a></>
+                }{item.after && ' ' + item.after}.
+              </span>
+            </li>
+          ))}
+        </ul>
+      </List>
+    })}
+  </div>
 </section>
 <style>
-  .news{display:grid;grid-template-columns:190px 1fr;gap:45px;padding-block:52px;border-bottom:1px solid #d6dfd5}
-  h2{margin:0;align-self:start;padding-top:24px}
-  ul{margin:0;padding:0;list-style:none}
-  li+li{border-top:1px solid #d6dfd5}
-  a{display:grid;grid-template-columns:100px 1fr auto;align-items:baseline;gap:24px;padding:20px 0;font:600 18px/1.5 Manrope,sans-serif;letter-spacing:-.02em}
-  time{font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:#52685d}
-  .arrow{color:#557039}
-  a:hover,a:focus-visible{color:#4a742c;text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:900px){.news{grid-template-columns:1fr;gap:12px;padding-block:36px}h2{padding-top:0}}
-  @media(max-width:600px){a{grid-template-columns:1fr auto;gap:6px 12px;font-size:16px}time{grid-column:1/-1}}
+  summary { padding-block: .85rem; text-decoration: underline; border-top:var(--line) }
+  details[open] summary span:first-child, details:not([open]) summary span:last-child { display:none }
+  summary + ul { border-top:var(--line) }
+  .news { display: grid; grid-template-columns: 32% 1fr; border-top: var(--strong-line); padding-top: 22px }
+  h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem) }
+  ul { list-style: none; padding: 0 }
+  li { display: grid; grid-template-columns: 17% 1fr; padding: 11px 0; font-size: 1.0625rem; letter-spacing: -.02em }
+  li + li { border-top: var(--line) }
+  time { font-size: .9375rem; font-weight: 600; color: var(--muted); line-height: 1.7 }
+  @media (max-width: 850px) {
+    .news { grid-template-columns: 1fr; gap: 7px; padding-top: 18px }
+    li { grid-template-columns: 5.1rem 1fr; font-size: .9375rem; line-height: 1.44 }
+    time { font-size: .8125rem; line-height: 1.65 }
+  }
 </style>

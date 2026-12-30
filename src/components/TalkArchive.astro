@@ -1,0 +1,47 @@
+---
+import { talkStops } from '../lib/talks.js';
+const es = Astro.props.locale === 'es';
+const cities = { Vienna: 'Viena', Seville: 'Sevilla', Bern: 'Berna', Munich: 'Múnich', Montréal: 'Montreal' };
+const talks = talkStops.flatMap(stop => stop.talks.map(talk => ({
+  ...talk,
+  title: es && talk.titleEs || talk.title,
+  year: talk.event.match(/\d{4}/)[0],
+  city: es ? (cities[stop.city] || stop.city) : stop.city,
+}))).reverse();
+const years = [...new Set(talks.map(talk => talk.year))].sort().reverse();
+---
+<section class="wrap page-section" id="talks" aria-labelledby="archive-title">
+  <h2 id="archive-title">{es ? 'Todas las charlas' : 'All talks'}</h2>
+  {years.map(year =>
+    <div>
+      <h3>{year}</h3>
+      <ul>
+        {talks.filter(talk => talk.year===year).map(talk =>
+          <li>
+            <span>{talk.event.replace(' '+year, '')}<small>{talk.city}</small></span>
+            <span>
+              {talk.url ? <a href={talk.url}>{talk.title}</a> : talk.title}
+              {talk.slides && <a class="deck" href={talk.slides} data-astro-reload>{es ? 'Diapositivas' : 'Slides'}</a>}
+            </span>
+          </li>)}
+      </ul>
+    </div>)}
+</section>
+<style>
+  div + div { border-top:var(--line) }
+  div { display:grid; grid-template-columns:16% 1fr; padding-block:1.35rem }
+  h3 { font-size:1.4rem }
+  ul { padding:0; list-style:none }
+  li { display:grid; grid-template-columns:27% 1fr; gap:1.25rem; font-size:1.07rem; font-weight:530; line-height:1.35 }
+  li+li { margin-top:1.25rem }
+  li span:first-child { font-size:.96rem }
+  small { display:block; font-size:.92rem; color:var(--muted); font-weight:425; margin-top:.12rem }
+  a { color:inherit; text-decoration-color:var(--rule) }
+  a:hover, .deck { color:var(--red) }
+  .deck { display:block; font-size:.94rem; width:fit-content; margin-block:.45rem }
+  @media(max-width:740px) {
+    div,li { grid-template-columns:1fr; gap:.3rem }
+    div { gap:.95rem }
+    small { display:inline; margin-left:.65rem }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+const {from,to,city,title,place,locale,id,visit,period} = Astro.props;
+const es=locale==='es';
+const fmt=new Intl.DateTimeFormat(es?'es-ES':'en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+const date=(v) => fmt.format(new Date(v+'-01T00:00:00Z')).replace('.', '').replace(/^Sept /,'Sep ');
+---
+<li class:list={['entry', period?'position':'milestone',{visit}]} id={id} data-period={period} data-from={from} data-to={to}>
+  <div class="stamp">
+    <span>{to && <>{to==='now' ? (es?'Actualidad':'Present') : <time datetime={to}>{date(to)}</time>} – </>}<time datetime={from}>{date(from)}</time></span>
+    {city && <span class="city">{city}</span>}
+  </div>
+  <div class="moment">
+    {period && <><h3>{title}</h3><div class="institution">{place}</div></>}
+    {visit && <h4>{title}</h4>}
+    <slot/>
+  </div>
+  <slot name="events" />
+</li>

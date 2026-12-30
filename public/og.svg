@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#1d2d31"/><circle cx="1010" cy="130" r="280" fill="#2b4445"/><circle cx="1010" cy="130" r="188" fill="none" stroke="#a4d552" stroke-width="2" opacity=".5"/><text x="85" y="235" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#a4d552">PEPE ZAMUDIO</text><text x="80" y="358" font-family="Arial,sans-serif" font-size="78" font-weight="700" fill="#f5f3ed">Research. Build.</text><text x="80" y="452" font-family="Arial,sans-serif" font-size="78" font-weight="700" fill="#f5f3ed">Break things.</text><text x="85" y="555" font-family="Arial,sans-serif" font-size="28" fill="#c1cfca">Systems security · Software testing · Fuzzing</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Arial, sans-serif" fill="#111110">
+  <title>José Antonio Zamudio Amaya — Pepe Zamudio</title>
+  <rect width="1200" height="630" fill="#f9f9f7"/>
+  <g fill="#ed3916" transform="translate(68 55) scale(1.3)">
+    <path fill-rule="evenodd" d="M0 43V1H17A11 11 0 0 1 17 23H9V43ZM9 8V16H16A4 4 0 0 0 16 8Z"/>
+    <path d="M30 1H47V8L25 35H47V43H13V36L35 9H32Z"/>
+  </g>
+  <text x="1132" y="91" text-anchor="end" font-size="32" font-weight="600" letter-spacing="-1.2">pepezamudio.com</text>
+  <path d="M68 148H1132" stroke="#111110" stroke-width="3"/>
+  <g font-size="137" font-weight="700" letter-spacing="-9.5">
+    <text x="61" y="309">José Antonio</text>
+    <text x="61" y="443">Zamudio Amaya</text>
+  </g>
+  <text x="68" y="548" font-size="42" letter-spacing="-1.6">Most people know me as <tspan fill="#b93013" font-weight="600">Pepe Zamudio</tspan>.</text>
+</svg>

@@ -1,8 +1,10 @@
 ---
+import CVLinks from '../components/CVLinks.astro';
+import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
 import { localizedHref, englishPath, spanishPath } from '../lib/locale.js';
 const {
-  title = 'Pepe Zamudio — Systems security researcher',
+  title = 'José Antonio Zamudio Amaya — Software testing and security',
   description = 'Publications, research software, merged fixes, and public security reports by José Antonio “Pepe” Zamudio Amaya.',
   image = '/og.png',
   locale = Astro.currentLocale === 'es' ? 'es' : 'en',
@@ -22,20 +24,34 @@ const spanishSwitchUrl = hasAlternate || locale === 'es' ? spanishPath(current) 
 const isSpanish = locale === 'es';
 const imageUrl = new URL(image, Astro.site).toString();
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
-const links = [
-  ['Home', 'Inicio', '/'],
+const sections = [
   ['About', 'Sobre mí', '/about/'],
-  ['Research', 'Investigación', '/research/'],
+  ['Papers', 'Artículos', '/research/'],
+  ['Projects', 'Proyectos', '/projects/'],
   ['Impact', 'Impacto', '/impact/'],
+  ['Talks', 'Charlas', '/slides/'],
   ['Blog', 'Blog', '/blog/'],
 ];
+const profiles = [
+  ['Scholar', 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ'],
+  ['GitHub', 'https://github.com/joszamama'],
+  ['LinkedIn', 'https://www.linkedin.com/in/joszamama/'],
+  ['ORCID', 'https://orcid.org/0000-0002-5025-7424'],
+];
+const flags = [
+  ['andalucia.svg', 'Flag of Andalucía', 'Bandera de Andalucía'],
+  ['romani.svg', 'Romani flag', 'Bandera del pueblo gitano'],
+  ['spain.png', 'Flag of Spain', 'Bandera de España'],
+  ['europe.svg', 'Flag of Europe', 'Bandera de Europa'],
+];
+const backToTop = isSpanish ? 'Volver arriba' : 'Back to top';
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f3ed" />
+    <meta name="theme-color" content="#f9f9f7" />
     <ClientRouter />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -43,11 +59,8 @@ const links = [
     {hasAlternate && <><link rel="alternate" hreflang="en" href={englishUrl} /><link rel="alternate" hreflang="es" href={spanishUrl} /><link rel="alternate" hreflang="x-default" href={englishUrl} /></>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Pepe Zamudio — Blog" href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Pepe Zamudio" />
+    <meta property="og:site_name" content="José Antonio Zamudio Amaya (Pepe Zamudio)" />
     <meta property="og:locale" content={isSpanish ? "es_ES" : "en_US"} />
     {hasAlternate && <meta property="og:locale:alternate" content={isSpanish ? "en_US" : "es_ES"} />}
     <meta property="og:title" content={title} />
@@ -56,12 +69,13 @@ const links = [
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={isSpanish ? 'Pepe Zamudio — investigación en seguridad y pruebas de software' : 'Pepe Zamudio — software testing and security research'} />
+    <meta property="og:image:alt" content="José Antonio Zamudio Amaya (Pepe Zamudio)" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content="José Antonio Zamudio Amaya (Pepe Zamudio)" />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -69,74 +83,106 @@ const links = [
       name: 'José Antonio Zamudio Amaya',
       alternateName: 'Pepe Zamudio',
       url: 'https://pepezamudio.com',
-      jobTitle: isSpanish ? 'Doctorando e investigador en seguridad de sistemas' : 'Ph.D. candidate and systems security researcher',
+      jobTitle: isSpanish ? 'Doctorando en pruebas y seguridad del software' : 'PhD researcher in software testing and security',
       affiliation: { '@type': 'Organization', name: 'CISPA Helmholtz Center for Information Security' },
-      sameAs: ['https://github.com/joszamama', 'https://www.linkedin.com/in/joszamama/', 'https://scholar.google.es/citations?user=uhmSfGUAAAAJ', 'https://orcid.org/0000-0002-5025-7424', 'https://www.instagram.com/guaito/'],
+      sameAs: profiles.map(([, href]) => href).filter(href => href.startsWith('https://')),
     })} />
     {current === '/' && <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Pepe Zamudio',
-      alternateName: 'José Antonio Zamudio Amaya',
+      name: 'José Antonio Zamudio Amaya',
+      alternateName: 'Pepe Zamudio',
       url: 'https://pepezamudio.com/',
     })} />}
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{isSpanish ? "Saltar al contenido" : "Skip to content"}</a>
-    <div class:list={['site-shell', currentEnglishPath === '/' && 'home-page']}>
-      <header class="site-header wrap">
-        <a href={localizedHref("/", locale)} class="brand" aria-label={isSpanish ? "Pepe Zamudio, inicio" : "Pepe Zamudio, home"}><img class="brand-mark" src="/favicon.svg" alt="" width="39" height="39" /><span class="brand-name">pepe zamudio<span class="brand-dot">.</span></span></a>
-        <nav class="main-nav" aria-label={isSpanish ? "Navegación principal" : "Main navigation"}>
-          {links.map(([en, es, href]) => <a class:list={{ active: currentEnglishPath === href || (href === '/blog/' && currentEnglishPath.startsWith('/blog/')) }} href={localizedHref(href, locale)}>{isSpanish ? es : en}</a>)}
-        </nav>
-        <div class="language-switch" aria-label={isSpanish ? "Idioma" : "Language"}><a href={englishSwitchUrl} lang="en" aria-current={!isSpanish ? "page" : undefined}>EN</a><span aria-hidden="true">/</span><a href={spanishSwitchUrl} lang="es" aria-current={isSpanish ? "page" : undefined}>ES</a></div>
-        <a class="header-contact" href="https://www.linkedin.com/in/joszamama/" target="_blank" rel="noopener noreferrer">{isSpanish ? "Contacto" : "Contact"} <span aria-hidden="true">↗</span></a>
-      </header>
-      <main id="main"><slot /></main>
-      <footer class="site-footer">
-        <div class="wrap footer-grid">
-          <div><a href={localizedHref("/", locale)} class="footer-brand">Pepe Zamudio<span>.</span></a><p>{isSpanish ? "Investigación en pruebas de software y seguridad en CISPA." : "Software testing and security research at CISPA."}</p></div>
-          <div class="footer-links"><span>{isSpanish ? "Explora" : "Explore"}</span>{links.map(([en, es, href]) => <a href={localizedHref(href, locale)}>{isSpanish ? es : en}</a>)}<a href={localizedHref("/slides/", locale)}>{isSpanish ? "Diapositivas" : "Slides"}</a></div>
-          <div class="footer-links"><span>{isSpanish ? "En otros sitios" : "Elsewhere"}</span><a href="https://github.com/joszamama" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://scholar.google.es/citations?user=uhmSfGUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://www.linkedin.com/in/joszamama/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://orcid.org/0000-0002-5025-7424" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://www.instagram.com/guaito/" target="_blank" rel="noopener noreferrer">Instagram @guaito ↗</a></div>
+    <header class="site-header wrap" id="top">
+      <a href={localizedHref('/', locale)} class="brand" aria-current={currentEnglishPath === '/' ? 'page' : undefined}
+        aria-label={isSpanish ? 'Pepe Zamudio, inicio' : 'Pepe Zamudio, home'}>
+        <img src="/favicon.svg" alt="" width="48" height="44" />
+      </a>
+      <nav class="main-nav" aria-label={isSpanish ? 'Navegación principal' : 'Main navigation'}>
+        {sections.map(([en, es, path]) =>
+          <a href={localizedHref(path, locale)}
+            aria-current={currentEnglishPath.startsWith(path) ? 'page' : undefined}>
+            {isSpanish ? es : en}
+          </a>
+        )}
+      </nav>
+      <span class="header-email" id="contact">jose.zamudio [at] cispa.de</span>
+      <nav class="profile-nav" aria-label={isSpanish ? 'Perfil e idioma' : 'Profile and language'}>
+        <details class="link-menu cv-picker" name="site-navigation">
+          <summary>CV</summary>
+          <div class="menu-panel">
+            <CVLinks {locale} />
+          </div>
+        </details>
+        <span class="language-switch" role="group" aria-label={isSpanish ? 'Idioma' : 'Language'}>
+          {['en','es'].map(code => code === locale
+            ? <span lang={code} aria-current="true" aria-label={code==='en'?'English':'Español'}>{code.toUpperCase()}</span>
+            : <a href={code==='en' ? englishSwitchUrl : spanishSwitchUrl} lang={code} hreflang={code} aria-label={code==='en' ? hasAlternate ? 'English' : 'English homepage' : 'Español'}>{code.toUpperCase()}</a>
+          )}
+        </span>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap" id="footer">
+      <div class="signature">
+        <span class="footer-name">José Antonio Zamudio Amaya</span>
+        <div class="flags">
+          {flags.map(([file, en, es]) =>
+            <img src={`/flags/${file}`} alt={isSpanish ? es : en} title={isSpanish ? es : en}
+              width="30" height="20" loading="lazy" decoding="async" />
+          )}
         </div>
-        <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Pepe Zamudio</span><span>José Antonio Zamudio Amaya · {isSpanish ? "Saarbrücken, Alemania" : "Saarbrücken, Germany"}</span></div>
-      </footer>
-    </div>
+      </div>
+      <nav class="footer-links" aria-label={isSpanish ? 'Perfiles' : 'Profiles'}>
+        {profiles.map(([label, href]) => <a href={href} aria-label={label==='Scholar'?'Google Scholar':undefined}>{label}</a>)}
+      </nav>
+      <button class="to-top" type="button" aria-label={backToTop} title={backToTop} hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M10 18V2M3 9l7-7 7 7" />
+        </svg>
+      </button>
+    </footer>
     <script>
-      let revealObserver;
-      const setupReveals = () => {
-        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        revealObserver = new IntersectionObserver((entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('reveal-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
-        for (const section of document.querySelectorAll('main > section')) {
-          if (section.classList.contains('contact-band')) continue;
-          if (section.getBoundingClientRect().top <= window.innerHeight * 0.85) continue;
-          section.classList.add('reveal-pending');
-          revealObserver.observe(section);
+      function closeMenu(event:Event) {
+        const menu=document.querySelector<HTMLDetailsElement>('.link-menu[open]');
+        if (!menu) return;
+        if (event instanceof KeyboardEvent && event.key === 'Escape') {
+          menu.open=false;
+          menu.querySelector('summary')?.focus();
+        } else if (!(event instanceof KeyboardEvent) && (!menu.contains(event.target as Node) || (event.type==='click' && (event.target as Element).closest('a')))) {
+          menu.open=false;
         }
-      };
-      document.addEventListener('astro:before-swap', () => revealObserver?.disconnect());
-      document.addEventListener('astro:page-load', setupReveals);
+      }
+      document.addEventListener('keydown',closeMenu);
+      document.addEventListener('click',closeMenu);
+      document.addEventListener('focusin',closeMenu);
+      function syncNav() {
+        document.querySelector('.link-menu[open]')?.removeAttribute('open');
+        const language = document.querySelector<HTMLAnchorElement>('.language-switch a');
+        if (language) language.hash = location.hash;
+        const oldProjects = document.querySelector<HTMLAnchorElement>('#projects a[data-projects]');
+        if (oldProjects && location.hash === '#projects') location.replace(oldProjects.href);
+      }
+      document.addEventListener('astro:page-load', () => {
+        syncNav();
+        const topButton=document.querySelector<HTMLButtonElement>('.to-top');
+        if (topButton) {
+          topButton.hidden=false;
+          topButton.onclick=()=>{
+            history.replaceState(history.state,'','#top');
+            syncNav();
+            document.querySelector<HTMLElement>('#top .brand')?.focus({preventScroll:true});
+            window.scrollTo(0,0);
+          };
+        }
+      });
+      window.addEventListener('hashchange', syncNav);
     </script>
     {analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>}
   </body>
 </html>
-<style is:global>
-  :root{font-family:'DM Sans',sans-serif;color:#1c292e;background:#f5f3ed;font-synthesis:none;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;min-width:320px}a{color:inherit;text-decoration:none}button,input{font:inherit}img{max-width:100%;height:auto}::selection{background:#d7f286;color:#1c292e}.wrap{width:min(1192px,calc(100% - 64px));margin-inline:auto}.site-shell{overflow:hidden}.skip-link{position:absolute;top:-60px;left:20px;z-index:100;padding:10px 16px;background:#1c292e;color:white}.skip-link:focus{top:10px}.site-header{height:94px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #d9dedb}.brand{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.brand-mark{display:block;width:39px;height:39px;flex:none}.brand-dot,.footer-brand span{color:#a4d552}.language-switch{display:flex;align-items:center;gap:5px;color:#75837e;font:800 11px/1 'DM Mono',monospace}.language-switch a{padding:6px 2px}.language-switch a[aria-current="page"]{color:#1c292e;border-bottom:2px solid #a4d552}.language-switch a:hover{color:#1c292e}.brand-name{font:800 19px/1 'Manrope',sans-serif;letter-spacing:-.8px}.main-nav{display:flex;align-items:center;gap:31px}.main-nav a{font-size:13px;font-weight:700;color:#677479;transition:color .2s}.main-nav a:hover,.main-nav a.active{color:#1c292e}.main-nav a.active{position:relative}.main-nav a.active:after{content:'';position:absolute;bottom:-13px;left:0;right:0;height:2px;background:#a0c948}.header-contact{border:1px solid #cfd8d2;border-radius:999px;padding:10px 17px;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s}.header-contact:hover{background:#e5ebdc;transform:translateY(-2px)}.header-contact span{margin-left:8px}.eyebrow{display:flex;align-items:center;gap:11px;color:#496566;text-transform:uppercase;letter-spacing:.16em;font:500 11px/1.5 'DM Mono',monospace}.eyebrow:before{content:'';display:block;width:22px;height:1px;background:#83a43f}.section-kicker{color:#617574;text-transform:uppercase;letter-spacing:.16em;font:500 11px/1.4 'DM Mono',monospace}.display{font-family:'Manrope',sans-serif;letter-spacing:-.065em;line-height:1.04}.section-title{font:800 clamp(36px,5vw,58px)/1.09 'Manrope',sans-serif;letter-spacing:-.055em;margin:16px 0 0}.lead{font-size:17px;line-height:1.75;color:#617074}.arrow-link{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:800;border-bottom:1px solid #95aaa0;padding-bottom:8px;transition:gap .2s}.arrow-link:hover{gap:18px}.arrow-link span{font-size:18px;line-height:1}.tag{display:inline-block;padding:7px 11px;border:1px solid #d3dcd6;border-radius:999px;color:#5b6c6e;font:500 10px/1.2 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}.site-footer{background:#1d2d31;color:#f5f3ed;margin-top:100px;padding-top:65px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:78px}.footer-grid p{max-width:350px;line-height:1.7;color:#aab8b5;font-size:14px}.footer-links{display:flex;flex-direction:column;gap:14px;font-size:13px}.footer-links span{font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.15em;color:#a4d552;margin-bottom:8px}.footer-links a{color:#d7dfda}.footer-links a:hover{color:#a4d552}.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #405054;padding-block:24px;color:#9badaa;font:400 11px/1.4 'DM Mono',monospace}.page-intro{padding:90px 0 65px}.page-intro h1{font:800 clamp(52px,8vw,100px)/.99 'Manrope',sans-serif;letter-spacing:-.075em;margin:26px 0 28px;max-width:900px}.page-intro p{font-size:18px;line-height:1.75;color:#5d6d6d;max-width:750px}.rule{height:1px;background:#d7ded8}.pill-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#1e3134;color:#fff;padding:16px 22px;border-radius:999px;font-size:13px;font-weight:800;transition:transform .2s,background .2s}.pill-button:hover{transform:translateY(-3px);background:#365a5d}.pill-button.light{background:#d7f286;color:#1d2d31}.pill-button.light:hover{background:#e6ffa2}@media(max-width:800px){.wrap{width:min(100% - 36px,1192px)}.site-header{height:auto;min-height:76px;flex-wrap:wrap;padding-block:17px}.main-nav{order:3;width:100%;justify-content:space-between;gap:12px;padding-top:9px}.header-contact{display:none}.language-switch{order:2;margin-left:auto}.main-nav a{font-size:12px}.footer-grid{grid-template-columns:1fr 1fr;gap:40px}.footer-grid>div:first-child{grid-column:1/-1}.page-intro{padding:62px 0 45px}.site-footer{margin-top:75px}}@media(max-width:520px){.footer-bottom{flex-direction:column}.brand-name{font-size:17px}}
-</style>
-<style is:global>
-  .site-shell.home-page .site-footer{margin-top:0}
-  a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease}
-  @media(prefers-reduced-motion:no-preference){
-    .reveal-pending{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
-    .reveal-pending.reveal-visible{opacity:1;transform:none}
-  }
-  @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.reveal-pending{opacity:1!important;transform:none!important;transition:none!important}}
-  @media print{.reveal-pending{opacity:1!important;transform:none!important}}
-</style>

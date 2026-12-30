@@ -7,15 +7,15 @@ group: "blog"
 
 Hoy es Navidad. Hace apenas unas horas estaba cenando con mi familia.
 
-Cuando era pequeño, ser gitano significaba, entre otras muchas cosas, que en Navidad nos juntábamos casi treinta personas en casa de mi abuela. Tengo recuerdos de aquellas noches en las que difícilmente se podía escuchar una conversación sin escuchar otras tres al mismo tiempo. Daba por hecho que aquello iba a ser así siempre.
+Cuando era pequeño, ser gitano significaba, entre otras muchas cosas, que en Navidad nos juntábamos casi treinta personas en casa de mi abuela. Recuerdo que, en aquellas cenas, era casi imposible seguir una conversación sin enterarte de otras tres a la vez. Daba por hecho que aquello iba a ser así siempre.
 
-Desde que murió mi abuela, las Navidades nunca han vuelto a ser las mismas. De unos años para acá, la Nochebuena la celebramos mis padres, mi hermana y yo, junto con un tío mío que viene a vernos la noche del 24. Este año no ha podido venir.
+Desde que murió mi abuela, las Navidades nunca han vuelto a ser las mismas. Desde hace unos años cenamos juntos mis padres, mi hermana, un tío mío que viene a vernos la noche del 24 y yo. Este año no ha podido venir.
 
 En una mesa de cinco se nota mucho que falte uno.
 
 Esta noche también he visto a mis padres mayores. Es una sensación bastante extraña. Sé perfectamente la edad que tienen, pero ver cómo ciertas cosas que han hecho durante toda su vida ahora les cuestan un poquito más me ha producido una tristeza que todavía no sé muy bien cómo explicar. Y me ha dolido especialmente darme cuenta de lo lejos que estoy de ellos, incluso estando en casa.
 
-Nunca he sido una persona particularmente abierta con mis padres. De pequeño me agobiaba que me preguntasen adónde iba y con quién quedaba, y sobre todo que me mirasen el móvil. Aprendí desde muy joven a valorar mi privacidad. Quizás demasiado. Dejé de contarles cosas y, cuando me preguntaban, muchas veces ni siquiera respondía. Conforme fui creciendo, ellos fueron preguntando cada vez menos. Supongo que, en algún momento, los tres nos acostumbramos.
+Nunca he sido una persona particularmente abierta con mis padres. De pequeño me agobiaba que me preguntasen adónde iba y con quién quedaba, y sobre todo que me mirasen el móvil. Aprendí desde muy joven a valorar mi privacidad. Quizás demasiado. Dejé de contarles cosas y, cuando me preguntaban, muchas veces ni siquiera les contestaba. Conforme fui creciendo, ellos fueron preguntando cada vez menos. Supongo que, en algún momento, los tres nos acostumbramos.
 
 Ahora mis padres se sientan en el salón y yo apenas paso tiempo allí. Y cuando lo hago, muchas veces no sé de qué hablar. Este año he sido capaz de subirme a un escenario y hablar durante media hora delante de personas que no conocía de absolutamente nada. Sin embargo, a veces me cuesta mantener una conversación de cinco minutos con mis padres en el salón de mi casa.
 
@@ -83,7 +83,7 @@ Supongo que, inconscientemente, uno espera que ciertas cosas se queden exactamen
 
 Qué curioso que hace tres años me diese tanto miedo pensar en todas las cosas que podía perderme si me quedaba en Sevilla. Últimamente pienso mucho en todas las que me estoy perdiendo por haberme ido.
 
-Y hay algo que me cuesta bastante admitir: Me da miedo que todo me salga bien.
+Y hay algo que me cuesta bastante admitir. Me da miedo que todo me salga bien.
 
 Que consiga una de esas oportunidades con las que llevo años soñando. Que me marche a Estados Unidos, que siga creciendo, que tenga cada vez más reconocimiento, que mi trabajo sea cada vez más importante. Que dentro de unos años esté en una posición profesional que el Pepe de hoy ni siquiera es capaz de imaginar.
 

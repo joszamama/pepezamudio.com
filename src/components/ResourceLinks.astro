@@ -1,0 +1,38 @@
+---
+interface Resource {
+  label: string;
+  url: string;
+  id?: string;
+  title?: string;
+  lang?: string;
+  class?: string;
+}
+interface Props {
+  context: string;
+  items: (Resource | false | undefined | null)[];
+  class?: string;
+}
+const { context, items, class: className } = Astro.props;
+const links = items.filter((item): item is Resource => Boolean(item));
+---
+{links.length>0 && <div class:list={['resource-links', className]} role="group" aria-label={context}>
+  {links.map(item => (
+    <a href={item.url} class={item.class} id={item.id} title={item.title}
+       hreflang={item.lang} type={/\.pdf($|[?#])/i.test(item.url) ? 'application/pdf' : undefined}
+       aria-label={item.label+' — '+context}>{item.label}</a>
+  ))}
+  <slot />
+</div>}
+<style>
+  .resource-links {
+    display:flex; flex-wrap:wrap; align-items:center;
+    column-gap:clamp(.85rem, 4.5vw, 1.35rem);
+    font-size:.94rem; line-height:1.28; font-weight:530; letter-spacing:-.02em;
+    margin-top:.34rem;
+  }
+  a { display:inline-flex; align-items:center; min-height:2.5rem; min-width:26px; max-width:100%; text-decoration-line:underline }
+  @media(max-width:700px) {
+    .resource-links { font-size:clamp(.875rem, 3.9vw, .94rem) }
+    a { min-height:44px }
+  }
+</style>

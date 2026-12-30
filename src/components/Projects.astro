@@ -1,0 +1,77 @@
+---
+import PageIntro from './PageIntro.astro';
+import { projects, paperForProject } from '../lib/data.js';
+import { storiesFor, postUrl } from '../lib/posts.js';
+import ResourceLinks from './ResourceLinks.astro';
+const { locale } = Astro.props;
+const es = locale === 'es';
+const stories = storiesFor(locale).filter(post => post.project);
+const ordered = stories.map(post => post.project);
+const tools = projects.filter(p=>!p.hidden).sort((a,b) => ordered.indexOf(a.id)-ordered.indexOf(b.id));
+const findings = {
+  fandango: es ? 'Puedes escribir esas condiciones en Python y añadir las que te interesen para una prueba concreta. Fandango busca combinaciones de valores que las cumplan todas a la vez.' : 'You can write those constraints in Python and add your own to target a particular case. Fandango searches for combinations of values that satisfy them all.',
+  compas: es ? 'En diez formatos, el porcentaje medio de pruebas que ejecutaron el código elegido pasó del 26 % al 100 %.' : 'Across ten formats, the average share of inputs that reached the intended code rose from 26% to 100% with focused generation.',
+  tablao: es ? 'Con el mismo límite de archivos válidos, Tablao recorrió un 59,8 % más de ramas de código de media en ocho formatos. En cada uno lo comparamos con la mejor de las otras dos herramientas.' : 'With the same limit on valid inputs, Tablao covered 59.8% more branches on average across eight formats. We compared it with the better of two alternatives for each format.',
+  fanbase: es ? 'Desde la línea de comandos puedes buscar una especificación e instalar la versión que necesitas.' : 'The command-line tool lets you find and install a specification for your tests.',
+};
+for (const project of tools) {
+  if (!project.what || !project.whatEs || !findings[project.id]) throw new Error('Incomplete project description for '+project.title);
+}
+const resourcesFor = project => {
+  const paper = paperForProject(project.id);
+  const post = stories.find(story => story.project === project.id);
+  return [
+    {label:project.package ? 'PyPI' : es ? 'Código' : 'Code', url:project.url},
+    paper?.pdf && {label:es ? 'Artículo (PDF)' : 'Paper (PDF)', url:paper.pdf, title:paper.title},
+    post && {
+      label:es ? 'Cómo funciona' : 'Project story',
+      url:postUrl(post,locale),
+      id:project.id==='tablao' ? 'png' : undefined,
+    },
+  ];
+};
+---
+<div class="wrap">
+  <PageIntro {locale} title={es ? 'Proyectos' : 'Projects'}
+    sections={tools.map(project => [project.id,project.title])} />
+  {tools.map(project => (
+    <section id={project.id}>
+      <div class="tool">
+        <h2>{project.title}</h2>
+        <div class="copy">
+          <p>{es ? project.whatEs : project.what}</p>
+          <p class="finding">{findings[project.id]}</p>
+          <ResourceLinks class="links" context={project.title} items={resourcesFor(project)} />
+        </div>
+        <img src={'/media/stories/'+project.id+'.jpg'} width="1080" height="720" loading="lazy" alt="" />
+      </div>
+    </section>
+  ))}
+</div>
+<script>
+  // Keep old links to Figure 1 working after its move into the project story.
+  document.addEventListener('astro:page-load',()=>{
+    const story=document.querySelector<HTMLAnchorElement>('.tool #png');
+    if(story && location.hash==='#png') location.replace(story.href+'#png');
+  });
+</script>
+<style>
+  section { border-top:var(--line); padding-block:clamp(24px, 3.2vw, 42px) }
+  section:first-of-type { border-top:var(--strong-line); padding-top:var(--section-pad) }
+  section:last-of-type { padding-bottom:0 }
+  .tool { display:grid; grid-template-columns:22% minmax(0,1fr) 24%; gap:3%; align-items:start }
+  h2 { font-size:var(--section-size) }
+  section:target h2 { color:var(--red) }
+  .copy p { font-size:clamp(1.07rem,1.6vw,1.24rem); line-height:1.45; letter-spacing:-.03em }
+  .copy .finding { font-size:1rem; line-height:1.5; margin-top:.75rem; color:var(--muted); letter-spacing:-.014em }
+  .copy :global(.resource-links) { margin-top:.7rem }
+  img { width:100%; height:auto; aspect-ratio:3/2 }
+  @media(max-width:880px) {
+    .tool { grid-template-columns:1fr 28%; gap:1rem 2rem }
+    h2 { grid-column:1/-1 }
+  }
+  @media(max-width:700px) {
+    .tool { grid-template-columns:1fr; gap:1rem }
+    img { grid-row:2; max-width:26rem }
+  }
+</style>

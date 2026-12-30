@@ -1,0 +1,32 @@
+---
+import PageIntro from './PageIntro.astro';
+import ImpactRecords from './ImpactRecords.astro';
+import { localizedHref } from '../lib/locale.js';
+import { issues, issueProjectCount, pendingCount, advisoryCount, mine, reported, resolved, projectCount } from '../lib/impact.js';
+const {locale} = Astro.props;
+const es = locale === 'es';
+const title = es ? 'Contribuciones a software libre' : 'Open-source contributions';
+---
+<PageIntro wrap {locale} title={es ? 'Impacto' : 'Impact'} sections={[
+  ['contributions',title],
+  ['software-reach',es ? 'Investigación y software' : 'Research and software'],
+  ['funding',es ? 'Distinciones y financiación' : 'Honors and funding'],
+  ['media',es ? 'En los medios' : 'In the media'],
+]} />
+<section class="wrap page-section contributions" id="fixes" aria-labelledby="contributions">
+  <h2 id="contributions">{title}</h2>
+  <p>{es
+    ? <>He enviado parches e informes sobre <strong>{issues} incidencias en {issueProjectCount} proyectos</strong>. Se han resuelto {resolved} en {projectCount} proyectos y <a href="?status=review#records">{pendingCount} siguen en revisión</a>.</>
+    : <>I’ve submitted reports and patches for <strong>{issues} issues across {issueProjectCount} projects</strong>. Of those, {resolved} have been resolved in {projectCount} projects and <a href="?status=review#records">{pendingCount} are under review</a>.</>}</p>
+  <p class="attribution">{es
+    ? <>Soy autor de {mine} de las correcciones. Los responsables de los proyectos resolvieron las otras {reported} incidencias que les comuniqué. También se reconoce mi contribución en <a href="?status=advisory#records">{advisoryCount} avisos de seguridad</a>.</>
+    : <>I wrote {mine} fixes. Project maintainers fixed the other {reported} issues I reported. My work is credited in <a href="?status=advisory#records">{advisoryCount} security advisories</a>.</>}</p>
+  <ImpactRecords {locale} />
+  <span id="projects"><a href={localizedHref('/projects/',locale)} data-projects>{es ? 'Mis proyectos de investigación' : 'My research projects'}</a></span>
+</section>
+<style>
+  .contributions > p { font-size:clamp(1.13rem, 1.7vw, 1.4rem); line-height:1.4; max-width:67ch; margin-top:1rem; letter-spacing:-.03em; text-wrap:pretty }
+  .contributions .attribution { font-size:1.04rem; letter-spacing:-.018em; max-width:86ch; margin-top:.68rem; line-height:1.48 }
+  #projects { display:none }
+  #projects:target { display:block }
+</style>

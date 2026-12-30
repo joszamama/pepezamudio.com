@@ -1,0 +1,7 @@
+---
+const { locale, showDate = false } = Astro.props;
+const es = locale === 'es';
+---
+<a href="/cv-december-2026-one-page.pdf">{es ? 'CV de una página' : 'One-page CV'} (PDF)</a>
+<a href="/cv-december-2026.pdf">{es ? 'CV completo' : 'Full CV'} (PDF)</a>
+{showDate && <time datetime="2026-12">{es ? 'Diciembre de 2026' : 'December 2026'}</time>}

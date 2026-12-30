@@ -1,7 +1,7 @@
 ---
 import { posts } from '../../lib/posts.js';
 export function getStaticPaths() {
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { slug: post.slug } }));
+  return posts.filter(post => post.date).map((post) => ({ params: { slug: post.slug }, props: { slug: post.slug } }));
 }
 const { slug } = Astro.props;
 const target = `../../blog/${slug}/`;

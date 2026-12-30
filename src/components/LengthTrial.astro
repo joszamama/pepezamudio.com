@@ -1,0 +1,45 @@
+---
+const es = Astro.props.locale === 'es';
+---
+<figure class="story-trial" data-lengths lang={es?'es':'en'}>
+  <figcaption>{es ? '¿Qué pasa si cambiamos el límite?' : 'What if the boundary moves?'}</figcaption>
+  <label for="cutoff">{es?'Longitud mínima':'Minimum length'} <strong data-n>10</strong></label>
+  <input id="cutoff" type="range" min="2" max="20" value="10" />
+  <div class="ends" aria-hidden="true"><span>2</span><span>20</span></div>
+  <output for="cutoff" aria-live="polite">
+    <strong data-odds>{es?'82,2 %':'82.2%'}</strong>
+    <span>{es?'de probabilidad de que ninguna de las 100 listas llegue al límite.':'chance that none of the 100 lists reaches the boundary.'}</span>
+  </output>
+  <p>{es?'De media, una de cada ':'A single list reaches the boundary once in '}<b data-denominator>512</b>{es?' listas alcanza el mínimo.':' attempts on average.'}</p>
+</figure>
+<script>
+  document.addEventListener('astro:page-load',()=>{
+    const root = document.querySelector<HTMLElement>('[data-lengths]');
+    if (!root) return;
+    const bar = root.querySelector<HTMLInputElement>('input')!;
+    const es = root.lang==='es';
+    const fmt = new Intl.NumberFormat(es?'es-ES':'en-US');
+    const pct = new Intl.NumberFormat(es?'es-ES':'en-US',{style:'percent',maximumFractionDigits:1});
+    const update = () => {
+      const n = bar.valueAsNumber;
+      const denominator = 2 ** (n - 1);
+      const miss = (1 - 1/denominator) ** 100;
+      root.querySelector('[data-n]')!.textContent=String(n);
+      root.querySelector('[data-denominator]')!.textContent=fmt.format(denominator);
+      root.querySelector('[data-odds]')!.textContent=miss<0.001 ? '< '+pct.format(.001) : miss>.999 ? '> '+pct.format(.999) : pct.format(miss);
+    };
+    bar.oninput=update;
+    update();
+  });
+</script>
+<style>
+  label, .ends { display:flex; align-items:baseline; justify-content:space-between }
+  label { margin-top:.85rem }
+  label strong { font-size:1.45rem }
+  input { display:block; width:100%; height:36px; margin:0; accent-color:var(--red); cursor:pointer }
+  .ends { color:var(--muted); font-size:.87rem }
+  output { margin-block:.85rem; display:flex; align-items:center; gap:1.25rem; font-size:1.08rem; line-height:1.32 }
+  output strong { color:var(--red); font-size:clamp(2.35rem,4.4vw,3.8rem); line-height:1; letter-spacing:-.065em; white-space:nowrap; font-variant-numeric:tabular-nums }
+  p { color:var(--muted); font-size:.95rem }
+  @media(max-width:580px){ output { display:grid; gap:.6rem } }
+</style>

@@ -1,0 +1,69 @@
+---
+import pairs from '../lib/booking-pairs.json';
+const es = Astro.props.locale === 'es';
+const when = new Intl.DateTimeFormat(es?'es-ES':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const [born,out,back] = pairs[0].map(d=>when.format(new Date(d)));
+---
+<figure class="story-trial" data-ticket lang={es?'es':'en'}>
+  <figcaption>{es?'¿Cuándo cumple doce años?':'When does the passenger turn twelve?'}</figcaption>
+  <div class="choices" role="group" aria-label={es?'Cumpleaños':'Birthday'}>
+    <button type="button" data-choice="0" aria-pressed="true">{es?'El día de la vuelta':'On the return date'}</button>
+    <button type="button" data-choice="1" aria-pressed="false">{es?'Al día siguiente':'The next day'}</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    <span class="born">{es?'Fecha de nacimiento':'Date of birth'} <b data-birth>{born}</b></span>
+    <span class="journey"><span>{es?'Ida':'Outbound'}</span><b data-trip>{out}</b><span>{es?'11 años':'Age 11'}</span><b>{es?'Mitad de precio':'Half price'}</b></span>
+    <span class="journey"><span>{es?'Vuelta':'Return'}</span><b data-return>{back}</b><span data-age>{es?'12 años':'Age 12'}</span><b data-fare>{es?'Precio completo':'Full price'}</b></span>
+  </output>
+  <div class="more">
+    <button type="button" data-next>{es?'Ver otro ejemplo':'Show another example'} <span aria-hidden="true">→</span></button>
+    <span data-count>1 / {pairs.length}</span>
+  </div>
+</figure>
+<script>
+  import pairs from '../lib/booking-pairs.json';
+  document.addEventListener('astro:page-load',()=>{
+    const root=document.querySelector<HTMLElement>('[data-ticket]');
+    if (!root) return;
+    const es=root.lang==='es';
+    const when=new Intl.DateTimeFormat(es?'es-ES':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const options=root.querySelectorAll<HTMLButtonElement>('[data-choice]');
+    const set=(key:string,value:string)=>{root.querySelector('[data-'+key+']')!.textContent=value};
+    let row=0, choice=0;
+    const update=()=>{
+      const record=pairs[row];
+      const [born,out,back]=[record[0],record[1],record[2+choice]].map(d=>new Date(d));
+      const birthday=new Date(born);
+      birthday.setUTCFullYear(born.getUTCFullYear()+12);
+      const child=back<birthday;
+      options.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===choice)));
+      set('birth',when.format(born)); set('trip',when.format(out)); set('return',when.format(back));
+      set('age',es?(child?'11 años':'12 años'):(child?'Age 11':'Age 12'));
+      set('fare',es?(child?'Mitad de precio':'Precio completo'):(child?'Half price':'Full price'));
+      set('count',(row+1)+' / '+pairs.length);
+    };
+    options.forEach((b,i)=>b.onclick=()=>{choice=i;update()});
+    root.querySelector<HTMLButtonElement>('[data-next]')!.onclick=()=>{row=(row+1)%pairs.length;update()};
+  });
+</script>
+<style>
+  .choices,.more,.born { display:flex;flex-wrap:wrap;gap:0 1.3rem;align-items:baseline }
+  .choices { margin:.6rem 0 1.15rem }
+  .more { justify-content:space-between;margin-top:.7rem }
+  button { border:0;background:transparent;color:var(--ink);font:inherit;font-weight:550;min-height:44px;cursor:pointer;padding:0;text-align:left }
+  button:hover,button[aria-pressed=true],[data-next]{text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:1.5px}
+  button[aria-pressed=true],[data-next]{color:var(--red)}
+  output { display:block;font-variant-numeric:tabular-nums }
+  .born { gap:.4rem;padding-bottom:1rem }
+  .journey { display:grid;grid-template-columns:1fr 1.5fr 1fr 1.45fr;gap:.45rem;align-items:baseline;border-top:var(--line);padding:.85rem 0 }
+  .journey:last-child { border-bottom:var(--line) }
+  b { font-weight:600 }
+  .journey b:last-child { text-align:right }
+  [data-return],[data-fare] { color:var(--red) }
+  [data-count] { font-size:.91rem;font-variant-numeric:tabular-nums }
+  @media(max-width:600px){
+    .journey { grid-template-columns:1fr auto }
+    .journey b { text-align:right }
+    .choices { gap:0 1rem;margin-bottom:.75rem }
+  }
+</style>
