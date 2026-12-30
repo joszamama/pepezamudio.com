@@ -53,8 +53,8 @@ def overview(d, data):
         title=t('Research · Diverso Lab, University of Seville','Investigación · Diverso Lab, Universidad de Sevilla'))
     d.section(t('Education and honors','Formación y distinciones'),t('University record','Trayectoria académica'),d.site('/about/#path-title'))
     record('Saarbrücken', t(
-        '<b>PhD in Computer Science · Saarland University</b><br/>Systems security with Andreas Zeller. Expected November 2027.',
-        '<b>Doctorado en Informática · Universidad del Sarre</b><br/>Seguridad de sistemas con Andreas Zeller. Fin previsto en noviembre de 2027.'),
+        '<b>PhD in Computer Science · Saarland University</b><br/>Systems security with Andreas Zeller. Expected January 2028.',
+        '<b>Doctorado en Informática · Universidad del Sarre</b><br/>Seguridad de sistemas con Andreas Zeller. Fin previsto en enero de 2028.'),
         t('Oct 2023 - present','Desde oct 2023'))
     record(t('Seville','Sevilla'),t(
         '<b>MSc in Software Engineering · University of Seville</b><br/>My thesis on chatbot generation earned the only top distinction in my class.',

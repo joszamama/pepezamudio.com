@@ -40,8 +40,8 @@ def agent_specs(d, left=111):
 def agent_tests(d, left=111):
     t=d.t
     d.row(t('Test agent','Agente de pruebas'),t(
-        'I coauthored an unpublished study with Marius Smytzek on generating and ranking regression tests from bug reports. The team’s agent scored <b>83.7%</b> on SWT-bench Lite.',
-        'Soy coautor de un estudio aún sin publicar con Marius Smytzek sobre cómo generar pruebas a partir de informes de fallos. El agente del equipo obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
+        'I coauthored a study with Marius Smytzek on generating and ranking regression tests from bug reports. The team’s agent scored <b>83.7%</b> on SWT-bench Lite.',
+        'Soy coautor de un estudio con Marius Smytzek sobre cómo generar pruebas a partir de informes de fallos. El agente del equipo obtuvo un <b>83,7 %</b> en SWT-bench Lite.'),
         url=d.site('/#ai'),left=left)
 
 

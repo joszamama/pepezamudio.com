@@ -80,7 +80,7 @@ def check_text(lang,pages,data):
                  'first author of Fandango' if en else 'primer autor de Fandango',
                  'Tablao accepted at ICST 2027' if en else 'Tablao aceptado en ICST 2027',
                  'ISSTA 2025','ASE 2026','MATCOM 2025','ICST 2027','93','14',
-                 'Expected November 2027' if en else 'Fin previsto en noviembre de 2027'):
+                 'Expected January 2028' if en else 'Fin previsto en enero de 2028'):
         need(term,first)
     # The three areas must precede the impact record, in parallel, with their own evidence.
     impact_heading=words('Impact and recognition' if en else 'Impacto y reconocimientos')
@@ -104,7 +104,8 @@ def check_text(lang,pages,data):
     for key in ('issues','projects','mine'):
         need(str(data['counts'][key]),first)
     need('GnuTLS',words(pages[1]))
-    need('I coauthored an unpublished study' if en else 'Soy coautor de un estudio aún sin publicar',words(pages[3]))
+    need('I coauthored a study with Marius Smytzek' if en else 'Soy coautor de un estudio con Marius Smytzek',words(pages[3]))
+    need('The team’s agent scored' if en else 'El agente del equipo obtuvo',words(pages[3]))
     for k in ('XatkitSPL','WebSPL','TensorFlow','FlamaPy','OpenCV','parse5','Z3','C++','Python','Java','Rust','GitHub','SWT-bench Lite'):
         assert k in body, k
     for k in ('51','27','182','83.7','23.7','39','159','PyPI','OSS-Fuzz'):
